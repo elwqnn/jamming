@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://assets/font/spineless.ttf" id="1_jf26r"]
+[ext_resource type="FontFile" path="res://assets/font/spineless_normal.ttf" id="2_6lx7k"]
+
+[resource]
+default_font = ExtResource("2_6lx7k")
+default_font_size = 17
+Title/base_type = &"Label"
+Title/font_sizes/font_size = 17
+Title/fonts/font = ExtResource("1_jf26r")
