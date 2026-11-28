@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://b1dlu8c64lm4h" path="res://assets/table.png" id="2_texture"]
 [ext_resource type="PackedScene" uid="uid://dsmusefd1gb0" path="res://game/bumper.tscn" id="3_bumper"]
 [ext_resource type="PackedScene" path="res://game/flipper.tscn" id="4_flipper"]
-[ext_resource type="PackedScene" path="res://game/ball.tscn" id="5_ball"]
-[ext_resource type="Resource" path="res://assets/bumpers/basic.tres" id="6_basic"]
+[ext_resource type="PackedScene" uid="uid://cct08ll7pqtda" path="res://game/ball.tscn" id="5_ball"]
+[ext_resource type="Resource" uid="uid://374a4yylppeq" path="res://assets/bumpers/basic.tres" id="6_basic"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="7_hud"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
@@ -69,9 +69,8 @@ ball_color = 2
 [node name="Ball" parent="." unique_id=543110430 instance=ExtResource("5_ball")]
 position = Vector2(210.5, 170)
 
-[node name="Shards" type="CPUParticles2D" parent="."]
+[node name="Shards" type="CPUParticles2D" parent="." unique_id=1192991689]
 emitting = false
-amount = 8
 lifetime = 0.4
 one_shot = true
 explosiveness = 1.0
@@ -80,5 +79,5 @@ gravity = Vector2(0, 400)
 initial_velocity_min = 40.0
 initial_velocity_max = 80.0
 
-[node name="HUD" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("7_hud")]
+[node name="HUD" parent="." unique_id=1772222524 node_paths=PackedStringArray("ball") instance=ExtResource("7_hud")]
 ball = NodePath("../Ball")

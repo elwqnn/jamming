@@ -29,6 +29,15 @@ window/size/window_height_override=720
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 
+[file_customization]
+
+folder_colors={
+"res://assets/": "red",
+"res://audio/": "yellow",
+"res://game/": "blue",
+"res://ui/": "purple"
+}
+
 [gui]
 
 theme/custom="res://ui/theme.tres"
