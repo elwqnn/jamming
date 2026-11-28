@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BumperType" format=3]
+
+[ext_resource type="Script" path="res://game/effects/bumper_type.gd" id="1_type"]
+[ext_resource type="Texture2D" path="res://assets/bumper.png" id="2_texture"]
+[ext_resource type="Script" path="res://game/effects/bumper_effect.gd" id="3_effect"]
+[ext_resource type="Script" path="res://game/effects/bumper_action.gd" id="4_action"]
+[ext_resource type="Script" path="res://game/effects/add_chips.gd" id="5_chips"]
+[ext_resource type="Script" path="res://game/effects/multiply_mult.gd" id="6_mult"]
+[ext_resource type="Script" path="res://game/effects/give_money.gd" id="7_money"]
+
+[sub_resource type="Resource" id="Resource_chips"]
+script = ExtResource("5_chips")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_blue"]
+script = ExtResource("3_effect")
+actions = Array[ExtResource("4_action")]([SubResource("Resource_chips")])
+
+[sub_resource type="Resource" id="Resource_mult"]
+script = ExtResource("6_mult")
+factor = 1.1
+
+[sub_resource type="Resource" id="Resource_red"]
+script = ExtResource("3_effect")
+actions = Array[ExtResource("4_action")]([SubResource("Resource_mult")])
+
+[sub_resource type="Resource" id="Resource_money"]
+script = ExtResource("7_money")
+amount = 1
+
+[sub_resource type="Resource" id="Resource_neutral"]
+script = ExtResource("3_effect")
+actions = Array[ExtResource("4_action")]([SubResource("Resource_money")])
+once_per_ball = true
+
+[resource]
+script = ExtResource("1_type")
+texture = ExtResource("2_texture")
+blue = SubResource("Resource_blue")
+red = SubResource("Resource_red")
+neutral = SubResource("Resource_neutral")

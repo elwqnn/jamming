@@ -2,9 +2,11 @@ class_name Bumper
 extends StaticBody2D
 
 const SfxScript := preload("res://audio/sfx.gd")
+const RunScript := preload("res://game/run.gd")
 
 signal hit(ball: Ball)
 
+@export var type: BumperType
 @export var kick_speed: float = 250.0
 @export var bounce_scale: float = 1.25
 @export_range(0.01, 1.0, 0.01, "suffix:s") var bounce_time: float = 0.1
@@ -13,14 +15,47 @@ var _tween: Tween
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
+@onready var _run: RunScript = get_node(^"/root/Run")
+
+
+func _ready() -> void:
+	if type:
+		_sprite.texture = type.texture
 
 
 func on_ball_contact(ball: Ball) -> void:
+	var color: Ball.State = ball.state
 	var normal: Vector2 = (ball.global_position - global_position).normalized()
 	ball.linear_velocity = normal * maxf(kick_speed, ball.linear_velocity.length())
 	_sfx.play(&"bumper")
 	_bounce()
+	_apply(_effect_of(color), color, ball)
 	hit.emit(ball)
+
+
+func _effect_of(color: Ball.State) -> BumperEffect:
+	if not type:
+		return null
+	match color:
+		Ball.State.BLUE:
+			return type.blue
+		Ball.State.RED:
+			return type.red
+	return type.neutral
+
+
+func _apply(effect: BumperEffect, color: Ball.State, ball: Ball) -> void:
+	if not effect:
+		return
+	if effect.once_per_ball:
+		var key: String = "%d %d" % [get_instance_id(), color]
+		if ball.used_once.has(key):
+			return
+		ball.used_once[key] = true
+	for action: BumperAction in effect.actions:
+		if action:
+			action.apply(ball, _run)
+	print("chips %d x mult %.2f" % [ball.chips, ball.mult])
 
 
 func _bounce() -> void:

@@ -20,6 +20,10 @@ var shots: int = 0:
 		shots = value
 		_cracks.frame = _crack_frame_of(value)
 
+var chips: int = 0
+var mult: float = 1.0
+var used_once: Dictionary[String, bool] = {}
+
 var _spawn_point: Vector2
 var _launch_velocity: Vector2
 var _launch_pending: bool = false
@@ -42,6 +46,13 @@ func respawn(at: Vector2) -> void:
 	angular_velocity = 0.0
 	state = State.NEUTRAL
 	shots = max_shots
+	chips = 0
+	mult = 1.0
+	used_once.clear()
+
+
+func ball_score() -> int:
+	return floori(chips * mult)
 
 
 func launch(velocity: Vector2) -> void:
