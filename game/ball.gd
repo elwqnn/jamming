@@ -2,6 +2,7 @@ class_name Ball
 extends RigidBody2D
 
 signal broken(at: Vector2, color: Color)
+signal counters_changed
 
 enum State { NEUTRAL, BLUE, RED }
 
@@ -19,6 +20,18 @@ var shots: int = 0:
 	set(value):
 		shots = value
 		_cracks.frame = _crack_frame_of(value)
+
+var chips: int = 0:
+	set(value):
+		chips = value
+		counters_changed.emit()
+
+var mult: float = 1.0:
+	set(value):
+		mult = value
+		counters_changed.emit()
+
+var used_once: Dictionary[String, bool] = {}
 
 var _spawn_point: Vector2
 var _launch_velocity: Vector2
@@ -42,6 +55,13 @@ func respawn(at: Vector2) -> void:
 	angular_velocity = 0.0
 	state = State.NEUTRAL
 	shots = max_shots
+	chips = 0
+	mult = 1.0
+	used_once.clear()
+
+
+func ball_score() -> int:
+	return floori(chips * mult)
 
 
 func launch(velocity: Vector2) -> void:

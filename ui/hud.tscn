@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_script"]
+
+[node name="HUD" type="VBoxContainer"]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 94.0
+offset_bottom = 174.0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Chips" type="Label" parent="."]
+layout_mode = 2
+
+[node name="Mult" type="Label" parent="."]
+layout_mode = 2
+
+[node name="Score" type="Label" parent="."]
+layout_mode = 2
+
+[node name="Money" type="Label" parent="."]
+layout_mode = 2

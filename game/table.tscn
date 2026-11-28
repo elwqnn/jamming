@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dsmusefd1gb0" path="res://game/bumper.tscn" id="3_bumper"]
 [ext_resource type="PackedScene" path="res://game/flipper.tscn" id="4_flipper"]
 [ext_resource type="PackedScene" path="res://game/ball.tscn" id="5_ball"]
+[ext_resource type="Resource" path="res://assets/bumpers/basic.tres" id="6_basic"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="7_hud"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
 a = Vector2(205, 50)
@@ -45,12 +47,15 @@ position = Vector2(210.5, 170)
 
 [node name="BumperLeft" parent="." unique_id=296019727 instance=ExtResource("3_bumper")]
 position = Vector2(130, 45)
+type = ExtResource("6_basic")
 
 [node name="BumperRight" parent="." unique_id=1652589615 instance=ExtResource("3_bumper")]
 position = Vector2(176, 45)
+type = ExtResource("6_basic")
 
 [node name="BumperCenter" parent="." unique_id=1516253434 instance=ExtResource("3_bumper")]
 position = Vector2(153, 72)
+type = ExtResource("6_basic")
 
 [node name="FlipperLeft" parent="." unique_id=728115987 instance=ExtResource("4_flipper")]
 position = Vector2(123, 148)
@@ -74,3 +79,6 @@ spread = 180.0
 gravity = Vector2(0, 400)
 initial_velocity_min = 40.0
 initial_velocity_max = 80.0
+
+[node name="HUD" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("7_hud")]
+ball = NodePath("../Ball")
