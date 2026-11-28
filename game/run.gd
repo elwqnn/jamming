@@ -1,11 +1,13 @@
 extends Node
 
+signal changed
+
 var score: int = 0:
 	set(value):
 		score = value
-		print("score %d" % value)
+		changed.emit()
 
 var money: int = 0:
 	set(value):
 		money = value
-		print("money %d" % value)
+		changed.emit()

@@ -2,6 +2,7 @@ class_name Ball
 extends RigidBody2D
 
 signal broken(at: Vector2, color: Color)
+signal counters_changed
 
 enum State { NEUTRAL, BLUE, RED }
 
@@ -20,8 +21,16 @@ var shots: int = 0:
 		shots = value
 		_cracks.frame = _crack_frame_of(value)
 
-var chips: int = 0
-var mult: float = 1.0
+var chips: int = 0:
+	set(value):
+		chips = value
+		counters_changed.emit()
+
+var mult: float = 1.0:
+	set(value):
+		mult = value
+		counters_changed.emit()
+
 var used_once: Dictionary[String, bool] = {}
 
 var _spawn_point: Vector2

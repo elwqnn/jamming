@@ -55,7 +55,6 @@ func _apply(effect: BumperEffect, color: Ball.State, ball: Ball) -> void:
 	for action: BumperAction in effect.actions:
 		if action:
 			action.apply(ball, _run)
-	print("chips %d x mult %.2f" % [ball.chips, ball.mult])
 
 
 func _bounce() -> void:
