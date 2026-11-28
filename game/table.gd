@@ -18,50 +18,79 @@ const RunScript := preload("res://game/run.gd")
 
 func _ready() -> void:
 	drain.body_entered.connect(_on_drain_body_entered)
-	ball.broken.connect(_on_ball_broken)
-	shards.finished.connect(ball.show)
+	_track(ball)
 	_respawn()
 
 
 func _physics_process(_delta: float) -> void:
-	if not ball.visible:
-		return
-	if ball.freeze:
-		if Input.is_action_just_pressed(&"launch"):
+	if not _playing():
+		if ball.visible and Input.is_action_just_pressed(&"launch"):
 			ball.launch(Vector2.UP * randf_range(launch_speed_min, launch_speed_max))
-	elif not bounds.has_point(ball.global_position):
-		_drain()
-
-
-func _drain() -> void:
-	if ball.freeze:
 		return
-	for action: BumperAction in ball.type.drain:
-		action.apply(ball, _run)
-	_end_ball()
+	for b: Ball in ball.group.balls.duplicate():
+		if not b.freeze and b.is_inside_tree() and not bounds.has_point(b.global_position):
+			_drain(b)
 
 
-func _end_ball() -> void:
+func _track(b: Ball) -> void:
+	b.broken.connect(_on_ball_broken.bind(b))
+	b.split_off.connect(_track)
+
+
+func _playing() -> bool:
+	return ball.group.balls.any(func(b: Ball) -> bool: return not b.freeze)
+
+
+func _drain(b: Ball) -> void:
+	if b.freeze:
+		return
+	for action: BumperAction in b.type.drain:
+		action.apply(b, _run)
+	_end_ball(b)
+
+
+func _end_ball(b: Ball) -> bool:
+	if b == ball:
+		ball.park(start_point.global_position)
+		ball.hide()
+	else:
+		b.freeze = true
+		b.group.balls.erase(b)
+		b.queue_free()
+	if _playing():
+		return false
 	_run.score += ball.ball_score()
 	_respawn()
+	return true
 
 
 func _respawn() -> void:
 	if not ball_types.is_empty():
 		ball.type = ball_types.pick_random()
 	ball.respawn(start_point.global_position)
+	ball.show()
+	for node: Node in get_children():
+		if node is Bumper:
+			(node as Bumper).last_color = Ball.State.NEUTRAL
 
 
 func _on_drain_body_entered(body: Node2D) -> void:
-	if body == ball and not ball.freeze:
-		_drain.call_deferred()
+	if body is Ball and not (body as Ball).freeze:
+		_drain.call_deferred(body)
 
 
-func _on_ball_broken(at: Vector2, color: Color) -> void:
+func _on_ball_broken(at: Vector2, color: Color, b: Ball) -> void:
+	if b.freeze:
+		return
 	_sfx.play(&"break")
-	shards.global_position = at
-	shards.color = color
-	shards.restart()
-	if not ball.freeze:
-		_end_ball()
-	ball.hide()
+	var burst: CPUParticles2D = shards
+	if shards.emitting:
+		burst = shards.duplicate(0) as CPUParticles2D
+		add_child(burst)
+		burst.finished.connect(burst.queue_free)
+	burst.global_position = at
+	burst.color = color
+	burst.restart()
+	if _end_ball(b):
+		ball.hide()
+		burst.finished.connect(ball.show, CONNECT_ONE_SHOT)

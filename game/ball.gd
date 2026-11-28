@@ -6,8 +6,16 @@ const SEMITONE: float = pow(2.0, 1.0 / 12.0)
 
 signal broken(at: Vector2, color: Color)
 signal counters_changed
+signal split_off(twin: Ball)
 
 enum State { NEUTRAL, BLUE, RED }
+
+
+class Group:
+	var balls: Array[Ball] = []
+	var chips: int = 0
+	var mult: float = 1.0
+
 
 @export var type: BallType:
 	set(value):
@@ -19,6 +27,7 @@ enum State { NEUTRAL, BLUE, RED }
 @export_color_no_alpha var red_shard_color: Color
 @export var chain_timeout: float = 0.5
 @export var chain_pitch_max: float = 2.0
+@export var split_angle: float = 40.0
 
 var state: State = State.NEUTRAL:
 	set(value):
@@ -30,15 +39,21 @@ var shots: int = 0:
 		shots = value
 		_cracks.frame = _crack_frame_of(value)
 
-var chips: int = 0:
-	set(value):
-		chips = value
-		counters_changed.emit()
+var group: Group
 
-var mult: float = 1.0:
+var chips: int:
+	get:
+		return group.chips
 	set(value):
-		mult = value
-		counters_changed.emit()
+		group.chips = value
+		_emit_counters()
+
+var mult: float:
+	get:
+		return group.mult
+	set(value):
+		group.mult = value
+		_emit_counters()
 
 var max_shots: int:
 	get:
@@ -59,6 +74,10 @@ var _last_bumper_hit_ms: int = 0
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 
 
+func _init() -> void:
+	_join(Group.new())
+
+
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	_sprite.texture = type.texture
@@ -66,19 +85,43 @@ func _ready() -> void:
 
 
 func respawn(at: Vector2) -> void:
+	park(at)
+	state = State.NEUTRAL
+	shots = max_shots
+	generation = 0
+	_join(Group.new())
+	_emit_counters()
+	used_once.clear()
+	_reset_chain()
+
+
+func park(at: Vector2) -> void:
 	_launch_pending = false
 	freeze = true
 	_spawn_point = at
 	global_transform = Transform2D(0.0, at)
 	linear_velocity = Vector2.ZERO
 	angular_velocity = 0.0
-	state = State.NEUTRAL
+
+
+func split() -> void:
+	if generation >= type.max_generations:
+		return
+	generation += 1
+	var half: float = deg_to_rad(split_angle) / 2.0
+	var velocity: Vector2 = linear_velocity
+	var gap: float = ($CollisionShape2D.shape as CircleShape2D).radius * 2.0
+	var twin := duplicate(DUPLICATE_SCRIPTS | DUPLICATE_USE_INSTANTIATION) as Ball
+	twin._join(group)
+	twin.generation = generation
+	twin.used_once = used_once.duplicate()
+	twin.position = position + velocity.normalized().rotated(-PI / 2.0) * gap
+	twin.linear_velocity = velocity.rotated(-half)
+	twin.ready.connect(twin._copy_look.bind(state), CONNECT_ONE_SHOT)
 	shots = max_shots
-	generation = 0
-	chips = 0
-	mult = 1.0
-	used_once.clear()
-	_reset_chain()
+	linear_velocity = velocity.rotated(half)
+	get_parent().add_child.call_deferred(twin)
+	split_off.emit(twin)
 
 
 func ball_score() -> int:
@@ -128,6 +171,20 @@ func play_scoring(id: StringName) -> void:
 	_last_bumper_hit_ms = now
 	_sfx.play(id, _chain_pitch)
 	_chain_pitch = minf(_chain_pitch * SEMITONE, chain_pitch_max)
+
+
+func _join(to: Group) -> void:
+	group = to
+	group.balls.append(self)
+
+
+func _emit_counters() -> void:
+	for ball: Ball in group.balls:
+		ball.counters_changed.emit()
+
+
+func _copy_look(color: State) -> void:
+	state = color
 
 
 func _reset_chain() -> void:
