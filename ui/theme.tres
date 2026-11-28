@@ -1,7 +1,7 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://bfcw3n73f3iog"]
 
-[ext_resource type="FontFile" path="res://assets/font/spineless.ttf" id="1_jf26r"]
-[ext_resource type="FontFile" path="res://assets/font/spineless_normal.ttf" id="2_6lx7k"]
+[ext_resource type="FontFile" uid="uid://dma2xvhb1mb4x" path="res://assets/font/spineless.ttf" id="1_jf26r"]
+[ext_resource type="FontFile" uid="uid://b1epj0f4vwhiy" path="res://assets/font/spineless_normal.ttf" id="2_6lx7k"]
 
 [resource]
 default_font = ExtResource("2_6lx7k")

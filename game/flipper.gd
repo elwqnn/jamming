@@ -1,6 +1,8 @@
 class_name Flipper
 extends AnimatableBody2D
 
+const SfxScript := preload("res://audio/sfx.gd")
+
 enum Facing { LEFT, RIGHT }
 
 @export var side: Facing = Facing.LEFT
@@ -13,6 +15,7 @@ enum Facing { LEFT, RIGHT }
 var _sign: float = 1.0
 
 @onready var _sprite: Sprite2D = $Sprite2D
+@onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var _shape: CollisionPolygon2D = $CollisionPolygon2D
 
 
@@ -30,6 +33,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed(action):
+		_sfx.play(&"flipper")
 	var target: float = up_angle if Input.is_action_pressed(action) else rest_angle
 	rotation = move_toward(rotation, deg_to_rad(target * _sign), deg_to_rad(angular_speed) * delta)
 

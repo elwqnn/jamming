@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d02q7roymbmjd"]
 
-[ext_resource type="Script" path="res://game/table.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/table.png" id="2_texture"]
-[ext_resource type="PackedScene" path="res://game/bumper.tscn" id="3_bumper"]
+[ext_resource type="Script" uid="uid://rnxbjcf62cug" path="res://game/table.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b1dlu8c64lm4h" path="res://assets/table.png" id="2_texture"]
+[ext_resource type="PackedScene" uid="uid://dsmusefd1gb0" path="res://game/bumper.tscn" id="3_bumper"]
 [ext_resource type="PackedScene" path="res://game/flipper.tscn" id="4_flipper"]
 [ext_resource type="PackedScene" path="res://game/ball.tscn" id="5_ball"]
 
@@ -13,53 +13,53 @@ b = Vector2(216, 44)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drain"]
 size = Vector2(70, 16)
 
-[node name="Table" type="Node2D"]
+[node name="Table" type="Node2D" unique_id=458412740]
 script = ExtResource("1_script")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755655994]
 position = Vector2(160, 90)
 texture = ExtResource("2_texture")
 
-[node name="Walls" type="StaticBody2D" parent="."]
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1310655201]
 
-[node name="Outer" type="CollisionPolygon2D" parent="Walls"]
+[node name="Outer" type="CollisionPolygon2D" parent="Walls" unique_id=366441050]
 polygon = PackedVector2Array(100, 180, 100, 0, 220, 0, 220, 180, 216, 180, 216, 30, 215.5, 24.93, 214.02, 20.05, 211.62, 15.56, 208.38, 11.62, 204.44, 8.38, 199.95, 5.98, 195.07, 4.5, 190, 4, 130, 4, 124.93, 4.5, 120.05, 5.98, 115.56, 8.38, 111.62, 11.62, 108.38, 15.56, 105.98, 20.05, 104.5, 24.93, 104, 30, 104, 118, 121, 144, 118, 148, 118, 180)
 
-[node name="Inner" type="CollisionPolygon2D" parent="Walls"]
+[node name="Inner" type="CollisionPolygon2D" parent="Walls" unique_id=268385286]
 polygon = PackedVector2Array(202, 50, 205, 50, 205, 176, 216, 176, 216, 180, 188, 180, 188, 148, 185, 144, 202, 118)
 
-[node name="Gate" type="StaticBody2D" parent="."]
+[node name="Gate" type="StaticBody2D" parent="." unique_id=1958829016]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate" unique_id=1603769454]
 shape = SubResource("SegmentShape2D_gate")
 one_way_collision = true
 
-[node name="Drain" type="Area2D" parent="."]
+[node name="Drain" type="Area2D" parent="." unique_id=824681467]
 position = Vector2(153, 176)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Drain"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Drain" unique_id=14635828]
 shape = SubResource("RectangleShape2D_drain")
 
-[node name="StartPoint" type="Marker2D" parent="."]
+[node name="StartPoint" type="Marker2D" parent="." unique_id=1576168809]
 position = Vector2(210.5, 170)
 
-[node name="BumperLeft" parent="." instance=ExtResource("3_bumper")]
+[node name="BumperLeft" parent="." unique_id=296019727 instance=ExtResource("3_bumper")]
 position = Vector2(130, 45)
 
-[node name="BumperRight" parent="." instance=ExtResource("3_bumper")]
+[node name="BumperRight" parent="." unique_id=1652589615 instance=ExtResource("3_bumper")]
 position = Vector2(176, 45)
 
-[node name="BumperCenter" parent="." instance=ExtResource("3_bumper")]
+[node name="BumperCenter" parent="." unique_id=1516253434 instance=ExtResource("3_bumper")]
 position = Vector2(153, 72)
 
-[node name="FlipperLeft" parent="." instance=ExtResource("4_flipper")]
+[node name="FlipperLeft" parent="." unique_id=728115987 instance=ExtResource("4_flipper")]
 position = Vector2(123, 148)
 
-[node name="FlipperRight" parent="." instance=ExtResource("4_flipper")]
+[node name="FlipperRight" parent="." unique_id=2014628574 instance=ExtResource("4_flipper")]
 position = Vector2(183, 148)
 side = 1
 action = &"flipper_right"
 ball_color = 2
 
-[node name="Ball" parent="." instance=ExtResource("5_ball")]
+[node name="Ball" parent="." unique_id=543110430 instance=ExtResource("5_ball")]
 position = Vector2(210.5, 170)
