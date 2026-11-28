@@ -6,3 +6,4 @@ extends BumperAction
 
 func apply(ball: Ball, _run: RunScript) -> void:
 	ball.mult *= factor
+	ball.play_scoring(&"scoring_mult")

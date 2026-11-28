@@ -109,12 +109,12 @@ func _integrate_forces(body_state: PhysicsDirectBodyState2D) -> void:
 		body_state.angular_velocity = 0.0
 
 
-func _play_scoring() -> void:
+func play_scoring(id: StringName) -> void:
 	var now: int = Time.get_ticks_msec()
 	if now - _last_bumper_hit_ms > chain_timeout * 1000.0:
 		_reset_chain()
 	_last_bumper_hit_ms = now
-	_sfx.play(&"scoring", _chain_pitch)
+	_sfx.play(id, _chain_pitch)
 	_chain_pitch = minf(_chain_pitch * SEMITONE, chain_pitch_max)
 
 
@@ -139,9 +139,7 @@ func _crack_frame_of(value: int) -> int:
 
 
 func _on_body_entered(body: Node) -> void:
-	if body is Bumper:
-		_play_scoring()
-	elif body is Flipper:
+	if body is Flipper:
 		_reset_chain()
 	if body.has_method(&"on_ball_contact"):
 		body.call(&"on_ball_contact", self)

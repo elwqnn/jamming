@@ -5,7 +5,8 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/bumper_low.wav" id="3_bumper_low"]
 [ext_resource type="AudioStream" path="res://assets/sounds/flipper.wav" id="4_flipper"]
 [ext_resource type="AudioStream" path="res://assets/sounds/break.wav" id="5_break"]
-[ext_resource type="AudioStream" path="res://assets/sounds/scoring.wav" id="6_scoring"]
+[ext_resource type="AudioStream" path="res://assets/sounds/scoring_chips.wav" id="6_scoring_chips"]
+[ext_resource type="AudioStream" path="res://assets/sounds/scoring_mult.wav" id="7_scoring_mult"]
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_bumper"]
 stream_count = 2
@@ -47,6 +48,10 @@ stream = SubResource("AudioStreamRandomizer_break")
 max_polyphony = 4
 bus = &"Master"
 
-[node name="scoring" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("6_scoring")
+[node name="scoring_chips" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_scoring_chips")
+bus = &"Master"
+
+[node name="scoring_mult" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_scoring_mult")
 bus = &"Master"
