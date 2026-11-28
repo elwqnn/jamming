@@ -7,7 +7,7 @@ const RunScript := preload("res://game/run.gd")
 signal hit(ball: Ball)
 
 @export var type: BumperType
-@export var kick_speed: float = 250.0
+@export var kick_speed: float = 500.0
 @export var bounce_scale: float = 1.25
 @export_range(0.01, 1.0, 0.01, "suffix:s") var bounce_time: float = 0.1
 

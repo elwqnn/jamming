@@ -15,27 +15,27 @@
 [ext_resource type="Resource" path="res://assets/bumpers/dna.tres" id="11_dna"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
-a = Vector2(205, 50)
-b = Vector2(216, 44)
+a = Vector2(410, 100)
+b = Vector2(432, 88)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drain"]
-size = Vector2(70, 16)
+size = Vector2(140, 32)
 
 [node name="Table" type="Node2D" unique_id=458412740]
 script = ExtResource("1_script")
 ball_types = Array[ExtResource("8_ball_type")]([ExtResource("9_standard"), ExtResource("10_gold")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755655994]
-position = Vector2(160, 90)
+position = Vector2(320, 180)
 texture = ExtResource("2_texture")
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1310655201]
 
 [node name="Outer" type="CollisionPolygon2D" parent="Walls" unique_id=366441050]
-polygon = PackedVector2Array(100, 180, 100, 0, 220, 0, 220, 180, 216, 180, 216, 30, 215.5, 24.93, 214.02, 20.05, 211.62, 15.56, 208.38, 11.62, 204.44, 8.38, 199.95, 5.98, 195.07, 4.5, 190, 4, 130, 4, 124.93, 4.5, 120.05, 5.98, 115.56, 8.38, 111.62, 11.62, 108.38, 15.56, 105.98, 20.05, 104.5, 24.93, 104, 30, 104, 118, 121, 144, 118, 148, 118, 180)
+polygon = PackedVector2Array(200, 360, 200, 0, 440, 0, 440, 360, 432, 360, 432, 60, 431, 49.86, 428.04, 40.1, 423.24, 31.12, 416.76, 23.24, 408.88, 16.76, 399.9, 11.96, 390.14, 9, 380, 8, 260, 8, 249.86, 9, 240.1, 11.96, 231.12, 16.76, 223.24, 23.24, 216.76, 31.12, 211.96, 40.1, 209, 49.86, 208, 60, 208, 236, 242, 288, 236, 296, 236, 360)
 
 [node name="Inner" type="CollisionPolygon2D" parent="Walls" unique_id=268385286]
-polygon = PackedVector2Array(202, 50, 205, 50, 205, 176, 216, 176, 216, 180, 188, 180, 188, 148, 185, 144, 202, 118)
+polygon = PackedVector2Array(404, 100, 410, 100, 410, 352, 432, 352, 432, 360, 376, 360, 376, 296, 370, 288, 404, 236)
 
 [node name="Gate" type="StaticBody2D" parent="." unique_id=1958829016]
 
@@ -44,41 +44,41 @@ shape = SubResource("SegmentShape2D_gate")
 one_way_collision = true
 
 [node name="Drain" type="Area2D" parent="." unique_id=824681467]
-position = Vector2(153, 176)
+position = Vector2(306, 352)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Drain" unique_id=14635828]
 shape = SubResource("RectangleShape2D_drain")
 
 [node name="StartPoint" type="Marker2D" parent="." unique_id=1576168809]
-position = Vector2(210.5, 170)
+position = Vector2(421, 340)
 
 [node name="BumperLeft" parent="." unique_id=296019727 instance=ExtResource("3_bumper")]
-position = Vector2(130, 45)
+position = Vector2(260, 90)
 type = ExtResource("4_6redj")
 
 [node name="BumperRight" parent="." unique_id=1652589615 instance=ExtResource("3_bumper")]
-position = Vector2(176, 45)
+position = Vector2(352, 90)
 type = ExtResource("5_rim4k")
 
 [node name="BumperCenter" parent="." unique_id=1516253434 instance=ExtResource("3_bumper")]
-position = Vector2(154, 72)
+position = Vector2(308, 144)
 type = ExtResource("6_cv8mq")
 
 [node name="BumperDna" parent="." instance=ExtResource("3_bumper")]
-position = Vector2(122, 90)
+position = Vector2(244, 180)
 type = ExtResource("11_dna")
 
 [node name="FlipperLeft" parent="." unique_id=728115987 instance=ExtResource("4_flipper")]
-position = Vector2(123, 148)
+position = Vector2(246, 296)
 
 [node name="FlipperRight" parent="." unique_id=2014628574 instance=ExtResource("4_flipper")]
-position = Vector2(183, 148)
+position = Vector2(366, 296)
 side = 1
 action = &"flipper_right"
 ball_color = 2
 
 [node name="Ball" parent="." unique_id=543110430 instance=ExtResource("5_ball")]
-position = Vector2(210.5, 170)
+position = Vector2(421, 340)
 
 [node name="Shards" type="CPUParticles2D" parent="." unique_id=1448974362]
 emitting = false
@@ -86,9 +86,11 @@ lifetime = 0.4
 one_shot = true
 explosiveness = 1.0
 spread = 180.0
-gravity = Vector2(0, 400)
-initial_velocity_min = 40.0
-initial_velocity_max = 80.0
+gravity = Vector2(0, 800)
+initial_velocity_min = 80.0
+initial_velocity_max = 160.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
 
 [node name="HUD" parent="." unique_id=1939430408 node_paths=PackedStringArray("ball") instance=ExtResource("7_hud")]
 ball = NodePath("../Ball")

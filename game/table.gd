@@ -3,9 +3,9 @@ extends Node2D
 const SfxScript := preload("res://audio/sfx.gd")
 const RunScript := preload("res://game/run.gd")
 
-@export var launch_speed_min: float = 440.0
-@export var launch_speed_max: float = 540.0
-@export var bounds: Rect2 = Rect2(100, 0, 120, 180)
+@export var launch_speed_min: float = 880.0
+@export var launch_speed_max: float = 1080.0
+@export var bounds: Rect2 = Rect2(200, 0, 240, 360)
 @export var ball_types: Array[BallType] = []
 
 @onready var ball: Ball = $Ball

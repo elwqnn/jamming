@@ -22,8 +22,8 @@ Run="*res://game/run.gd"
 
 [display]
 
-window/size/viewport_width=320
-window/size/viewport_height=180
+window/size/viewport_width=640
+window/size/viewport_height=360
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"
@@ -66,7 +66,7 @@ launch={
 
 common/physics_ticks_per_second=120
 3d/physics_engine="Jolt Physics"
-2d/default_gravity=400.0
+2d/default_gravity=800.0
 
 [rendering]
 
