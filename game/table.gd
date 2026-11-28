@@ -49,5 +49,5 @@ func _on_ball_broken(at: Vector2, color: Color) -> void:
 	shards.global_position = at
 	shards.color = color
 	shards.restart()
-	ball.respawn(start_point.global_position)
+	_drain()
 	ball.hide()
