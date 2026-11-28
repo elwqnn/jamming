@@ -5,9 +5,7 @@
 
 [resource]
 default_font = ExtResource("2_6lx7k")
-default_font_size = 34
-Label/constants/line_spacing = 6
-VBoxContainer/constants/separation = 8
+default_font_size = 17
 Title/base_type = &"Label"
-Title/font_sizes/font_size = 34
+Title/font_sizes/font_size = 17
 Title/fonts/font = ExtResource("1_jf26r")

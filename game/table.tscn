@@ -16,27 +16,27 @@
 [ext_resource type="Resource" path="res://assets/bumpers/blue.tres" id="12_blue"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
-a = Vector2(410, 100)
-b = Vector2(432, 88)
+a = Vector2(307.5, 75)
+b = Vector2(324, 66)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drain"]
-size = Vector2(140, 32)
+size = Vector2(105, 24)
 
 [node name="Table" type="Node2D" unique_id=458412740]
 script = ExtResource("1_script")
 ball_types = Array[ExtResource("8_ball_type")]([ExtResource("9_standard"), ExtResource("10_gold")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755655994]
-position = Vector2(320, 180)
+position = Vector2(240, 135)
 texture = ExtResource("2_texture")
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1310655201]
 
 [node name="Outer" type="CollisionPolygon2D" parent="Walls" unique_id=366441050]
-polygon = PackedVector2Array(200, 360, 200, 0, 440, 0, 440, 360, 432, 360, 432, 60, 431, 49.86, 428.04, 40.1, 423.24, 31.12, 416.76, 23.24, 408.88, 16.76, 399.9, 11.96, 390.14, 9, 380, 8, 260, 8, 249.86, 9, 240.1, 11.96, 231.12, 16.76, 223.24, 23.24, 216.76, 31.12, 211.96, 40.1, 209, 49.86, 208, 60, 208, 236, 242, 288, 236, 296, 236, 360)
+polygon = PackedVector2Array(150, 270, 150, 0, 330, 0, 330, 270, 324, 270, 324, 45, 323.25, 37.395, 321.03, 30.075, 317.43, 23.34, 312.57, 17.43, 306.66, 12.57, 299.925, 8.97, 292.605, 6.75, 285, 6, 195, 6, 187.395, 6.75, 180.075, 8.97, 173.34, 12.57, 167.43, 17.43, 162.57, 23.34, 158.97, 30.075, 156.75, 37.395, 156, 45, 156, 177, 181.5, 216, 177, 222, 177, 270)
 
 [node name="Inner" type="CollisionPolygon2D" parent="Walls" unique_id=268385286]
-polygon = PackedVector2Array(404, 104, 410, 100, 410, 352, 432, 352, 432, 360, 376, 360, 376, 296, 370, 288, 404, 236)
+polygon = PackedVector2Array(303, 78, 307.5, 75, 307.5, 264, 324, 264, 324, 270, 282, 270, 282, 222, 277.5, 216, 303, 177)
 
 [node name="Gate" type="StaticBody2D" parent="." unique_id=1958829016]
 
@@ -45,45 +45,45 @@ shape = SubResource("SegmentShape2D_gate")
 one_way_collision = true
 
 [node name="Drain" type="Area2D" parent="." unique_id=824681467]
-position = Vector2(306, 352)
+position = Vector2(229.5, 264)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Drain" unique_id=14635828]
 shape = SubResource("RectangleShape2D_drain")
 
 [node name="StartPoint" type="Marker2D" parent="." unique_id=1576168809]
-position = Vector2(421, 340)
+position = Vector2(315.75, 255)
 
 [node name="BumperLeft" parent="." unique_id=296019727 instance=ExtResource("3_bumper")]
-position = Vector2(260, 96)
+position = Vector2(195, 72)
 type = ExtResource("4_6redj")
 
 [node name="BumperBlue" parent="." instance=ExtResource("3_bumper")]
-position = Vector2(348, 88)
+position = Vector2(261, 66)
 type = ExtResource("12_blue")
 
 [node name="BumperRight" parent="." unique_id=1652589615 instance=ExtResource("3_bumper")]
-position = Vector2(368, 176)
+position = Vector2(276, 132)
 type = ExtResource("5_rim4k")
 
 [node name="BumperCenter" parent="." unique_id=1516253434 instance=ExtResource("3_bumper")]
-position = Vector2(306, 160)
+position = Vector2(230, 120)
 type = ExtResource("6_cv8mq")
 
 [node name="BumperDna" parent="." instance=ExtResource("3_bumper")]
-position = Vector2(244, 176)
+position = Vector2(183, 132)
 type = ExtResource("11_dna")
 
 [node name="FlipperLeft" parent="." unique_id=728115987 instance=ExtResource("4_flipper")]
-position = Vector2(246, 296)
+position = Vector2(184.5, 222)
 
 [node name="FlipperRight" parent="." unique_id=2014628574 instance=ExtResource("4_flipper")]
-position = Vector2(366, 296)
+position = Vector2(274.5, 222)
 side = 1
 action = &"flipper_right"
 ball_color = 2
 
 [node name="Ball" parent="." unique_id=543110430 instance=ExtResource("5_ball")]
-position = Vector2(421, 340)
+position = Vector2(315.75, 255)
 
 [node name="Shards" type="CPUParticles2D" parent="." unique_id=1448974362]
 emitting = false
@@ -91,9 +91,9 @@ lifetime = 0.4
 one_shot = true
 explosiveness = 1.0
 spread = 180.0
-gravity = Vector2(0, 800)
-initial_velocity_min = 80.0
-initial_velocity_max = 160.0
+gravity = Vector2(0, 600)
+initial_velocity_min = 60.0
+initial_velocity_max = 120.0
 scale_amount_min = 2.0
 scale_amount_max = 2.0
 
