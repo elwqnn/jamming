@@ -45,7 +45,7 @@ func _drain(b: Ball) -> void:
 	if b.freeze:
 		return
 	for action: BumperAction in b.type.drain:
-		action.apply(b, _run)
+		action.apply(b, b.shape, _run)
 	_end_ball(b)
 
 

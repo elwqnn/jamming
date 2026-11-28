@@ -2,16 +2,31 @@
 
 [ext_resource type="Script" uid="uid://buem0u7e7fw7x" path="res://game/effects/bumper_type.gd" id="1_type"]
 [ext_resource type="Texture2D" uid="uid://c076d1rsv508u" path="res://assets/bumper.png" id="2_texture"]
+[ext_resource type="Script" uid="uid://cjmbk4bt74w47" path="res://game/effects/accelerate.gd" id="2_y0aai"]
 [ext_resource type="Script" uid="uid://201ve58ixa8t" path="res://game/effects/bumper_effect.gd" id="3_effect"]
 [ext_resource type="Script" uid="uid://ckrls7hjt8f2e" path="res://game/effects/bumper_action.gd" id="4_action"]
 [ext_resource type="Script" uid="uid://bjpd1sxqq0k3d" path="res://game/effects/multiply_mult.gd" id="6_mult"]
 
+[sub_resource type="Resource" id="Resource_p44uo"]
+script = ExtResource("2_y0aai")
+metadata/_custom_type_script = "uid://cjmbk4bt74w47"
+
 [sub_resource type="Resource" id="Resource_sv5jn"]
 script = ExtResource("3_effect")
+actions = Array[ExtResource("4_action")]([SubResource("Resource_p44uo")])
 metadata/_custom_type_script = "uid://201ve58ixa8t"
+
+[sub_resource type="Resource" id="Resource_uvbem"]
+script = ExtResource("2_y0aai")
+metadata/_custom_type_script = "uid://cjmbk4bt74w47"
 
 [sub_resource type="Resource" id="Resource_neutral"]
 script = ExtResource("3_effect")
+actions = Array[ExtResource("4_action")]([SubResource("Resource_uvbem")])
+
+[sub_resource type="Resource" id="Resource_2tuuk"]
+script = ExtResource("2_y0aai")
+metadata/_custom_type_script = "uid://cjmbk4bt74w47"
 
 [sub_resource type="Resource" id="Resource_x4tjk"]
 script = ExtResource("6_mult")
@@ -19,7 +34,7 @@ metadata/_custom_type_script = "uid://bjpd1sxqq0k3d"
 
 [sub_resource type="Resource" id="Resource_red"]
 script = ExtResource("3_effect")
-actions = Array[ExtResource("4_action")]([SubResource("Resource_x4tjk")])
+actions = Array[ExtResource("4_action")]([SubResource("Resource_2tuuk"), SubResource("Resource_x4tjk")])
 
 [resource]
 script = ExtResource("1_type")

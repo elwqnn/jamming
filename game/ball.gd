@@ -58,6 +58,14 @@ var mult: float:
 var max_shots: int:
 	get:
 		return type.max_shots
+		
+var velocity_factor: float:
+	get:
+		return type.velocity_factor
+		
+var decrement_on_bounce: float:
+	get:
+		return type.decrement_on_bounce
 
 var generation: int = 0
 
@@ -67,11 +75,14 @@ var _spawn_point: Vector2
 var _launch_velocity: Vector2
 var _launch_pending: bool = false
 var _chain_pitch: float = 1.0
+var _velocity_factor: float
 var _last_bumper_hit_ms: int = 0
+var _decrement_on_bounce: float
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _cracks: Sprite2D = $Cracks
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
+@onready var shape: CollisionShape2D = $CollisionShape2D
 
 
 func _init() -> void:
@@ -102,6 +113,9 @@ func park(at: Vector2) -> void:
 	global_transform = Transform2D(0.0, at)
 	linear_velocity = Vector2.ZERO
 	angular_velocity = 0.0
+	_velocity_factor = velocity_factor
+	_decrement_on_bounce = decrement_on_bounce
+
 
 
 func split() -> void:

@@ -3,10 +3,15 @@
 [ext_resource type="Script" uid="uid://ckrls7hjt8f2e" path="res://game/effects/bumper_action.gd" id="1_c7i0d"]
 [ext_resource type="Script" uid="uid://dfvwjd6xombdd" path="res://game/effects/change_color.gd" id="2_bl8wg"]
 [ext_resource type="Script" uid="uid://uqqgcklt7uwb" path="res://game/effects/add_chips.gd" id="2_jif2i"]
+[ext_resource type="Script" uid="uid://cjmbk4bt74w47" path="res://game/effects/accelerate.gd" id="2_qotar"]
 [ext_resource type="Script" uid="uid://201ve58ixa8t" path="res://game/effects/bumper_effect.gd" id="3_jif2i"]
 [ext_resource type="Script" uid="uid://bjpd1sxqq0k3d" path="res://game/effects/multiply_mult.gd" id="5_bl8wg"]
 [ext_resource type="Script" uid="uid://buem0u7e7fw7x" path="res://game/effects/bumper_type.gd" id="5_mstcx"]
 [ext_resource type="Texture2D" uid="uid://c076d1rsv508u" path="res://assets/bumper.png" id="6_1ygci"]
+
+[sub_resource type="Resource" id="Resource_vbe1p"]
+script = ExtResource("2_qotar")
+metadata/_custom_type_script = "uid://cjmbk4bt74w47"
 
 [sub_resource type="Resource" id="Resource_cv8mq"]
 script = ExtResource("2_jif2i")
@@ -19,11 +24,20 @@ metadata/_custom_type_script = "uid://dfvwjd6xombdd"
 
 [sub_resource type="Resource" id="Resource_tjlb1"]
 script = ExtResource("3_jif2i")
-actions = Array[ExtResource("1_c7i0d")]([SubResource("Resource_cv8mq"), SubResource("Resource_qp3kq")])
+actions = Array[ExtResource("1_c7i0d")]([SubResource("Resource_vbe1p"), SubResource("Resource_cv8mq"), SubResource("Resource_qp3kq")])
 metadata/_custom_type_script = "uid://201ve58ixa8t"
+
+[sub_resource type="Resource" id="Resource_ix1x8"]
+script = ExtResource("2_qotar")
+metadata/_custom_type_script = "uid://cjmbk4bt74w47"
 
 [sub_resource type="Resource" id="Resource_neutral"]
 script = ExtResource("3_jif2i")
+actions = Array[ExtResource("1_c7i0d")]([SubResource("Resource_ix1x8")])
+
+[sub_resource type="Resource" id="Resource_bqivv"]
+script = ExtResource("2_qotar")
+metadata/_custom_type_script = "uid://cjmbk4bt74w47"
 
 [sub_resource type="Resource" id="Resource_vfekf"]
 script = ExtResource("5_bl8wg")
@@ -35,7 +49,7 @@ metadata/_custom_type_script = "uid://dfvwjd6xombdd"
 
 [sub_resource type="Resource" id="Resource_red"]
 script = ExtResource("3_jif2i")
-actions = Array[ExtResource("1_c7i0d")]([SubResource("Resource_vfekf"), SubResource("Resource_lwfg3")])
+actions = Array[ExtResource("1_c7i0d")]([SubResource("Resource_bqivv"), SubResource("Resource_vfekf"), SubResource("Resource_lwfg3")])
 
 [resource]
 script = ExtResource("5_mstcx")

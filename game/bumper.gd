@@ -3,6 +3,7 @@ extends StaticBody2D
 
 const SfxScript := preload("res://audio/sfx.gd")
 const RunScript := preload("res://game/run.gd")
+const AccelerateScript := preload("res://game/effects/accelerate.gd")
 
 signal hit(ball: Ball)
 
@@ -20,6 +21,7 @@ var last_color: Ball.State = Ball.State.NEUTRAL:
 var _tween: Tween
 
 @onready var _sprite: Sprite2D = $Sprite2D
+@onready var _shape: CollisionShape2D = $CollisionShape2D
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var _run: RunScript = get_node(^"/root/Run")
 
@@ -64,7 +66,7 @@ func _apply(effect: BumperEffect, color: Ball.State, ball: Ball) -> void:
 		ball.used_once[key] = true
 	for action: BumperAction in effect.actions:
 		if action:
-			action.apply(ball, _run)
+			action.apply(ball, _shape, _run)
 
 
 func _bounce() -> void:

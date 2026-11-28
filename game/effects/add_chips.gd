@@ -4,6 +4,6 @@ extends BumperAction
 @export var amount: int = 10
 
 
-func apply(ball: Ball, _run: RunScript) -> void:
+func apply(ball: Ball, element: CollisionShape2D, _run: RunScript) -> void:
 	ball.chips += amount
 	ball.play_scoring(&"scoring_chips")

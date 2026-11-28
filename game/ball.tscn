@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cct08ll7pqtda"]
+[gd_scene format=3 uid="uid://ofsivivg70tw"]
 
 [ext_resource type="Script" uid="uid://osqbkyqenhx5" path="res://game/ball.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bm14521bkic0c" path="res://assets/ball.png" id="2_ball"]

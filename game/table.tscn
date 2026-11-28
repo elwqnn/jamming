@@ -1,18 +1,17 @@
-[gd_scene format=3 uid="uid://d02q7roymbmjd"]
+[gd_scene format=3 uid="uid://dc5tp3uw3jjoo"]
 
 [ext_resource type="Script" uid="uid://rnxbjcf62cug" path="res://game/table.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://b1dlu8c64lm4h" path="res://assets/table.png" id="2_texture"]
-[ext_resource type="PackedScene" uid="uid://dsmusefd1gb0" path="res://game/bumper.tscn" id="3_bumper"]
+[ext_resource type="PackedScene" path="res://game/bumper.tscn" id="3_bumper"]
+[ext_resource type="Resource" uid="uid://brvxrs2kjqarr" path="res://assets/balls/basketball.tres" id="3_dhao2"]
 [ext_resource type="Resource" uid="uid://374a4yylppeq" path="res://assets/bumpers/red.tres" id="4_6redj"]
 [ext_resource type="PackedScene" path="res://game/flipper.tscn" id="4_flipper"]
-[ext_resource type="PackedScene" uid="uid://cct08ll7pqtda" path="res://game/ball.tscn" id="5_ball"]
+[ext_resource type="PackedScene" uid="uid://ofsivivg70tw" path="res://game/ball.tscn" id="5_ball"]
 [ext_resource type="Resource" uid="uid://b41vj7aumrrg1" path="res://assets/bumpers/tyre.tres" id="5_rim4k"]
 [ext_resource type="Resource" uid="uid://cdi5825s14msg" path="res://assets/bumpers/piggy_bank.tres" id="6_cv8mq"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="7_hud"]
-[ext_resource type="Script" path="res://game/effects/ball_type.gd" id="8_ball_type"]
-[ext_resource type="Resource" path="res://assets/balls/standard.tres" id="9_standard"]
-[ext_resource type="Resource" path="res://assets/balls/gold.tres" id="10_gold"]
-[ext_resource type="Resource" path="res://assets/bumpers/dna.tres" id="11_dna"]
+[ext_resource type="Script" uid="uid://n7ci4k2ofkap" path="res://game/effects/ball_type.gd" id="8_ball_type"]
+[ext_resource type="Resource" uid="uid://dbweihxift5wm" path="res://assets/bumpers/dna.tres" id="11_dna"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
 a = Vector2(205, 50)
@@ -23,7 +22,7 @@ size = Vector2(70, 16)
 
 [node name="Table" type="Node2D" unique_id=458412740]
 script = ExtResource("1_script")
-ball_types = Array[ExtResource("8_ball_type")]([ExtResource("9_standard"), ExtResource("10_gold")])
+ball_types = Array[ExtResource("8_ball_type")]([ExtResource("3_dhao2")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755655994]
 position = Vector2(160, 90)
@@ -64,7 +63,7 @@ type = ExtResource("5_rim4k")
 position = Vector2(154, 72)
 type = ExtResource("6_cv8mq")
 
-[node name="BumperDna" parent="." instance=ExtResource("3_bumper")]
+[node name="BumperDna" parent="." unique_id=1110408161 instance=ExtResource("3_bumper")]
 position = Vector2(122, 90)
 type = ExtResource("11_dna")
 

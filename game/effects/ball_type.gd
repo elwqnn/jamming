@@ -5,3 +5,5 @@ extends Resource
 @export_range(0, 99) var max_shots: int = 4
 @export var max_generations: int = 0
 @export var drain: Array[BumperAction] = []
+@export var velocity_factor: float = 1.5
+@export var decrement_on_bounce: float = 0

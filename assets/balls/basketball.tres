@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BallType" format=3 uid="uid://brvxrs2kjqarr"]
+
+[ext_resource type="Script" uid="uid://ckrls7hjt8f2e" path="res://game/effects/bumper_action.gd" id="1_krsny"]
+[ext_resource type="Script" uid="uid://n7ci4k2ofkap" path="res://game/effects/ball_type.gd" id="1_type"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uc2ht"]
+load_path = "res://.godot/imported/ball.png-ca93c4f2e7b7f8325cbd933673092ff4.ctex"
+
+[resource]
+script = ExtResource("1_type")
+texture = SubResource("CompressedTexture2D_uc2ht")
+max_generations = 2
+velocity_factor = 2.0
+decrement_on_bounce = 0.2
