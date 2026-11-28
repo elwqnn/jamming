@@ -1,7 +1,7 @@
 class_name AddChips
 extends BumperAction
 
-@export var amount: int = 0
+@export var amount: int = 10
 
 
 func apply(ball: Ball, _run: RunScript) -> void:

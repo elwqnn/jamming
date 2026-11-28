@@ -1,7 +1,7 @@
 class_name MultiplyMult
 extends BumperAction
 
-@export var factor: float = 1.0
+@export var factor: float = 1.2
 
 
 func apply(ball: Ball, _run: RunScript) -> void:
