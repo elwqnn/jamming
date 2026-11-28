@@ -2,7 +2,7 @@ class_name ChangeColor
 extends BumperAction
 
 
-func apply(_ball: Ball, run: RunScript) -> void:
+func apply(_ball: Ball, _element: CollisionShape2D, run: RunScript) -> void:
 	var color: Ball.State = _ball.state
 	match color:
 		Ball.State.BLUE:

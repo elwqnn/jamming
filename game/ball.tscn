@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://osqbkyqenhx5" path="res://game/ball.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bm14521bkic0c" path="res://assets/ball.png" id="2_ball"]
 [ext_resource type="Texture2D" uid="uid://uimf554snvep" path="res://assets/ball_cracks.png" id="3_cracks"]
-[ext_resource type="Resource" path="res://assets/balls/standard.tres" id="4_standard"]
+[ext_resource type="Resource" uid="uid://dayk1v6o0tc50" path="res://assets/balls/standard.tres" id="4_standard"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ball"]
 friction = 0.3

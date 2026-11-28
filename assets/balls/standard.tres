@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="BallType" format=3]
+[gd_resource type="Resource" script_class="BallType" format=3 uid="uid://dayk1v6o0tc50"]
 
-[ext_resource type="Script" path="res://game/effects/ball_type.gd" id="1_type"]
-[ext_resource type="Texture2D" path="res://assets/ball.png" id="2_texture"]
+[ext_resource type="Script" uid="uid://ckrls7hjt8f2e" path="res://game/effects/bumper_action.gd" id="1_42yp5"]
+[ext_resource type="Script" uid="uid://n7ci4k2ofkap" path="res://game/effects/ball_type.gd" id="1_type"]
+[ext_resource type="Texture2D" uid="uid://bm14521bkic0c" path="res://assets/ball.png" id="2_texture"]
 
 [resource]
 script = ExtResource("1_type")
 texture = ExtResource("2_texture")
-max_shots = 4
 max_generations = 2
