@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BallType" format=3]
+
+[ext_resource type="Script" path="res://game/effects/ball_type.gd" id="1_type"]
+[ext_resource type="Texture2D" path="res://assets/ball_gold.png" id="2_texture"]
+[ext_resource type="Script" path="res://game/effects/bumper_action.gd" id="3_action"]
+[ext_resource type="Script" path="res://game/effects/give_money.gd" id="4_money"]
+
+[sub_resource type="Resource" id="Resource_money"]
+script = ExtResource("4_money")
+amount = 1
+
+[resource]
+script = ExtResource("1_type")
+texture = ExtResource("2_texture")
+max_shots = 4
+max_generations = 2
+drain = Array[ExtResource("3_action")]([SubResource("Resource_money")])

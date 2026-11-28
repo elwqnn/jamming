@@ -9,6 +9,9 @@
 [ext_resource type="Resource" uid="uid://b41vj7aumrrg1" path="res://assets/bumpers/tyre.tres" id="5_rim4k"]
 [ext_resource type="Resource" uid="uid://cdi5825s14msg" path="res://assets/bumpers/piggy_bank.tres" id="6_cv8mq"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="7_hud"]
+[ext_resource type="Script" path="res://game/effects/ball_type.gd" id="8_ball_type"]
+[ext_resource type="Resource" path="res://assets/balls/standard.tres" id="9_standard"]
+[ext_resource type="Resource" path="res://assets/balls/gold.tres" id="10_gold"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
 a = Vector2(205, 50)
@@ -19,6 +22,7 @@ size = Vector2(70, 16)
 
 [node name="Table" type="Node2D" unique_id=458412740]
 script = ExtResource("1_script")
+ball_types = Array[ExtResource("8_ball_type")]([ExtResource("9_standard"), ExtResource("10_gold")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755655994]
 position = Vector2(160, 90)

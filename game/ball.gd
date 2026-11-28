@@ -9,7 +9,11 @@ signal counters_changed
 
 enum State { NEUTRAL, BLUE, RED }
 
-@export_range(0, 99) var max_shots: int = 4
+@export var type: BallType:
+	set(value):
+		type = value
+		if is_node_ready():
+			_sprite.texture = type.texture
 @export_color_no_alpha var neutral_shard_color: Color
 @export_color_no_alpha var blue_shard_color: Color
 @export_color_no_alpha var red_shard_color: Color
@@ -36,6 +40,12 @@ var mult: float = 1.0:
 		mult = value
 		counters_changed.emit()
 
+var max_shots: int:
+	get:
+		return type.max_shots
+
+var generation: int = 0
+
 var used_once: Dictionary[String, bool] = {}
 
 var _spawn_point: Vector2
@@ -51,6 +61,7 @@ var _last_bumper_hit_ms: int = 0
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	_sprite.texture = type.texture
 	shots = max_shots
 
 
@@ -63,6 +74,7 @@ func respawn(at: Vector2) -> void:
 	angular_velocity = 0.0
 	state = State.NEUTRAL
 	shots = max_shots
+	generation = 0
 	chips = 0
 	mult = 1.0
 	used_once.clear()
