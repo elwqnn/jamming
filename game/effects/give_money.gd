@@ -4,5 +4,6 @@ extends BumperAction
 @export var amount: int = 0
 
 
-func apply(_ball: Ball, run: RunScript) -> void:
+func apply(ball: Ball, run: RunScript) -> void:
 	run.money += amount
+	ball.play_scoring(&"scoring_money")

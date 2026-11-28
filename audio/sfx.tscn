@@ -1,12 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b5odte1fp1t7k"]
 
-[ext_resource type="Script" path="res://audio/sfx.gd" id="1_script"]
-[ext_resource type="AudioStream" path="res://assets/sounds/bumper_high.wav" id="2_bumper_high"]
-[ext_resource type="AudioStream" path="res://assets/sounds/bumper_low.wav" id="3_bumper_low"]
-[ext_resource type="AudioStream" path="res://assets/sounds/flipper.wav" id="4_flipper"]
-[ext_resource type="AudioStream" path="res://assets/sounds/break.wav" id="5_break"]
-[ext_resource type="AudioStream" path="res://assets/sounds/scoring_chips.wav" id="6_scoring_chips"]
-[ext_resource type="AudioStream" path="res://assets/sounds/scoring_mult.wav" id="7_scoring_mult"]
+[ext_resource type="Script" uid="uid://746dsummyias" path="res://audio/sfx.gd" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://blfxyhb6ql1ft" path="res://assets/sounds/bumper_high.wav" id="2_bumper_high"]
+[ext_resource type="AudioStream" uid="uid://sk6jcpo441xs" path="res://assets/sounds/bumper_low.wav" id="3_bumper_low"]
+[ext_resource type="AudioStream" uid="uid://c6ctjqdo7n7ce" path="res://assets/sounds/flipper.wav" id="4_flipper"]
+[ext_resource type="AudioStream" uid="uid://ddsabia3x0v75" path="res://assets/sounds/break.wav" id="5_break"]
+[ext_resource type="AudioStream" uid="uid://drktgcjl6v6yc" path="res://assets/sounds/scoring_chips.wav" id="6_scoring_chips"]
+[ext_resource type="AudioStream" uid="uid://brka15pf8e1ov" path="res://assets/sounds/scoring_mult.wav" id="7_scoring_mult"]
+[ext_resource type="AudioStream" uid="uid://b2kt3i15jb20v" path="res://assets/sounds/scoring_money.wav" id="8_urat6"]
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_bumper"]
 stream_count = 2
@@ -30,28 +31,26 @@ random_pitch = 1.05
 streams_count = 1
 stream_0/stream = ExtResource("5_break")
 
-[node name="Sfx" type="Node"]
+[node name="Sfx" type="Node" unique_id=1611519302]
 script = ExtResource("1_script")
 
-[node name="bumper" type="AudioStreamPlayer" parent="."]
+[node name="bumper" type="AudioStreamPlayer" parent="." unique_id=1994925350]
 stream = SubResource("AudioStreamRandomizer_bumper")
 max_polyphony = 4
-bus = &"Master"
 
-[node name="flipper" type="AudioStreamPlayer" parent="."]
+[node name="flipper" type="AudioStreamPlayer" parent="." unique_id=1439903455]
 stream = SubResource("AudioStreamRandomizer_flipper")
 max_polyphony = 4
-bus = &"Master"
 
-[node name="break" type="AudioStreamPlayer" parent="."]
+[node name="break" type="AudioStreamPlayer" parent="." unique_id=1090245222]
 stream = SubResource("AudioStreamRandomizer_break")
 max_polyphony = 4
-bus = &"Master"
 
-[node name="scoring_chips" type="AudioStreamPlayer" parent="."]
+[node name="scoring_chips" type="AudioStreamPlayer" parent="." unique_id=1544909581]
 stream = ExtResource("6_scoring_chips")
-bus = &"Master"
 
-[node name="scoring_mult" type="AudioStreamPlayer" parent="."]
+[node name="scoring_mult" type="AudioStreamPlayer" parent="." unique_id=193053625]
 stream = ExtResource("7_scoring_mult")
-bus = &"Master"
+
+[node name="scoring_money" type="AudioStreamPlayer" parent="." unique_id=190549479]
+stream = ExtResource("8_urat6")
