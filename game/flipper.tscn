@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/flipper.png" id="2_texture"]
 
 [node name="Flipper" type="AnimatableBody2D"]
+process_physics_priority = 1
 script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

@@ -1,26 +1,36 @@
 class_name Ball
 extends RigidBody2D
 
+signal broken(at: Vector2, color: Color)
+
 enum State { NEUTRAL, BLUE, RED }
 
-@export var neutral_texture: Texture2D
-@export var blue_texture: Texture2D
-@export var red_texture: Texture2D
+@export_range(0, 99) var max_shots: int = 4
+@export_color_no_alpha var neutral_shard_color: Color
+@export_color_no_alpha var blue_shard_color: Color
+@export_color_no_alpha var red_shard_color: Color
 
 var state: State = State.NEUTRAL:
 	set(value):
 		state = value
-		_sprite.texture = _texture_of(value)
+		_sprite.frame = value
+
+var shots: int = 0:
+	set(value):
+		shots = value
+		_cracks.frame = _crack_frame_of(value)
 
 var _spawn_point: Vector2
 var _launch_velocity: Vector2
 var _launch_pending: bool = false
 
 @onready var _sprite: Sprite2D = $Sprite2D
+@onready var _cracks: Sprite2D = $Cracks
 
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	shots = max_shots
 
 
 func respawn(at: Vector2) -> void:
@@ -31,12 +41,35 @@ func respawn(at: Vector2) -> void:
 	linear_velocity = Vector2.ZERO
 	angular_velocity = 0.0
 	state = State.NEUTRAL
+	shots = max_shots
 
 
 func launch(velocity: Vector2) -> void:
 	_launch_velocity = velocity
 	_launch_pending = true
 	freeze = false
+
+
+func take_shot(color: State) -> void:
+	if shots <= 0:
+		shatter()
+		return
+	shots -= 1
+	state = color
+
+
+func shatter() -> void:
+	broken.emit(global_position, _shard_color_of(state))
+
+
+func _physics_process(_delta: float) -> void:
+	if freeze:
+		return
+	for body: Node in get_colliding_bodies():
+		if body.has_method(&"on_ball_touching"):
+			body.call(&"on_ball_touching", self)
+			if freeze:
+				return
 
 
 func _integrate_forces(body_state: PhysicsDirectBodyState2D) -> void:
@@ -47,13 +80,20 @@ func _integrate_forces(body_state: PhysicsDirectBodyState2D) -> void:
 		body_state.angular_velocity = 0.0
 
 
-func _texture_of(value: State) -> Texture2D:
+func _shard_color_of(value: State) -> Color:
 	match value:
 		State.BLUE:
-			return blue_texture
+			return blue_shard_color
 		State.RED:
-			return red_texture
-	return neutral_texture
+			return red_shard_color
+	return neutral_shard_color
+
+
+func _crack_frame_of(value: int) -> int:
+	if value >= max_shots:
+		return 0
+	var last: int = _cracks.hframes - 1
+	return clampi(ceili((max_shots - value) * last / float(max_shots)), 1, last)
 
 
 func _on_body_entered(body: Node) -> void:
