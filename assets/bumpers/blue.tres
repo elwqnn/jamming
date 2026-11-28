@@ -25,7 +25,6 @@ script = ExtResource("2_8m2oi")
 [resource]
 script = ExtResource("5_4enmb")
 texture = ExtResource("6_it318")
-radius = 22.5
 frames = ExtResource("7_frames")
 blue = SubResource("Resource_sv5jn")
 red = SubResource("Resource_red")

@@ -21,7 +21,6 @@ var _tween: Tween
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _animated: AnimatedSprite2D = $AnimatedSprite2D
-@onready var _shape: CollisionShape2D = $CollisionShape2D
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var _run: RunScript = get_node(^"/root/Run")
 
@@ -32,7 +31,6 @@ func _ready() -> void:
 		return
 	_sprite.texture = type.texture
 	_sprite.hframes = type.hframes
-	(_shape.shape as CircleShape2D).radius = type.radius
 	if type.frames:
 		_sprite.visible = false
 		_animated.visible = true
