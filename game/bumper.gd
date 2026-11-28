@@ -11,6 +11,12 @@ signal hit(ball: Ball)
 @export var bounce_scale: float = 1.25
 @export_range(0.01, 1.0, 0.01, "suffix:s") var bounce_time: float = 0.1
 
+var last_color: Ball.State = Ball.State.NEUTRAL:
+	set(value):
+		last_color = value
+		if type and type.hframes > 1:
+			_sprite.frame = value
+
 var _tween: Tween
 
 @onready var _sprite: Sprite2D = $Sprite2D
@@ -21,6 +27,7 @@ var _tween: Tween
 func _ready() -> void:
 	if type:
 		_sprite.texture = type.texture
+		_sprite.hframes = type.hframes
 
 
 func on_ball_contact(ball: Ball) -> void:
@@ -30,6 +37,7 @@ func on_ball_contact(ball: Ball) -> void:
 	_sfx.play(&"bumper")
 	_bounce()
 	_apply(_effect_of(color), color, ball)
+	last_color = color
 	hit.emit(ball)
 
 
@@ -46,6 +54,8 @@ func _effect_of(color: Ball.State) -> BumperEffect:
 
 func _apply(effect: BumperEffect, color: Ball.State, ball: Ball) -> void:
 	if not effect:
+		return
+	if effect.on_color_switch and (last_color == Ball.State.NEUTRAL or last_color == color):
 		return
 	if effect.once_per_ball:
 		var key: String = "%d %d" % [get_instance_id(), color]

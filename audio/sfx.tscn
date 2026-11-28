@@ -48,9 +48,12 @@ max_polyphony = 4
 
 [node name="scoring_chips" type="AudioStreamPlayer" parent="." unique_id=1544909581]
 stream = ExtResource("6_scoring_chips")
+metadata/voices = 4
 
 [node name="scoring_mult" type="AudioStreamPlayer" parent="." unique_id=193053625]
 stream = ExtResource("7_scoring_mult")
+metadata/voices = 4
 
 [node name="scoring_money" type="AudioStreamPlayer" parent="." unique_id=190549479]
 stream = ExtResource("8_urat6")
+metadata/voices = 4
