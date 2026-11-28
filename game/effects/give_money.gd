@@ -1,7 +1,7 @@
 class_name GiveMoney
 extends BumperAction
 
-@export var amount: int = 0
+@export var amount: int = 5
 
 
 func apply(ball: Ball, run: RunScript) -> void:

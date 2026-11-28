@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BumperType" format=3 uid="uid://b41vj7aumrrg1"]
+
+[ext_resource type="Script" uid="uid://ckrls7hjt8f2e" path="res://game/effects/bumper_action.gd" id="1_ml6mc"]
+[ext_resource type="Script" uid="uid://201ve58ixa8t" path="res://game/effects/bumper_effect.gd" id="2_ijbxb"]
+[ext_resource type="Script" uid="uid://cjmbk4bt74w47" path="res://game/effects/accelerate.gd" id="2_ml6mc"]
+[ext_resource type="Script" uid="uid://buem0u7e7fw7x" path="res://game/effects/bumper_type.gd" id="4_is2cv"]
+[ext_resource type="Texture2D" uid="uid://c076d1rsv508u" path="res://assets/bumper.png" id="5_erab8"]
+
+[sub_resource type="Resource" id="Resource_rim4k"]
+script = ExtResource("2_ml6mc")
+metadata/_custom_type_script = "uid://cjmbk4bt74w47"
+
+[sub_resource type="Resource" id="Resource_sv5jn"]
+script = ExtResource("2_ijbxb")
+actions = Array[ExtResource("1_ml6mc")]([SubResource("Resource_rim4k")])
+metadata/_custom_type_script = "uid://201ve58ixa8t"
+
+[sub_resource type="Resource" id="Resource_16l0c"]
+script = ExtResource("2_ml6mc")
+metadata/_custom_type_script = "uid://cjmbk4bt74w47"
+
+[sub_resource type="Resource" id="Resource_neutral"]
+script = ExtResource("2_ijbxb")
+actions = Array[ExtResource("1_ml6mc")]([SubResource("Resource_16l0c")])
+
+[sub_resource type="Resource" id="Resource_cv8mq"]
+script = ExtResource("2_ml6mc")
+metadata/_custom_type_script = "uid://cjmbk4bt74w47"
+
+[sub_resource type="Resource" id="Resource_red"]
+script = ExtResource("2_ijbxb")
+actions = Array[ExtResource("1_ml6mc")]([SubResource("Resource_cv8mq")])
+
+[resource]
+script = ExtResource("4_is2cv")
+texture = ExtResource("5_erab8")
+blue = SubResource("Resource_sv5jn")
+red = SubResource("Resource_red")
+neutral = SubResource("Resource_neutral")

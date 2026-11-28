@@ -4,10 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://b1dlu8c64lm4h" path="res://assets/table.png" id="2_texture"]
 [ext_resource type="PackedScene" uid="uid://dsmusefd1gb0" path="res://game/bumper.tscn" id="3_bumper"]
 [ext_resource type="Resource" uid="uid://374a4yylppeq" path="res://assets/bumpers/red.tres" id="4_6redj"]
-[ext_resource type="Resource" uid="uid://drv4ajjgosc1x" path="res://assets/bumpers/change_color.tres" id="4_evska"]
 [ext_resource type="PackedScene" path="res://game/flipper.tscn" id="4_flipper"]
 [ext_resource type="PackedScene" uid="uid://cct08ll7pqtda" path="res://game/ball.tscn" id="5_ball"]
-[ext_resource type="Resource" uid="uid://bpnwo74h3id5" path="res://assets/bumpers/blue.tres" id="6_rim4k"]
+[ext_resource type="Resource" uid="uid://b41vj7aumrrg1" path="res://assets/bumpers/tyre.tres" id="5_rim4k"]
+[ext_resource type="Resource" uid="uid://cdi5825s14msg" path="res://assets/bumpers/piggy_bank.tres" id="6_cv8mq"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="7_hud"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
@@ -53,11 +53,11 @@ type = ExtResource("4_6redj")
 
 [node name="BumperRight" parent="." unique_id=1652589615 instance=ExtResource("3_bumper")]
 position = Vector2(176, 45)
-type = ExtResource("4_evska")
+type = ExtResource("5_rim4k")
 
 [node name="BumperCenter" parent="." unique_id=1516253434 instance=ExtResource("3_bumper")]
 position = Vector2(154, 72)
-type = ExtResource("6_rim4k")
+type = ExtResource("6_cv8mq")
 
 [node name="FlipperLeft" parent="." unique_id=728115987 instance=ExtResource("4_flipper")]
 position = Vector2(123, 148)
