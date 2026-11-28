@@ -44,7 +44,7 @@ func _playing() -> bool:
 func _drain(b: Ball) -> void:
 	if b.freeze:
 		return
-	for action: BumperAction in b.type.drain:
+	for action: Action in b.type.drain:
 		action.apply(b, _run)
 	_end_ball(b)
 

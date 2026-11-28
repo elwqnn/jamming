@@ -1,13 +1,10 @@
 class_name ChangeColor
-extends BumperAction
+extends Action
 
 
-func apply(_ball: Ball, run: RunScript) -> void:
-	var color: Ball.State = _ball.state
-	match color:
+func apply(ball: Ball, _run: RunScript) -> void:
+	match ball.state:
 		Ball.State.BLUE:
-			_ball.state = Ball.State.RED
+			ball.state = Ball.State.RED
 		Ball.State.RED:
-			_ball.state = Ball.State.BLUE
-		
-	
+			ball.state = Ball.State.BLUE

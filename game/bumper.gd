@@ -62,7 +62,7 @@ func _apply(effect: BumperEffect, color: Ball.State, ball: Ball) -> void:
 		if ball.used_once.has(key):
 			return
 		ball.used_once[key] = true
-	for action: BumperAction in effect.actions:
+	for action: Action in effect.actions:
 		if action:
 			action.apply(ball, _run)
 

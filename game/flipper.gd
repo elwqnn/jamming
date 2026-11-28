@@ -51,3 +51,7 @@ func on_ball_touching(ball: Ball) -> void:
 	if _stroke and not _stroke_used:
 		_stroke_used = true
 		ball.take_shot(ball_color)
+
+
+func on_ball_contact(ball: Ball) -> void:
+	ball.reset_chain()

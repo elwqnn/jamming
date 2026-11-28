@@ -1,5 +1,5 @@
 class_name AddChips
-extends BumperAction
+extends Action
 
 @export var amount: int = 10
 

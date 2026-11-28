@@ -1,4 +1,4 @@
-class_name BumperAction
+class_name Action
 extends Resource
 
 const RunScript := preload("res://game/run.gd")

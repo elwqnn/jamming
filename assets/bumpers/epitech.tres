@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BumperType" format=3 uid="uid://duwqnosh3brh"]
 
-[ext_resource type="Script" uid="uid://ckrls7hjt8f2e" path="res://game/effects/bumper_action.gd" id="1_616qm"]
+[ext_resource type="Script" uid="uid://ckrls7hjt8f2e" path="res://game/effects/action.gd" id="1_616qm"]
 [ext_resource type="Script" uid="uid://b4n3s8co55oge" path="res://game/effects/give_money.gd" id="2_umf3k"]
 [ext_resource type="Script" uid="uid://201ve58ixa8t" path="res://game/effects/bumper_effect.gd" id="3_ywfq1"]
 [ext_resource type="Script" uid="uid://buem0u7e7fw7x" path="res://game/effects/bumper_type.gd" id="4_dj845"]

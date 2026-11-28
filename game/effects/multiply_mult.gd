@@ -1,5 +1,5 @@
 class_name MultiplyMult
-extends BumperAction
+extends Action
 
 @export var factor: float = 1.2
 

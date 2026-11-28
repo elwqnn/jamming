@@ -67,7 +67,7 @@ var _spawn_point: Vector2
 var _launch_velocity: Vector2
 var _launch_pending: bool = false
 var _chain_pitch: float = 1.0
-var _last_bumper_hit_ms: int = 0
+var _last_scoring_ms: int = 0
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _cracks: Sprite2D = $Cracks
@@ -92,7 +92,7 @@ func respawn(at: Vector2) -> void:
 	_join(Group.new())
 	_emit_counters()
 	used_once.clear()
-	_reset_chain()
+	reset_chain()
 
 
 func park(at: Vector2) -> void:
@@ -166,9 +166,9 @@ func _integrate_forces(body_state: PhysicsDirectBodyState2D) -> void:
 
 func play_scoring(id: StringName) -> void:
 	var now: int = Time.get_ticks_msec()
-	if now - _last_bumper_hit_ms > chain_timeout * 1000.0:
-		_reset_chain()
-	_last_bumper_hit_ms = now
+	if now - _last_scoring_ms > chain_timeout * 1000.0:
+		reset_chain()
+	_last_scoring_ms = now
 	_sfx.play(id, _chain_pitch)
 	_chain_pitch = minf(_chain_pitch * SEMITONE, chain_pitch_max)
 
@@ -187,7 +187,7 @@ func _copy_look(color: State) -> void:
 	state = color
 
 
-func _reset_chain() -> void:
+func reset_chain() -> void:
 	_chain_pitch = 1.0
 
 
@@ -208,7 +208,5 @@ func _crack_frame_of(value: int) -> int:
 
 
 func _on_body_entered(body: Node) -> void:
-	if body is Flipper:
-		_reset_chain()
 	if body.has_method(&"on_ball_contact"):
 		body.call(&"on_ball_contact", self)
