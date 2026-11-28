@@ -1,6 +1,9 @@
 class_name Ball
 extends RigidBody2D
 
+const SfxScript := preload("res://audio/sfx.gd")
+const SEMITONE: float = pow(2.0, 1.0 / 12.0)
+
 signal broken(at: Vector2, color: Color)
 signal counters_changed
 
@@ -10,6 +13,8 @@ enum State { NEUTRAL, BLUE, RED }
 @export_color_no_alpha var neutral_shard_color: Color
 @export_color_no_alpha var blue_shard_color: Color
 @export_color_no_alpha var red_shard_color: Color
+@export var chain_timeout: float = 0.5
+@export var chain_pitch_max: float = 2.0
 
 var state: State = State.NEUTRAL:
 	set(value):
@@ -36,9 +41,12 @@ var used_once: Dictionary[String, bool] = {}
 var _spawn_point: Vector2
 var _launch_velocity: Vector2
 var _launch_pending: bool = false
+var _chain_pitch: float = 1.0
+var _last_bumper_hit_ms: int = 0
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _cracks: Sprite2D = $Cracks
+@onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 
 
 func _ready() -> void:
@@ -58,6 +66,7 @@ func respawn(at: Vector2) -> void:
 	chips = 0
 	mult = 1.0
 	used_once.clear()
+	_reset_chain()
 
 
 func ball_score() -> int:
@@ -100,6 +109,19 @@ func _integrate_forces(body_state: PhysicsDirectBodyState2D) -> void:
 		body_state.angular_velocity = 0.0
 
 
+func _play_scoring() -> void:
+	var now: int = Time.get_ticks_msec()
+	if now - _last_bumper_hit_ms > chain_timeout * 1000.0:
+		_reset_chain()
+	_last_bumper_hit_ms = now
+	_sfx.play(&"scoring", _chain_pitch)
+	_chain_pitch = minf(_chain_pitch * SEMITONE, chain_pitch_max)
+
+
+func _reset_chain() -> void:
+	_chain_pitch = 1.0
+
+
 func _shard_color_of(value: State) -> Color:
 	match value:
 		State.BLUE:
@@ -117,5 +139,9 @@ func _crack_frame_of(value: int) -> int:
 
 
 func _on_body_entered(body: Node) -> void:
+	if body is Bumper:
+		_play_scoring()
+	elif body is Flipper:
+		_reset_chain()
 	if body.has_method(&"on_ball_contact"):
 		body.call(&"on_ball_contact", self)
