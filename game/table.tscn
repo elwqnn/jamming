@@ -13,6 +13,7 @@
 [ext_resource type="Resource" path="res://assets/balls/standard.tres" id="9_standard"]
 [ext_resource type="Resource" path="res://assets/balls/gold.tres" id="10_gold"]
 [ext_resource type="Resource" path="res://assets/bumpers/dna.tres" id="11_dna"]
+[ext_resource type="Resource" path="res://assets/bumpers/blue.tres" id="12_blue"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
 a = Vector2(410, 100)
@@ -35,7 +36,7 @@ texture = ExtResource("2_texture")
 polygon = PackedVector2Array(200, 360, 200, 0, 440, 0, 440, 360, 432, 360, 432, 60, 431, 49.86, 428.04, 40.1, 423.24, 31.12, 416.76, 23.24, 408.88, 16.76, 399.9, 11.96, 390.14, 9, 380, 8, 260, 8, 249.86, 9, 240.1, 11.96, 231.12, 16.76, 223.24, 23.24, 216.76, 31.12, 211.96, 40.1, 209, 49.86, 208, 60, 208, 236, 242, 288, 236, 296, 236, 360)
 
 [node name="Inner" type="CollisionPolygon2D" parent="Walls" unique_id=268385286]
-polygon = PackedVector2Array(404, 100, 410, 100, 410, 352, 432, 352, 432, 360, 376, 360, 376, 296, 370, 288, 404, 236)
+polygon = PackedVector2Array(404, 104, 410, 100, 410, 352, 432, 352, 432, 360, 376, 360, 376, 296, 370, 288, 404, 236)
 
 [node name="Gate" type="StaticBody2D" parent="." unique_id=1958829016]
 
@@ -53,19 +54,23 @@ shape = SubResource("RectangleShape2D_drain")
 position = Vector2(421, 340)
 
 [node name="BumperLeft" parent="." unique_id=296019727 instance=ExtResource("3_bumper")]
-position = Vector2(260, 90)
+position = Vector2(260, 96)
 type = ExtResource("4_6redj")
 
+[node name="BumperBlue" parent="." instance=ExtResource("3_bumper")]
+position = Vector2(348, 88)
+type = ExtResource("12_blue")
+
 [node name="BumperRight" parent="." unique_id=1652589615 instance=ExtResource("3_bumper")]
-position = Vector2(352, 90)
+position = Vector2(368, 176)
 type = ExtResource("5_rim4k")
 
 [node name="BumperCenter" parent="." unique_id=1516253434 instance=ExtResource("3_bumper")]
-position = Vector2(308, 144)
+position = Vector2(306, 160)
 type = ExtResource("6_cv8mq")
 
 [node name="BumperDna" parent="." instance=ExtResource("3_bumper")]
-position = Vector2(244, 180)
+position = Vector2(244, 176)
 type = ExtResource("11_dna")
 
 [node name="FlipperLeft" parent="." unique_id=728115987 instance=ExtResource("4_flipper")]
