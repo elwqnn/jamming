@@ -13,6 +13,7 @@ radius = 4.0
 
 [node name="Ball" type="RigidBody2D" unique_id=294877736]
 physics_material_override = SubResource("PhysicsMaterial_ball")
+gravity_scale = 0.7
 can_sleep = false
 freeze_mode = 1
 continuous_cd = 2
