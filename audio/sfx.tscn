@@ -1,6 +1,47 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://audio/sfx.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/sounds/bumper_high.wav" id="2_bumper_high"]
+[ext_resource type="AudioStream" path="res://assets/sounds/bumper_low.wav" id="3_bumper_low"]
+[ext_resource type="AudioStream" path="res://assets/sounds/flipper.wav" id="4_flipper"]
+[ext_resource type="AudioStream" path="res://assets/sounds/break.wav" id="5_break"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_bumper"]
+stream_count = 2
+stream_0/stream = ExtResource("2_bumper_high")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("3_bumper_low")
+stream_1/volume = 0.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bumper"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = SubResource("AudioStreamSynchronized_bumper")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_flipper"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("4_flipper")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_break"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("5_break")
 
 [node name="Sfx" type="Node"]
 script = ExtResource("1_script")
+
+[node name="bumper" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_bumper")
+max_polyphony = 4
+bus = &"Master"
+
+[node name="flipper" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_flipper")
+max_polyphony = 4
+bus = &"Master"
+
+[node name="break" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_break")
+max_polyphony = 4
+bus = &"Master"

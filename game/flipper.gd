@@ -13,6 +13,8 @@ enum Facing { LEFT, RIGHT }
 @export var ball_color: Ball.State = Ball.State.BLUE
 
 var _sign: float = 1.0
+var _stroke: bool = false
+var _stroke_used: bool = false
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
@@ -33,11 +35,19 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	var up: float = deg_to_rad(up_angle * _sign)
 	if Input.is_action_just_pressed(action):
 		_sfx.play(&"flipper")
-	var target: float = up_angle if Input.is_action_pressed(action) else rest_angle
-	rotation = move_toward(rotation, deg_to_rad(target * _sign), deg_to_rad(angular_speed) * delta)
+		_stroke = true
+		_stroke_used = false
+	var pressed: bool = Input.is_action_pressed(action)
+	if not pressed or is_equal_approx(rotation, up):
+		_stroke = false
+	var target: float = up if pressed else deg_to_rad(rest_angle * _sign)
+	rotation = move_toward(rotation, target, deg_to_rad(angular_speed) * delta)
 
 
-func on_ball_contact(ball: Ball) -> void:
-	ball.state = ball_color
+func on_ball_touching(ball: Ball) -> void:
+	if _stroke and not _stroke_used:
+		_stroke_used = true
+		ball.take_shot(ball_color)

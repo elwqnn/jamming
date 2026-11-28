@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kp1whwhv4j2w"
-path="res://.godot/imported/ball_neutral.png-c57cd0d0c3e47f6ba16778b4856afe1d.ctex"
+uid="uid://bm14521bkic0c"
+path="res://.godot/imported/ball.png-ca93c4f2e7b7f8325cbd933673092ff4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ball_neutral.png"
-dest_files=["res://.godot/imported/ball_neutral.png-c57cd0d0c3e47f6ba16778b4856afe1d.ctex"]
+source_file="res://assets/ball.png"
+dest_files=["res://.godot/imported/ball.png-ca93c4f2e7b7f8325cbd933673092ff4.ctex"]
 
 [params]
 

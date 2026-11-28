@@ -1,9 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cct08ll7pqtda"]
 
-[ext_resource type="Script" path="res://game/ball.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/ball_neutral.png" id="2_neutral"]
-[ext_resource type="Texture2D" path="res://assets/ball_blue.png" id="3_blue"]
-[ext_resource type="Texture2D" path="res://assets/ball_red.png" id="4_red"]
+[ext_resource type="Script" uid="uid://osqbkyqenhx5" path="res://game/ball.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bm14521bkic0c" path="res://assets/ball.png" id="2_ball"]
+[ext_resource type="Texture2D" uid="uid://uimf554snvep" path="res://assets/ball_cracks.png" id="3_cracks"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ball"]
 friction = 0.3
@@ -12,20 +11,26 @@ bounce = 0.2
 [sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
 radius = 4.0
 
-[node name="Ball" type="RigidBody2D"]
+[node name="Ball" type="RigidBody2D" unique_id=294877736]
 physics_material_override = SubResource("PhysicsMaterial_ball")
+gravity_scale = 0.7
 can_sleep = false
-continuous_cd = 2
 freeze_mode = 1
+continuous_cd = 2
 contact_monitor = true
 max_contacts_reported = 4
 script = ExtResource("1_script")
-neutral_texture = ExtResource("2_neutral")
-blue_texture = ExtResource("3_blue")
-red_texture = ExtResource("4_red")
+neutral_shard_color = Color(0.92156863, 1, 0.83137256, 1)
+blue_shard_color = Color(0.3254902, 0.6039216, 0.85882354, 1)
+red_shard_color = Color(0.83137256, 0.06666667, 0.18039216, 1)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_neutral")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2071904239]
+texture = ExtResource("2_ball")
+hframes = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="Cracks" type="Sprite2D" parent="." unique_id=1856869884]
+texture = ExtResource("3_cracks")
+hframes = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1648257447]
 shape = SubResource("CircleShape2D_ball")
