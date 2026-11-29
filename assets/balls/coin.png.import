@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2ixm0khoooew"
-path="res://.godot/imported/chip_hit.png-7da6856293b7b4967dba46e0f694c317.ctex"
+uid="uid://cw58gsk2127dh"
+path="res://.godot/imported/coin.png-166b9df4054cb05eaac527060eee4faf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bumpers/chip/chip_hit.png"
-dest_files=["res://.godot/imported/chip_hit.png-7da6856293b7b4967dba46e0f694c317.ctex"]
+source_file="res://assets/balls/coin.png"
+dest_files=["res://.godot/imported/coin.png-166b9df4054cb05eaac527060eee4faf.ctex"]
 
 [params]
 

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dsmusefd1gb0"]
 
 [ext_resource type="Script" uid="uid://80swytasnwpu" path="res://game/bumper.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://c076d1rsv508u" path="res://assets/bumper.png" id="2_texture"]
 [ext_resource type="Script" path="res://game/burst.gd" id="3_burst"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bumper"]
@@ -11,10 +10,6 @@ radius = 12.0
 script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=213598087]
-texture = ExtResource("2_texture")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=693910253]
 shape = SubResource("CircleShape2D_bumper")

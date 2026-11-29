@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5ecqawjukw7d"
-path="res://.godot/imported/ball_gold.png-961c07daadd991326eb80f04327f6493.ctex"
+uid="uid://c8tcstbpxbohq"
+path="res://.godot/imported/dna.png-f5b1f6f29d535b258d8e04621d2ceabc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ball_gold.png"
-dest_files=["res://.godot/imported/ball_gold.png-961c07daadd991326eb80f04327f6493.ctex"]
+source_file="res://assets/bumpers/dna.png"
+dest_files=["res://.godot/imported/dna.png-f5b1f6f29d535b258d8e04621d2ceabc.ctex"]
 
 [params]
 
