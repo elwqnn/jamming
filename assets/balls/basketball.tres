@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BallType" format=3 uid="uid://brvxrs2kjqarr"]
+
+[ext_resource type="Script" uid="uid://ckrls7hjt8f2e" path="res://game/effects/action.gd" id="1_krsny"]
+[ext_resource type="Script" uid="uid://n7ci4k2ofkap" path="res://game/effects/ball_type.gd" id="1_type"]
+[ext_resource type="Texture2D" uid="uid://c53gq0pm3xttv" path="res://assets/balls/basketball.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_type")
+title = "Basketball"
+description = "Bounces a lot, reduced on each bounce."
+texture = ExtResource("2_texture")
+max_generations = 2
+velocity_factor = 2.0
+decrement_on_bounce = 0.2

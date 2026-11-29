@@ -2,10 +2,28 @@
 
 [ext_resource type="FontFile" uid="uid://dma2xvhb1mb4x" path="res://assets/font/spineless.ttf" id="1_jf26r"]
 [ext_resource type="FontFile" uid="uid://b1epj0f4vwhiy" path="res://assets/font/spineless_normal.ttf" id="2_6lx7k"]
+[ext_resource type="FontFile" uid="uid://cfbtiit21q633" path="res://assets/font/not_jam_mono_crooked_8.ttf" id="3_tipfont"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tip"]
+content_margin_left = 3.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 2.0
+bg_color = Color(0.27058825, 0, 0.4509804, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8039216, 0.61960787, 1, 1)
 
 [resource]
 default_font = ExtResource("2_6lx7k")
 default_font_size = 17
+TipPanel/base_type = &"PanelContainer"
+TipPanel/styles/panel = SubResource("StyleBoxFlat_tip")
+TipText/base_type = &"RichTextLabel"
+TipText/font_sizes/normal_font_size = 8
+TipText/fonts/normal_font = ExtResource("3_tipfont")
 Title/base_type = &"Label"
 Title/font_sizes/font_size = 17
 Title/fonts/font = ExtResource("1_jf26r")

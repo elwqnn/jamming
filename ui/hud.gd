@@ -1,12 +1,14 @@
 extends Control
 
 const RunScript := preload("res://game/run.gd")
+const TooltipScript := preload("res://ui/tooltip.gd")
 
 @export var ball: Ball
 
 var _shown_pile: Array[BallType] = []
 
 @onready var _run: RunScript = get_node(^"/root/Run")
+@onready var _tooltip: TooltipScript = get_node(^"/root/Tooltip")
 @onready var _stage: Label = $Left/Stage
 @onready var _score: Label = $Left/Score
 @onready var _chips: Label = $Left/Chips
@@ -21,6 +23,15 @@ func _ready() -> void:
 	_run.changed.connect(_show_run)
 	_show_ball()
 	_show_run()
+	_tooltip.attach(_chips, func() -> String:
+		return "%s earned by the ball.\n%s multiplies %s when the ball ends.\nScore = %s x %s when the ball ends." % [TooltipScript.CHIPS, TooltipScript.MULT, TooltipScript.CHIPS, TooltipScript.CHIPS, TooltipScript.MULT]
+	)
+	_tooltip.attach(_score, func() -> String:
+		return "Total score of this round."
+	)
+	_tooltip.attach(_money, func() -> String:
+		return "%s earned in the run." % TooltipScript.MONEY
+	)
 
 
 func _show_ball() -> void:
@@ -46,5 +57,5 @@ func _show_run() -> void:
 		var texture: Texture2D = _run.draw_pile[i].texture
 		var icon := AtlasTexture.new()
 		icon.atlas = texture
-		icon.region = Rect2(0.0, 0.0, texture.get_width() / float(Ball.State.size()), texture.get_height())
+		icon.region = Rect2(0.0, 0.0, texture.get_height(), texture.get_height())
 		(_icons.get_child(i) as TextureRect).texture = icon

@@ -1,9 +1,9 @@
-[gd_scene format=3 uid="uid://cct08ll7pqtda"]
+[gd_scene format=3 uid="uid://ofsivivg70tw"]
 
 [ext_resource type="Script" uid="uid://osqbkyqenhx5" path="res://game/ball.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bm14521bkic0c" path="res://assets/ball.png" id="2_ball"]
 [ext_resource type="Texture2D" uid="uid://uimf554snvep" path="res://assets/ball_cracks.png" id="3_cracks"]
-[ext_resource type="Resource" path="res://assets/balls/standard.tres" id="4_standard"]
+[ext_resource type="Resource" uid="uid://dayk1v6o0tc50" path="res://assets/balls/standard.tres" id="4_standard"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ball"]
 friction = 0.3
@@ -22,9 +22,6 @@ contact_monitor = true
 max_contacts_reported = 4
 script = ExtResource("1_script")
 type = ExtResource("4_standard")
-neutral_shard_color = Color(0.92156863, 1, 0.83137256, 1)
-blue_shard_color = Color(0.3254902, 0.6039216, 0.85882354, 1)
-red_shard_color = Color(0.83137256, 0.06666667, 0.18039216, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2071904239]
 texture = ExtResource("2_ball")

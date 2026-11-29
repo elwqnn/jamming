@@ -2,6 +2,7 @@ class_name Flipper
 extends AnimatableBody2D
 
 const SfxScript := preload("res://audio/sfx.gd")
+const TooltipScript := preload("res://ui/tooltip.gd")
 
 enum Facing { LEFT, RIGHT }
 
@@ -19,9 +20,12 @@ var _stroke_used: bool = false
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var _shape: CollisionPolygon2D = $CollisionPolygon2D
+@onready var _tooltip: TooltipScript = get_node(^"/root/Tooltip")
 
 
 func _ready() -> void:
+	_sprite.hframes = 2
+	_sprite.frame = 1 if ball_color == Ball.State.RED else 0
 	if side == Facing.RIGHT:
 		_sign = -1.0
 		_sprite.flip_h = true
@@ -32,6 +36,7 @@ func _ready() -> void:
 		points.reverse()
 		_shape.polygon = points
 	rotation = deg_to_rad(rest_angle * _sign)
+	_tooltip.attach(self, _describe)
 
 
 func _physics_process(delta: float) -> void:
@@ -55,3 +60,9 @@ func on_ball_touching(ball: Ball) -> void:
 
 func on_ball_contact(ball: Ball) -> void:
 	ball.reset_chain()
+
+
+func _describe() -> String:
+	var hit: String = "Hit: ball turns %s, -1 shot" % TooltipScript.state_name(ball_color)
+
+	return TooltipScript.title("FLIPPER") + hit

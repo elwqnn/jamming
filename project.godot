@@ -21,6 +21,7 @@ Sfx="*res://audio/sfx.tscn"
 Run="*res://game/run.tscn"
 Settings="*res://game/settings.gd"
 Fade="*res://ui/fade.tscn"
+Tooltip="*res://ui/tooltip.tscn"
 
 [audio]
 

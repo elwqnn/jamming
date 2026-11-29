@@ -55,7 +55,7 @@ func _drain(b: Ball) -> void:
 	if b.freeze:
 		return
 	for action: Action in b.type.drain:
-		action.apply(b, _run)
+		action.apply(b, b.shape, _run)
 	if _end_ball(b) and _over:
 		_end_round()
 
