@@ -34,6 +34,7 @@ var _rng := RandomNumberGenerator.new()
 @onready var _select: FlipperSelectScript = $UI/Side/FlipperSelect
 @onready var _banner: Label = $UI/Banner
 @onready var _end: EndScreenScript = $UI/EndScreen
+@onready var _drop: Control = $UI/BoardDrop
 
 
 func _ready() -> void:
@@ -46,12 +47,39 @@ func _ready() -> void:
 	_end.retry_pressed.connect(_on_retry)
 	_end.menu_pressed.connect(_fade.change_scene.bind(MENU))
 	_end.endless_pressed.connect(_on_endless)
+	_drop.set_drag_forwarding(Callable(), _can_drop, _drop_bumper)
 	for node: Node in _table.get_children():
 		if node is Bumper:
 			(node as Bumper).hit.connect(_on_bumper_hit)
 	_camera.position.x = pan_distance
 	_side.position.x = _side_x(true)
 	_show_panel(_select)
+
+
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_DRAG_BEGIN and what != NOTIFICATION_DRAG_END or not is_node_ready():
+		return
+	var on: bool = what == NOTIFICATION_DRAG_BEGIN and _is_bumper(get_viewport().gui_get_drag_data())
+	_drop.mouse_filter = Control.MOUSE_FILTER_STOP if on else Control.MOUSE_FILTER_IGNORE
+	_table.show_dead_zones(on)
+
+
+func _is_bumper(data: Variant) -> bool:
+	return data is Dictionary and (data as Dictionary).has("bumper")
+
+
+func _world(at: Vector2) -> Vector2:
+	return (get_viewport().get_canvas_transform().affine_inverse() * (_drop.get_global_rect().position + at)).round()
+
+
+func _can_drop(at: Vector2, data: Variant) -> bool:
+	return _is_bumper(data) and _table.can_place(_world(at))
+
+
+func _drop_bumper(at: Vector2, data: Variant) -> void:
+	if not _can_drop(at, data) or not (data["take"] as Callable).call():
+		return
+	_table.place_bumper(data["bumper"], _world(at)).hit.connect(_on_bumper_hit)
 
 
 func _process(delta: float) -> void:

@@ -18,6 +18,7 @@ signal next_pressed
 @export var cherry_icon: Texture2D
 @export var lemon_icon: Texture2D
 @export var icon_max_width: int = 24
+@export var drag_size: float = 24.0
 
 var _bumpers: Array[BumperType] = []
 var _fruits: Array[StringName] = []
@@ -66,7 +67,8 @@ func _refresh() -> void:
 		var fruit: StringName = _run.fruits[i]
 		_add(_inventory, _fruit_icon(fruit), "", fruit == &"lemon" and _run.deck.size() <= 1, _use_fruit.bind(i), _fruit_tip.bind(fruit))
 	for i: int in _bumpers.size():
-		_add(_bumper_items, _icon(_bumpers[i]), "$%d" % bumper_price, _run.money < bumper_price, _buy_bumper.bind(i), _tip.bind(_bumpers[i]))
+		var button: Button = _add(_bumper_items, _icon(_bumpers[i]), "$%d" % bumper_price, _run.money < bumper_price, Callable(), _drag_tip.bind(_bumpers[i]))
+		_draggable(button, _bumpers[i], _buy_bumper.bind(i))
 	for i: int in _fruits.size():
 		var price: int = _fruit_price(_fruits[i])
 		_add(_fruit_items, _fruit_icon(_fruits[i]), "$%d" % price, _run.money < price or _run.fruits.size() >= inventory_size, _buy_fruit.bind(i), _fruit_tip.bind(_fruits[i]))
@@ -81,7 +83,7 @@ func _clear(items: Control) -> void:
 		child.queue_free()
 
 
-func _add(items: Control, icon: Texture2D, text: String, disabled: bool, on_press: Callable, tip: Callable) -> void:
+func _add(items: Control, icon: Texture2D, text: String, disabled: bool, on_press: Callable, tip: Callable) -> Button:
 	var button := Button.new()
 	button.icon = icon
 	button.text = text
@@ -90,10 +92,30 @@ func _add(items: Control, icon: Texture2D, text: String, disabled: bool, on_pres
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		button.add_theme_constant_override(&"icon_max_width", icon_max_width)
-	button.pressed.connect(on_press)
+	if on_press.is_valid():
+		button.pressed.connect(on_press)
 	items.add_child(button)
 	if tip.is_valid():
 		_tooltip.attach(button, tip)
+	return button
+
+
+func _draggable(button: Button, type: BumperType, take: Callable) -> void:
+	button.set_drag_forwarding(_drag.bind(button, type, take), Callable(), Callable())
+
+
+func _drag(_at: Vector2, button: Button, type: BumperType, take: Callable) -> Variant:
+	if button.disabled:
+		return null
+	var preview := TextureRect.new()
+	preview.texture = _icon(type)
+	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	preview.size = Vector2.ONE * drag_size
+	preview.position = -preview.size / 2.0
+	var holder := Control.new()
+	holder.add_child(preview)
+	button.set_drag_preview(holder)
+	return {"bumper": type, "take": take}
 
 
 func _icon(item: Resource) -> Texture2D:
@@ -116,6 +138,10 @@ func _tip(item: Resource) -> String:
 	return TooltipScript.title(type.title) + "\n".join(lines)
 
 
+func _drag_tip(item: Resource) -> String:
+	return _tip(item) + "\nDrag it on the board"
+
+
 func _fruit_icon(fruit: StringName) -> Texture2D:
 	return cherry_icon if fruit == &"cherry" else lemon_icon
 
@@ -132,13 +158,14 @@ func _pack_price(pack: StringName) -> int:
 	return ball_pack_price if pack == &"balls" else bumper_pack_price
 
 
-func _buy_bumper(i: int) -> void:
+func _buy_bumper(i: int) -> bool:
 	if i >= _bumpers.size() or _run.money < bumper_price:
-		return
+		return false
 	_bumpers.remove_at(i)
 	_run.money -= bumper_price
 	_refresh()
 	focus()
+	return true
 
 
 func _buy_fruit(i: int) -> void:
@@ -160,7 +187,8 @@ func _buy_pack(i: int) -> void:
 	var choices: Array[Resource] = []
 	for n: int in pack_size:
 		choices.append(pool.pick_random())
-	_open_pick("PICK 1", choices, _take.bind(choices), false)
+	var bumpers: bool = pack == &"bumpers"
+	_open_pick("DRAG 1 ON THE BOARD" if bumpers else "PICK 1", choices, _take.bind(choices), bumpers)
 
 
 func _take(i: int, choices: Array[Resource]) -> void:
@@ -197,9 +225,19 @@ func _open_pick(title: String, choices: Array[Resource], on_pick: Callable, can_
 	_cancel.visible = can_cancel
 	_clear(_pick_items)
 	for i: int in choices.size():
-		_add(_pick_items, _icon(choices[i]), "", false, on_pick.bind(i), _tip.bind(choices[i]))
+		if choices[i] is BumperType:
+			_draggable(_add(_pick_items, _icon(choices[i]), "", false, Callable(), _drag_tip.bind(choices[i])), choices[i], _take_bumper)
+		else:
+			_add(_pick_items, _icon(choices[i]), "", false, on_pick.bind(i), _tip.bind(choices[i]))
 	if _pick_items.get_child_count() > 0:
 		(_pick_items.get_child(0) as Control).grab_focus()
+
+
+func _take_bumper() -> bool:
+	if not _pick.visible:
+		return false
+	_close_pick()
+	return true
 
 
 func _close_pick() -> void:

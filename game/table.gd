@@ -4,6 +4,7 @@ const SfxScript := preload("res://audio/sfx.gd")
 const RunScript := preload("res://game/run.gd")
 const SettingsScript := preload("res://game/settings.gd")
 const BurstScript := preload("res://game/burst.gd")
+const BumperScene := preload("res://game/bumper.tscn")
 
 signal round_ended(won: bool)
 signal stop_ended
@@ -18,6 +19,11 @@ signal stop_ended
 @export_range(0.0, 5.0, 0.01, "suffix:s") var ramp_time: float = 1.0
 @export var plunger_kick: float = 4.0
 @export_range(0.0, 1.0, 0.01, "suffix:s") var plunger_time: float = 0.25
+@export var bumper_area: Rect2 = Rect2(156, 6, 147, 165)
+@export var bumper_radius: float = 12.0
+@export var wall_gap: float = 12.0
+@export var dead_zone: float = 12.0
+@export_color_no_alpha var dead_zone_color: Color = Color("#ff306c")
 
 var launch_enabled: bool = true
 var _over: bool = false
@@ -35,6 +41,7 @@ var _plunger_tween: Tween
 @onready var drain_burst: BurstScript = $Drain/Burst
 @onready var _plunger: Sprite2D = $Plunger
 @onready var _plunger_rest: Vector2 = _plunger.position
+@onready var _zones: Node2D = $DeadZones
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var _run: RunScript = get_node(^"/root/Run")
 @onready var _settings: SettingsScript = get_node(^"/root/Settings")
@@ -46,6 +53,42 @@ func _ready() -> void:
 	_show_stage(0.0)
 	_track(ball)
 	_respawn()
+	_zones.draw.connect(_draw_zones)
+	show_dead_zones(false)
+
+
+func can_place(at: Vector2) -> bool:
+	if not bumper_area.has_point(at):
+		return false
+	for node: Node in get_children():
+		if node is Bumper and (node as Bumper).global_position.distance_to(at) < bumper_radius * 2.0 + dead_zone:
+			return false
+	var shape := CircleShape2D.new()
+	shape.radius = bumper_radius + wall_gap
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.transform = Transform2D(0.0, at)
+	return get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+func place_bumper(type: BumperType, at: Vector2) -> Bumper:
+	var bumper := BumperScene.instantiate() as Bumper
+	bumper.type = type
+	bumper.position = to_local(at)
+	add_child(bumper)
+	move_child(bumper, ball.get_index())
+	return bumper
+
+
+func show_dead_zones(on: bool) -> void:
+	_zones.visible = on
+	_zones.queue_redraw()
+
+
+func _draw_zones() -> void:
+	for node: Node in get_children():
+		if node is Bumper:
+			_zones.draw_arc(_zones.to_local((node as Bumper).global_position), bumper_radius + dead_zone, 0.0, TAU, 64, dead_zone_color)
 
 
 func _show_stage(time: float) -> void:

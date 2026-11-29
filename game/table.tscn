@@ -71,6 +71,8 @@ mouse_filter = 2
 position = Vector2(240, 135)
 texture = ExtResource("2_texture")
 
+[node name="DeadZones" type="Node2D" parent="."]
+
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1310655201]
 
 [node name="Outer" type="CollisionPolygon2D" parent="Walls" unique_id=366441050]
