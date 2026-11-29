@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Cherry" format=3]
+
+[ext_resource type="Script" path="res://game/powerups/cherry.gd" id="1_cherry"]
+
+[resource]
+script = ExtResource("1_cherry")
+display_name = "Cerise"
+description = "Copie une bille du stock."
+price = 5
