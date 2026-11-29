@@ -8,6 +8,10 @@
 [ext_resource type="AudioStream" uid="uid://drktgcjl6v6yc" path="res://assets/sounds/scoring_chips.wav" id="6_scoring_chips"]
 [ext_resource type="AudioStream" uid="uid://brka15pf8e1ov" path="res://assets/sounds/scoring_mult.wav" id="7_scoring_mult"]
 [ext_resource type="AudioStream" uid="uid://b2kt3i15jb20v" path="res://assets/sounds/scoring_money.wav" id="8_urat6"]
+[ext_resource type="AudioStream" uid="uid://odawk43co8sm" path="res://assets/music/game_loop_lofi.wav" id="9_lofi"]
+[ext_resource type="AudioStream" uid="uid://cqdxprdxxeh1f" path="res://assets/music/game_loop_muffled.wav" id="10_muffled"]
+[ext_resource type="AudioStream" uid="uid://cxx0yggw538qx" path="res://assets/music/game_loop_slowed_reverb.wav" id="11_slowed_reverb"]
+[ext_resource type="AudioStream" uid="uid://p8i4xsp7d2ji" path="res://assets/music/game_loop_tension.wav" id="12_tension"]
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_bumper"]
 stream_count = 2
@@ -30,6 +34,15 @@ stream_0/stream = ExtResource("4_flipper")
 random_pitch = 1.05
 streams_count = 1
 stream_0/stream = ExtResource("5_break")
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_music"]
+shuffle = true
+fade_time = 2.0
+stream_count = 4
+stream_0 = ExtResource("9_lofi")
+stream_1 = ExtResource("10_muffled")
+stream_2 = ExtResource("11_slowed_reverb")
+stream_3 = ExtResource("12_tension")
 
 [node name="Sfx" type="Node" unique_id=1611519302]
 script = ExtResource("1_script")
@@ -57,3 +70,7 @@ metadata/voices = 4
 [node name="scoring_money" type="AudioStreamPlayer" parent="." unique_id=190549479]
 stream = ExtResource("8_urat6")
 metadata/voices = 4
+
+[node name="music" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamPlaylist_music")
+autoplay = true
