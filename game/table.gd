@@ -169,9 +169,22 @@ func _physics_process(_delta: float) -> void:
 			ball.launch(Vector2.UP * randf_range(launch_speed_min, launch_speed_max))
 			_kick_plunger()
 		return
+	if Input.is_action_just_pressed(&"reset_ball"):
+		_unstick()
+		return
 	for b: Ball in ball.group.balls.duplicate():
 		if not b.freeze and b.is_inside_tree() and not bounds.has_point(b.global_position):
 			_drain(b)
+
+
+func _unstick() -> void:
+	for b: Ball in ball.group.balls.duplicate():
+		if b != ball:
+			b.freeze = true
+			b.group.balls.erase(b)
+			b.queue_free()
+	ball.restart(start_point.global_position)
+	ball.show()
 
 
 func _kick_plunger() -> void:

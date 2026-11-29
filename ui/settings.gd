@@ -1,7 +1,7 @@
 extends Control
 
 const SettingsScript := preload("res://game/settings.gd")
-const NAMES: Dictionary[StringName, String] = {&"flipper_left": "LEFT FLIPPER", &"flipper_right": "RIGHT FLIPPER", &"launch": "LAUNCH"}
+const NAMES: Dictionary[StringName, String] = {&"flipper_left": "LEFT FLIPPER", &"flipper_right": "RIGHT FLIPPER", &"launch": "LAUNCH", &"reset_ball": "RESET BALL"}
 
 signal closed
 
