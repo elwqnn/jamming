@@ -16,12 +16,15 @@ signal stop_ended
 @export_range(0.0, 1.0, 0.01, "suffix:s") var round_end_stop: float = 0.15
 @export var stage_ramps: Array[Gradient] = []
 @export_range(0.0, 5.0, 0.01, "suffix:s") var ramp_time: float = 1.0
+@export var plunger_kick: float = 4.0
+@export_range(0.0, 1.0, 0.01, "suffix:s") var plunger_time: float = 0.25
 
 var launch_enabled: bool = true
 var _over: bool = false
 var _stop: SceneTreeTimer
 var _ramp_from := GradientTexture1D.new()
 var _ramp_tween: Tween
+var _plunger_tween: Tween
 
 @onready var ball: Ball = $Ball
 @onready var start_point: Marker2D = $StartPoint
@@ -30,6 +33,8 @@ var _ramp_tween: Tween
 @onready var _background: ShaderMaterial = $Background.material
 @onready var _ramp: GradientTexture1D = _background.get_shader_parameter(&"color_ramp")
 @onready var drain_burst: BurstScript = $Drain/Burst
+@onready var _plunger: Sprite2D = $Plunger
+@onready var _plunger_rest: Vector2 = _plunger.position
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var _run: RunScript = get_node(^"/root/Run")
 @onready var _settings: SettingsScript = get_node(^"/root/Settings")
@@ -104,12 +109,20 @@ func _physics_process(_delta: float) -> void:
 		return
 	if not _playing():
 		if launch_enabled and ball.visible and Input.is_action_just_pressed(&"launch"):
-			_run.launches_left -= 1
 			ball.launch(Vector2.UP * randf_range(launch_speed_min, launch_speed_max))
+			_kick_plunger()
 		return
 	for b: Ball in ball.group.balls.duplicate():
 		if not b.freeze and b.is_inside_tree() and not bounds.has_point(b.global_position):
 			_drain(b)
+
+
+func _kick_plunger() -> void:
+	if _plunger_tween:
+		_plunger_tween.kill()
+	_plunger.position = _plunger_rest + Vector2.UP * plunger_kick
+	_plunger_tween = create_tween()
+	_plunger_tween.tween_property(_plunger, ^"position", _plunger_rest, plunger_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func start_round() -> void:
@@ -168,6 +181,7 @@ func _end_round() -> void:
 func _respawn() -> void:
 	if not _run.draw_pile.is_empty():
 		ball.type = _run.draw()
+		_run.launches_left -= 1
 	ball.respawn(start_point.global_position)
 	ball.show()
 	for node: Node in get_children():

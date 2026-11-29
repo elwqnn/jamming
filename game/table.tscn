@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dc5tp3uw3jjoo"]
 
 [ext_resource type="Script" uid="uid://rnxbjcf62cug" path="res://game/table.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://6a7blngutbys" path="res://assets/table_2.png" id="2_texture"]
+[ext_resource type="Texture2D" uid="uid://b1dlu8c64lm4h" path="res://assets/table.png" id="2_texture"]
 [ext_resource type="PackedScene" uid="uid://dsmusefd1gb0" path="res://game/bumper.tscn" id="3_bumper"]
 [ext_resource type="Resource" uid="uid://374a4yylppeq" path="res://assets/bumpers/red.tres" id="4_6redj"]
 [ext_resource type="PackedScene" path="res://game/flipper.tscn" id="4_flipper"]
@@ -12,11 +12,12 @@
 [ext_resource type="Resource" uid="uid://dbweihxift5wm" path="res://assets/bumpers/dna.tres" id="11_dna"]
 [ext_resource type="Resource" uid="uid://bpnwo74h3id5" path="res://assets/bumpers/blue.tres" id="12_blue"]
 [ext_resource type="Material" uid="uid://dky4jt6si4cbi" path="res://game/space_background.tres" id="12_space"]
-[ext_resource type="Script" uid="uid://dgrjcftpka23p" path="res://game/burst.gd" id="13_burst"]
+[ext_resource type="Script" path="res://game/burst.gd" id="13_burst"]
+[ext_resource type="Texture2D" path="res://assets/plunger.png" id="14_plunger"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
-a = Vector2(303.5, 75)
-b = Vector2(322, 68)
+a = Vector2(307.5, 75)
+b = Vector2(324, 66)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drain"]
 size = Vector2(105, 24)
@@ -73,10 +74,10 @@ texture = ExtResource("2_texture")
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1310655201]
 
 [node name="Outer" type="CollisionPolygon2D" parent="Walls" unique_id=366441050]
-polygon = PackedVector2Array(150, 270, 150, 0, 330, 0, 330, 270, 322, 270, 322, 37.5, 321, 36.5, 321, 33.5, 317, 25.5, 310, 19.5, 302, 15.5, 282, 11.5, 252, 8, 186, 8, 175, 10.5, 164, 16.5, 162, 18.5, 158, 25.5, 158, 134, 181, 180, 182, 187, 182, 270)
+polygon = PackedVector2Array(150, 270, 150, 0, 330, 0, 330, 270, 324, 270, 324, 66, 324, 63.25, 324, 60.5, 323.5, 58, 323, 55.5, 322.5, 53.25, 322, 51, 321.5, 49.25, 321, 47.5, 320.5, 46, 320, 44.5, 319, 42, 318, 40, 317, 38, 316, 36, 315, 34, 314, 32, 313, 30.5, 312, 29.5, 311, 28.5, 310, 27.5, 309, 26.5, 308, 25.5, 307, 24.5, 305.5, 23, 304.5, 22, 303.5, 21, 302.5, 20, 301.5, 19, 300.5, 18, 299.5, 17, 298, 16, 296, 15, 294, 14, 292, 13, 290, 12, 288, 11, 285.5, 10, 284, 9.5, 282.5, 9, 280.75, 8.5, 279, 8, 276.75, 7.5, 274.5, 7, 272, 6.5, 269.5, 6, 266.75, 6, 264, 6, 216, 6, 213.25, 6, 210.5, 6, 208, 6.5, 205.5, 7, 203.25, 7.5, 201, 8, 199.25, 8.5, 197.5, 9, 196, 9.5, 194.5, 10, 192, 11, 190, 12, 188, 13, 186, 14, 184, 15, 182, 16, 180.5, 17, 179.5, 18, 178.5, 19, 177.5, 20, 176.5, 21, 175.5, 22, 174.5, 23, 173, 24.5, 172, 25.5, 171, 26.5, 170, 27.5, 169, 28.5, 168, 29.5, 167, 30.5, 166, 32, 165, 34, 164, 36, 163, 38, 162, 40, 161, 42, 160, 44.5, 159.5, 46, 159, 47.5, 158.5, 49.25, 158, 51, 157.5, 53.25, 157, 55.5, 156.5, 58, 156, 60.5, 156, 63.25, 156, 66, 156, 169.85, 156.161, 172.624, 156.641, 175.36, 157.434, 178.022, 158.53, 180.575, 159.913, 182.984, 181.5, 216, 177, 222, 177, 270)
 
 [node name="Inner" type="CollisionPolygon2D" parent="Walls" unique_id=268385286]
-polygon = PackedVector2Array(302, 75, 305, 75, 305, 262, 322, 262, 322, 270, 278, 270, 278, 187, 279, 180, 302, 134)
+polygon = PackedVector2Array(303, 78, 307.5, 75, 307.5, 264, 324, 264, 324, 270, 282, 270, 282, 222, 277.5, 216, 299.087, 182.984, 300.47, 180.575, 301.566, 178.022, 302.359, 175.36, 302.839, 172.624, 303, 169.85)
 
 [node name="Gate" type="StaticBody2D" parent="." unique_id=1958829016]
 
@@ -90,7 +91,7 @@ position = Vector2(229.5, 264)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Drain" unique_id=14635828]
 shape = SubResource("RectangleShape2D_drain")
 
-[node name="Burst" type="CPUParticles2D" parent="Drain" unique_id=1814644584]
+[node name="Burst" type="CPUParticles2D" parent="Drain"]
 emitting = false
 amount = 12
 lifetime = 0.4
@@ -106,7 +107,12 @@ scale_amount_max = 2.0
 script = ExtResource("13_burst")
 
 [node name="StartPoint" type="Marker2D" parent="." unique_id=1576168809]
-position = Vector2(313.5, 255)
+position = Vector2(315.75, 255)
+
+[node name="Plunger" type="Sprite2D" parent="."]
+position = Vector2(310, 261)
+texture = ExtResource("14_plunger")
+centered = false
 
 [node name="BumperLeft" parent="." unique_id=296019727 instance=ExtResource("3_bumper")]
 position = Vector2(195, 72)
@@ -138,7 +144,7 @@ action = &"flipper_right"
 ball_color = 2
 
 [node name="Ball" parent="." unique_id=543110430 instance=ExtResource("5_ball")]
-position = Vector2(313.5, 255)
+position = Vector2(315.75, 255)
 
 [node name="Shards" type="CPUParticles2D" parent="." unique_id=1448974362]
 emitting = false
