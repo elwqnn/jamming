@@ -113,14 +113,18 @@ func _ready() -> void:
 
 
 func respawn(at: Vector2) -> void:
-	park(at)
-	state = State.NEUTRAL
-	shots = max_shots
-	generation = 0
+	restart(at)
 	_join(Group.new())
 	_emit_counters()
 	used_once.clear()
 	amplified = false
+
+
+func restart(at: Vector2) -> void:
+	park(at)
+	state = State.NEUTRAL
+	shots = max_shots
+	generation = 0
 	reset_chain()
 
 

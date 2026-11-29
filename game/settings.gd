@@ -2,7 +2,7 @@ extends Node
 
 signal changed
 
-const ACTIONS: Array[StringName] = [&"flipper_left", &"flipper_right", &"launch"]
+const ACTIONS: Array[StringName] = [&"flipper_left", &"flipper_right", &"launch", &"reset_ball"]
 const BUSES: Array[StringName] = [&"Music", &"SFX"]
 const SLOTS: int = 2
 const MAX_VOLUME: int = 100
