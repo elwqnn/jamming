@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://ui/stage_map.tscn" id="3_stage_map"]
 [ext_resource type="PackedScene" path="res://ui/shop.tscn" id="4_shop"]
 [ext_resource type="PackedScene" path="res://ui/end_screen.tscn" id="5_end_screen"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="6_pause_menu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
 content_margin_left = 6.0
@@ -58,3 +59,7 @@ vertical_alignment = 1
 
 [node name="EndScreen" parent="UI" instance=ExtResource("5_end_screen")]
 visible = false
+
+[node name="PauseMenu" parent="UI" node_paths=PackedStringArray("end_screen") instance=ExtResource("6_pause_menu")]
+visible = false
+end_screen = NodePath("../EndScreen")

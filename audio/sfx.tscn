@@ -36,24 +36,30 @@ script = ExtResource("1_script")
 
 [node name="bumper" type="AudioStreamPlayer" parent="." unique_id=1994925350]
 stream = SubResource("AudioStreamRandomizer_bumper")
+bus = &"SFX"
 max_polyphony = 4
 
 [node name="flipper" type="AudioStreamPlayer" parent="." unique_id=1439903455]
 stream = SubResource("AudioStreamRandomizer_flipper")
+bus = &"SFX"
 max_polyphony = 4
 
 [node name="break" type="AudioStreamPlayer" parent="." unique_id=1090245222]
 stream = SubResource("AudioStreamRandomizer_break")
+bus = &"SFX"
 max_polyphony = 4
 
 [node name="scoring_chips" type="AudioStreamPlayer" parent="." unique_id=1544909581]
 stream = ExtResource("6_scoring_chips")
+bus = &"SFX"
 metadata/voices = 4
 
 [node name="scoring_mult" type="AudioStreamPlayer" parent="." unique_id=193053625]
 stream = ExtResource("7_scoring_mult")
+bus = &"SFX"
 metadata/voices = 4
 
 [node name="scoring_money" type="AudioStreamPlayer" parent="." unique_id=190549479]
 stream = ExtResource("8_urat6")
+bus = &"SFX"
 metadata/voices = 4

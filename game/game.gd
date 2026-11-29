@@ -5,6 +5,8 @@ const TableScript := preload("res://game/table.gd")
 const StageMapScript := preload("res://ui/stage_map.gd")
 const ShopScript := preload("res://ui/shop.gd")
 const EndScreenScript := preload("res://ui/end_screen.gd")
+const FadeScript := preload("res://ui/fade.gd")
+const MENU: String = "res://ui/menu.tscn"
 
 @export var pan_time: float = 0.5
 @export var pan_distance: float = 150.0
@@ -13,6 +15,7 @@ const EndScreenScript := preload("res://ui/end_screen.gd")
 var _tween: Tween
 
 @onready var _run: RunScript = get_node(^"/root/Run")
+@onready var _fade: FadeScript = get_node(^"/root/Fade")
 @onready var _table: TableScript = $Table
 @onready var _camera: Camera2D = $Camera2D
 @onready var _side: Control = $UI/Side
@@ -28,7 +31,7 @@ func _ready() -> void:
 	_map.play_pressed.connect(_on_play)
 	_shop.next_pressed.connect(_on_next)
 	_end.retry_pressed.connect(_on_retry)
-	_end.menu_pressed.connect(_on_retry)
+	_end.menu_pressed.connect(_fade.change_scene.bind(MENU))
 	_end.endless_pressed.connect(_on_endless)
 	_camera.position.x = pan_distance
 	_side.position.x = _side_x(true)
@@ -100,5 +103,7 @@ func _on_endless() -> void:
 
 
 func _on_retry() -> void:
+	if _fade.busy:
+		return
 	_run.new_run()
-	get_tree().reload_current_scene()
+	_fade.change_scene(scene_file_path)
