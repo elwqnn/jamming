@@ -104,7 +104,6 @@ func _physics_process(_delta: float) -> void:
 		return
 	if not _playing():
 		if launch_enabled and ball.visible and Input.is_action_just_pressed(&"launch"):
-			_run.launches_left -= 1
 			ball.launch(Vector2.UP * randf_range(launch_speed_min, launch_speed_max))
 		return
 	for b: Ball in ball.group.balls.duplicate():
@@ -168,6 +167,7 @@ func _end_round() -> void:
 func _respawn() -> void:
 	if not _run.draw_pile.is_empty():
 		ball.type = _run.draw()
+		_run.launches_left -= 1
 	ball.respawn(start_point.global_position)
 	ball.show()
 	for node: Node in get_children():
