@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://ckrls7hjt8f2e" path="res://game/effects/bumper_action.gd" id="1_krsny"]
 [ext_resource type="Script" uid="uid://n7ci4k2ofkap" path="res://game/effects/ball_type.gd" id="1_type"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uc2ht"]
-load_path = "res://.godot/imported/ball.png-ca93c4f2e7b7f8325cbd933673092ff4.ctex"
+[ext_resource type="Texture2D" uid="uid://c53gq0pm3xttv" path="res://assets/balls/basketball.png" id="2_texture"]
 
 [resource]
 script = ExtResource("1_type")
-texture = SubResource("CompressedTexture2D_uc2ht")
+title = "Basketball"
+description = "Bounces a lot, reduced on each bounce."
+texture = ExtResource("2_texture")
 max_generations = 2
 velocity_factor = 2.0
 decrement_on_bounce = 0.2

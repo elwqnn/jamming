@@ -22,9 +22,6 @@ contact_monitor = true
 max_contacts_reported = 4
 script = ExtResource("1_script")
 type = ExtResource("4_standard")
-neutral_shard_color = Color(0.92156863, 1, 0.83137256, 1)
-blue_shard_color = Color(0.3254902, 0.6039216, 0.85882354, 1)
-red_shard_color = Color(0.83137256, 0.06666667, 0.18039216, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2071904239]
 texture = ExtResource("2_ball")

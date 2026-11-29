@@ -12,12 +12,16 @@ script = ExtResource("1_script")
 
 [node name="Chips" type="Label" parent="."]
 layout_mode = 2
+mouse_filter = 1
 
 [node name="Mult" type="Label" parent="."]
 layout_mode = 2
+mouse_filter = 1
 
 [node name="Score" type="Label" parent="."]
 layout_mode = 2
+mouse_filter = 1
 
 [node name="Money" type="Label" parent="."]
 layout_mode = 2
+mouse_filter = 1

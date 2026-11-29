@@ -6,5 +6,7 @@
 
 [resource]
 script = ExtResource("1_type")
+title = "Standard"
+description = "Just a ball."
 texture = ExtResource("2_texture")
 max_generations = 2

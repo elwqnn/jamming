@@ -3,5 +3,9 @@ extends BumperAction
 
 var count: int = 0
 
-func apply(ball: Ball,_element: CollisionShape2D, run: RunScript) -> void:
+func apply(_ball: Ball, _element: CollisionShape2D, _run: RunScript) -> void:
 	pass
+
+
+func describe() -> String:
+	return "only if first bumper hit this launch"

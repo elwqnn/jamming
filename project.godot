@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Sfx="*res://audio/sfx.tscn"
 Run="*res://game/run.gd"
+Tooltip="*res://ui/tooltip.tscn"
 
 [display]
 

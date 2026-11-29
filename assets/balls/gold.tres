@@ -11,6 +11,8 @@ amount = 1
 
 [resource]
 script = ExtResource("1_type")
+title = "Gold"
+description = "A ball that pays when drained. Make it rain!"
 texture = ExtResource("2_texture")
 max_generations = 2
 drain = Array[ExtResource("3_action")]([SubResource("Resource_money")])

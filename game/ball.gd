@@ -3,6 +3,11 @@ extends RigidBody2D
 
 const SfxScript := preload("res://audio/sfx.gd")
 const SEMITONE: float = pow(2.0, 1.0 / 12.0)
+const NEUTRAL_COLOR := Color(0.92156863, 1, 0.83137256)
+const BLUE_COLOR := Color(0.3254902, 0.6039216, 0.85882354)
+const RED_COLOR := Color(0.83137256, 0.06666667, 0.18039216)
+const SPRITE_SIZE: float = 8.0
+const TooltipScript := preload("res://ui/tooltip.gd")
 
 signal broken(at: Vector2, color: Color)
 signal counters_changed
@@ -21,18 +26,13 @@ class Group:
 	set(value):
 		type = value
 		if is_node_ready():
-			_sprite.texture = type.texture
-@export_color_no_alpha var neutral_shard_color: Color
-@export_color_no_alpha var blue_shard_color: Color
-@export_color_no_alpha var red_shard_color: Color
+			_apply_texture()
+@export_color_no_alpha var neutral_shard_color: Color = NEUTRAL_COLOR
 @export var chain_timeout: float = 0.5
 @export var chain_pitch_max: float = 2.0
 @export var split_angle: float = 40.0
 
-var state: State = State.NEUTRAL:
-	set(value):
-		state = value
-		_sprite.frame = value
+var state: State = State.NEUTRAL
 
 var shots: int = 0:
 	set(value):
@@ -83,6 +83,18 @@ var _decrement_on_bounce: float
 @onready var _cracks: Sprite2D = $Cracks
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var shape: CollisionShape2D = $CollisionShape2D
+@onready var _tooltip: TooltipScript = get_node(^"/root/Tooltip")
+
+
+static func color_of(value: State) -> Color:
+	match value:
+		State.BLUE:
+			return BLUE_COLOR
+
+		State.RED:
+			return RED_COLOR
+
+	return NEUTRAL_COLOR
 
 
 func _init() -> void:
@@ -91,8 +103,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
-	_sprite.texture = type.texture
+	_apply_texture()
 	shots = max_shots
+	_tooltip.attach(self, _describe)
 
 
 func respawn(at: Vector2) -> void:
@@ -157,7 +170,7 @@ func take_shot(color: State) -> void:
 
 
 func shatter() -> void:
-	broken.emit(global_position, _shard_color_of(state))
+	broken.emit(global_position, neutral_shard_color)
 
 
 func _physics_process(_delta: float) -> void:
@@ -197,6 +210,27 @@ func _emit_counters() -> void:
 		ball.counters_changed.emit()
 
 
+func _describe() -> String:
+	if not freeze or not visible:
+		return ""
+
+	var lines: PackedStringArray = []
+
+	if not type.description.is_empty():
+		lines.append(type.description)
+
+	lines.append("Shots: %d" % max_shots)
+	if type.max_generations > 0:
+		lines.append("Splits: %d" % type.max_generations)
+
+	var drain: String = BumperAction.describe_all(type.drain)
+
+	if not drain.is_empty():
+		lines.append("Drain: %s" % drain)
+
+	return TooltipScript.title(type.title) + "\n".join(lines)
+
+
 func _copy_look(color: State) -> void:
 	state = color
 
@@ -205,13 +239,13 @@ func _reset_chain() -> void:
 	_chain_pitch = 1.0
 
 
-func _shard_color_of(value: State) -> Color:
-	match value:
-		State.BLUE:
-			return blue_shard_color
-		State.RED:
-			return red_shard_color
-	return neutral_shard_color
+func _apply_texture() -> void:
+	var texture: Texture2D = type.texture
+	var frame_size: int = texture.get_height()
+
+	_sprite.texture = texture
+	_sprite.hframes = texture.get_width() / frame_size
+	_sprite.scale = Vector2.ONE * SPRITE_SIZE / frame_size
 
 
 func _crack_frame_of(value: int) -> int:

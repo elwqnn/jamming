@@ -1,6 +1,7 @@
 class_name BumperType
 extends Resource
 
+@export var title: String
 @export var texture: Texture2D
 @export var hframes: int = 1
 @export var blue: BumperEffect

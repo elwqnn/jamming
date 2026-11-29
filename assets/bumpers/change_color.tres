@@ -53,6 +53,7 @@ actions = Array[ExtResource("1_c7i0d")]([SubResource("Resource_bqivv"), SubResou
 
 [resource]
 script = ExtResource("5_mstcx")
+title = "Change Color"
 texture = ExtResource("6_1ygci")
 blue = SubResource("Resource_tjlb1")
 red = SubResource("Resource_red")

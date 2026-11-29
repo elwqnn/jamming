@@ -4,6 +4,7 @@ extends StaticBody2D
 const SfxScript := preload("res://audio/sfx.gd")
 const RunScript := preload("res://game/run.gd")
 const AccelerateScript := preload("res://game/effects/accelerate.gd")
+const TooltipScript := preload("res://ui/tooltip.gd")
 
 signal hit(ball: Ball)
 
@@ -24,12 +25,15 @@ var _tween: Tween
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var _run: RunScript = get_node(^"/root/Run")
+@onready var _tooltip: TooltipScript = get_node(^"/root/Tooltip")
 
 
 func _ready() -> void:
 	if type:
 		_sprite.texture = type.texture
 		_sprite.hframes = type.hframes
+
+	_tooltip.attach(self, _describe)
 
 
 func on_ball_contact(ball: Ball) -> void:
@@ -67,6 +71,31 @@ func _apply(effect: BumperEffect, color: Ball.State, ball: Ball) -> void:
 	for action: BumperAction in effect.actions:
 		if action:
 			action.apply(ball, _shape, _run)
+
+
+func _describe() -> String:
+	if not type:
+		return ""
+
+	var lines: PackedStringArray = []
+
+	for color: Ball.State in [Ball.State.BLUE, Ball.State.RED, Ball.State.NEUTRAL]:
+		var effect: BumperEffect = _effect_of(color)
+		var text: String = ""
+		var marker: String = " "
+
+		if effect:
+			text = effect.describe()
+
+		if text.is_empty():
+			continue
+
+		if color == last_color:
+			marker = ">"
+
+		lines.append("%s%s: %s" % [marker, TooltipScript.state_name(color), text])
+
+	return TooltipScript.title(type.title) + "\n".join(lines)
 
 
 func _bounce() -> void:
