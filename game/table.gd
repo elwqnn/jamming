@@ -14,6 +14,7 @@ signal stop_ended
 @export_range(0.0, 1.0, 0.01, "suffix:s") var break_stop: float = 0.08
 @export_range(0.0, 1.0, 0.01, "suffix:s") var split_stop: float = 0.05
 @export_range(0.0, 1.0, 0.01, "suffix:s") var round_end_stop: float = 0.15
+@export var stage_ramps: Array[Gradient] = []
 
 var launch_enabled: bool = true
 var _over: bool = false
@@ -23,6 +24,7 @@ var _stop: SceneTreeTimer
 @onready var start_point: Marker2D = $StartPoint
 @onready var drain: Area2D = $Drain
 @onready var shards: BurstScript = $Shards
+@onready var _ramp: GradientTexture1D = ($Background.material as ShaderMaterial).get_shader_parameter(&"color_ramp")
 @onready var drain_burst: BurstScript = $Drain/Burst
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var _run: RunScript = get_node(^"/root/Run")
@@ -31,8 +33,15 @@ var _stop: SceneTreeTimer
 
 func _ready() -> void:
 	drain.body_entered.connect(_on_drain_body_entered)
+	_run.changed.connect(_show_stage)
+	_show_stage()
 	_track(ball)
 	_respawn()
+
+
+func _show_stage() -> void:
+	if not stage_ramps.is_empty():
+		_ramp.gradient = stage_ramps[(_run.stage - 1) % stage_ramps.size()]
 
 
 func _notification(what: int) -> void:

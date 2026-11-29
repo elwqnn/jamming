@@ -21,8 +21,44 @@ b = Vector2(324, 66)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drain"]
 size = Vector2(105, 24)
 
+[sub_resource type="Gradient" id="Gradient_stage_purple"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+colors = PackedColorArray(0.0117647059, 0, 0.101960784, 1, 0.270588235, 0, 0.450980392, 1, 0.28627451, 0.160784314, 0.580392157, 1, 0.490196078, 0.254901961, 0.819607843, 1, 0.674509804, 0.470588235, 0.980392157, 1)
+
+[sub_resource type="Gradient" id="Gradient_stage_teal"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+colors = PackedColorArray(0.0117647059, 0, 0.101960784, 1, 0, 0.180392157, 0.133333333, 1, 0.0156862745, 0.278431373, 0.239215686, 1, 0.0274509804, 0.450980392, 0.407843137, 1, 0.0588235294, 0.552941176, 0.580392157, 1)
+
+[sub_resource type="Gradient" id="Gradient_stage_amber"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+colors = PackedColorArray(0.0117647059, 0, 0.101960784, 1, 0.278431373, 0.0784313725, 0.145098039, 1, 0.419607843, 0.0156862745, 0.145098039, 1, 0.549019608, 0.0980392157, 0.0980392157, 1, 0.878431373, 0.309803922, 0.0431372549, 1)
+
+[sub_resource type="Gradient" id="Gradient_stage_blue"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+colors = PackedColorArray(0.0117647059, 0, 0.101960784, 1, 0.0156862745, 0.0823529412, 0.419607843, 1, 0, 0.203921569, 0.811764706, 1, 0.141176471, 0.254901961, 0.619607843, 1, 0.117647059, 0.333333333, 0.980392157, 1)
+
+[sub_resource type="Gradient" id="Gradient_stage_olive"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+colors = PackedColorArray(0.0117647059, 0, 0.101960784, 1, 0, 0.180392157, 0.133333333, 1, 0.235294118, 0.349019608, 0, 1, 0.4, 0.419607843, 0, 1, 0.533333333, 0.678431373, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_stage_magenta"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+colors = PackedColorArray(0.0117647059, 0, 0.101960784, 1, 0.270588235, 0, 0.450980392, 1, 0.42745098, 0.0392156863, 0.670588235, 1, 0.556862745, 0.109803922, 0.780392157, 1, 0.756862745, 0.141176471, 0.839215686, 1)
+
+[sub_resource type="Gradient" id="Gradient_stage_green"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+colors = PackedColorArray(0.0117647059, 0, 0.101960784, 1, 0, 0.180392157, 0.133333333, 1, 0.0156862745, 0.278431373, 0.239215686, 1, 0.0156862745, 0.521568627, 0.376470588, 1, 0, 0.678431373, 0.454901961, 1)
+
 [node name="Table" type="Node2D" unique_id=458412740]
 script = ExtResource("1_script")
+stage_ramps = Array[Gradient]([SubResource("Gradient_stage_purple"), SubResource("Gradient_stage_teal"), SubResource("Gradient_stage_amber"), SubResource("Gradient_stage_blue"), SubResource("Gradient_stage_olive"), SubResource("Gradient_stage_magenta"), SubResource("Gradient_stage_green")])
 
 [node name="Background" type="ColorRect" parent="." unique_id=707935495]
 material = ExtResource("12_space")
