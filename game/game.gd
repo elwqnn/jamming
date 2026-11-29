@@ -127,6 +127,7 @@ func _on_round_ended(won: bool) -> void:
 
 
 func _open_shop() -> void:
+	_shop.restock()
 	_show_panel(_shop)
 	_pan(true)
 

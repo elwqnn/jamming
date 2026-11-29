@@ -29,6 +29,7 @@ var launches_left: int = 0:
 
 var deck: Array[BallType] = []
 var draw_pile: Array[BallType] = []
+var fruits: Array[StringName] = []
 
 
 func _ready() -> void:
@@ -38,9 +39,8 @@ func _ready() -> void:
 func new_run() -> void:
 	stage = 1
 	money = 0
-	deck.clear()
-	for ball_type: BallType in starting_deck:
-		deck.append(ball_type.duplicate(true) as BallType)
+	deck = starting_deck.duplicate()
+	fruits.clear()
 	start_round()
 
 
