@@ -1,8 +1,29 @@
 [gd_scene format=3 uid="uid://djdnbxse4mawf"]
 
 [ext_resource type="Script" uid="uid://cgy4f6smgdmx2" path="res://ui/shop.gd" id="1_script"]
+[ext_resource type="Script" path="res://game/effects/bumper_type.gd" id="2_bumper_type"]
+[ext_resource type="Script" path="res://game/effects/ball_type.gd" id="3_ball_type"]
+[ext_resource type="Resource" path="res://assets/bumpers/red.tres" id="4_red"]
+[ext_resource type="Resource" path="res://assets/bumpers/blue.tres" id="5_blue"]
+[ext_resource type="Resource" path="res://assets/bumpers/tyre.tres" id="6_tyre"]
+[ext_resource type="Resource" path="res://assets/bumpers/piggy_bank.tres" id="7_piggy_bank"]
+[ext_resource type="Resource" path="res://assets/bumpers/dna.tres" id="8_dna"]
+[ext_resource type="Resource" path="res://assets/bumpers/epitech.tres" id="9_epitech"]
+[ext_resource type="Resource" path="res://assets/bumpers/change_color.tres" id="10_change_color"]
+[ext_resource type="Resource" path="res://assets/balls/standard.tres" id="11_standard"]
+[ext_resource type="Resource" path="res://assets/balls/gold.tres" id="12_gold"]
+[ext_resource type="Resource" path="res://assets/balls/basketball.tres" id="13_basketball"]
+[ext_resource type="Texture2D" path="res://assets/fruits.png" id="14_fruits"]
 
-[node name="Shop" type="Control" unique_id=1291785271]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cherry"]
+atlas = ExtResource("14_fruits")
+region = Rect2(224, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lemon"]
+atlas = ExtResource("14_fruits")
+region = Rect2(288, 0, 16, 16)
+
+[node name="Shop" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,8 +31,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
+bumper_pool = Array[ExtResource("2_bumper_type")]([ExtResource("4_red"), ExtResource("5_blue"), ExtResource("6_tyre"), ExtResource("7_piggy_bank"), ExtResource("8_dna"), ExtResource("9_epitech"), ExtResource("10_change_color")])
+ball_pool = Array[ExtResource("3_ball_type")]([ExtResource("11_standard"), ExtResource("12_gold"), ExtResource("13_basketball")])
+cherry_icon = SubResource("AtlasTexture_cherry")
+lemon_icon = SubResource("AtlasTexture_lemon")
 
-[node name="Box" type="VBoxContainer" parent="." unique_id=846030205]
+[node name="Box" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,42 +47,104 @@ offset_right = -9.0
 offset_bottom = -9.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 9
 
-[node name="Title" type="Label" parent="Box" unique_id=477867756]
+[node name="Top" type="HBoxContainer" parent="Box"]
 layout_mode = 2
+
+[node name="Title" type="Label" parent="Box/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"Title"
 text = "SHOP"
 
-[node name="Money" type="Label" parent="Box" unique_id=957382591]
+[node name="Inventory" type="HBoxContainer" parent="Box/Top"]
 layout_mode = 2
-text = "MONEY"
 
-[node name="BallLabel" type="Label" parent="Box" unique_id=1543653706]
+[node name="Sections" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Bumpers" type="PanelContainer" parent="Box/Sections"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TipPanel"
+
+[node name="Box" type="VBoxContainer" parent="Box/Sections/Bumpers"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Box/Sections/Bumpers/Box"]
 layout_mode = 2
 theme_type_variation = &"HudCaption"
-text = "SELECT A BALL"
+text = "BUMPERS"
 
-[node name="BallSelect" type="OptionButton" parent="Box" unique_id=295297406]
-custom_minimum_size = Vector2(0, 22)
+[node name="Items" type="HBoxContainer" parent="Box/Sections/Bumpers/Box"]
+layout_mode = 2
+alignment = 1
+
+[node name="Fruits" type="PanelContainer" parent="Box/Sections"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TipPanel"
+
+[node name="Box" type="VBoxContainer" parent="Box/Sections/Fruits"]
 layout_mode = 2
 
-[node name="Upgrades" type="VBoxContainer" parent="Box" unique_id=372611138]
+[node name="Caption" type="Label" parent="Box/Sections/Fruits/Box"]
 layout_mode = 2
-theme_override_constants/separation = 2
+theme_type_variation = &"HudCaption"
+text = "FRUITS"
 
-[node name="Cherry" type="Button" parent="Box/Upgrades" unique_id=930334580]
-custom_minimum_size = Vector2(0, 28)
+[node name="Items" type="HBoxContainer" parent="Box/Sections/Fruits/Box"]
 layout_mode = 2
-text = "CHERRY: Copy this ball  ($10)"
+alignment = 1
 
-[node name="Lemon" type="Button" parent="Box/Upgrades" unique_id=1566447855]
-custom_minimum_size = Vector2(0, 28)
+[node name="Bundles" type="PanelContainer" parent="Box"]
 layout_mode = 2
-text = "LEMON: Remove this ball  ($8)"
+size_flags_horizontal = 4
+theme_type_variation = &"TipPanel"
 
-[node name="Next" type="Button" parent="Box" unique_id=1221241800]
-custom_minimum_size = Vector2(0, 24)
+[node name="Box" type="VBoxContainer" parent="Box/Bundles"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Box/Bundles/Box"]
+layout_mode = 2
+theme_type_variation = &"HudCaption"
+text = "BUNDLES"
+
+[node name="Items" type="HBoxContainer" parent="Box/Bundles/Box"]
+layout_mode = 2
+alignment = 1
+
+[node name="Next" type="Button" parent="Box"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 10
+text = "NEXT"
+
+[node name="Pick" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Pick"]
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "PICK 1"
+
+[node name="Items" type="HFlowContainer" parent="Pick"]
+layout_mode = 2
+
+[node name="Cancel" type="Button" parent="Pick"]
 layout_mode = 2
 size_flags_horizontal = 0
-text = "NEXT"
+text = "CANCEL"

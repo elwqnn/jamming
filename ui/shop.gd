@@ -1,97 +1,209 @@
 extends Control
 
 const RunScript := preload("res://game/run.gd")
-
-const CHERRY_COST: int = 10
-const LEMON_COST: int = 8
+const TooltipScript := preload("res://ui/tooltip.gd")
 
 signal next_pressed
 
-@onready var _run: RunScript = get_node(^"/root/Run")
-@onready var _money: Label = $Box/Money
-@onready var _ball_select: OptionButton = $Box/BallSelect
-@onready var _cherry_button: Button = $Box/Upgrades/Cherry
-@onready var _lemon_button: Button = $Box/Upgrades/Lemon
-@onready var _next: Button = $Box/Next
+@export var bumper_pool: Array[BumperType] = []
+@export var ball_pool: Array[BallType] = []
+@export var offer_count: int = 2
+@export var pack_size: int = 3
+@export var inventory_size: int = 3
+@export var bumper_price: int = 6
+@export var cherry_price: int = 10
+@export var lemon_price: int = 8
+@export var ball_pack_price: int = 4
+@export var bumper_pack_price: int = 5
+@export var cherry_icon: Texture2D
+@export var lemon_icon: Texture2D
+@export var icon_max_width: int = 24
 
-var _selected_ball: int = -1
-var _ball_numbers: Dictionary[int, int] = {}
-var _next_ball_number: int = 1
+var _bumpers: Array[BumperType] = []
+var _fruits: Array[StringName] = []
+var _bundles: Array[StringName] = []
+
+@onready var _run: RunScript = get_node(^"/root/Run")
+@onready var _tooltip: TooltipScript = get_node(^"/root/Tooltip")
+@onready var _box: Control = $Box
+@onready var _title: Label = $Box/Top/Title
+@onready var _inventory: Control = $Box/Top/Inventory
+@onready var _bumper_items: Control = $Box/Sections/Bumpers/Box/Items
+@onready var _fruit_items: Control = $Box/Sections/Fruits/Box/Items
+@onready var _bundle_items: Control = $Box/Bundles/Box/Items
+@onready var _next: Button = $Box/Next
+@onready var _pick: Control = $Pick
+@onready var _pick_title: Label = $Pick/Title
+@onready var _pick_items: Control = $Pick/Items
+@onready var _cancel: Button = $Pick/Cancel
 
 
 func _ready() -> void:
 	_next.pressed.connect(next_pressed.emit)
-	_cherry_button.pressed.connect(_purchase_cherry)
-	_lemon_button.pressed.connect(_purchase_lemon)
-	_ball_select.item_selected.connect(_on_ball_selected)
-	_run.changed.connect(_show)
-	_show()
+	_cancel.pressed.connect(_close_pick)
+	_refresh()
 
 
 func focus() -> void:
 	_next.grab_focus()
 
 
-func _show() -> void:
-	_money.text = "MONEY %d $" % _run.money
-	_refresh_balls()
-	_cherry_button.disabled = _run.money < CHERRY_COST or _run.deck.is_empty()
-	_lemon_button.disabled = _run.money < LEMON_COST or _run.deck.size() <= 1
+func restock() -> void:
+	_bumpers.clear()
+	_fruits.clear()
+	for i: int in offer_count:
+		_bumpers.append(bumper_pool.pick_random())
+		_fruits.append([&"cherry", &"lemon"].pick_random())
+	_bundles = [&"balls", &"bumpers"]
+	_close_pick()
 
 
-func _refresh_balls() -> void:
-	if _ball_select.item_count != _run.deck.size():
-		_ball_select.clear()
-		for i: int in _run.deck.size():
-			_ball_select.add_item("")
-		if not _run.deck.is_empty():
-			_selected_ball = clampi(_selected_ball, 0, _run.deck.size() - 1)
-			_ball_select.select(_selected_ball)
-		else:
-			_selected_ball = -1
-
-	for i: int in _run.deck.size():
-		var ball_type: BallType = _run.deck[i]
-		var instance_id: int = ball_type.get_instance_id()
-		if not _ball_numbers.has(instance_id):
-			_ball_numbers[instance_id] = _next_ball_number
-			_next_ball_number += 1
-		_ball_select.set_item_metadata(i, instance_id)
-		_ball_select.set_item_text(i, "#%02d  %s  (%d shots)" % [_ball_numbers[instance_id], ball_type.title, ball_type.max_shots])
+func _refresh() -> void:
+	_title.text = "SHOP $%d" % _run.money
+	for items: Control in [_inventory, _bumper_items, _fruit_items, _bundle_items]:
+		_clear(items)
+	for i: int in _run.fruits.size():
+		var fruit: StringName = _run.fruits[i]
+		_add(_inventory, _fruit_icon(fruit), "", fruit == &"lemon" and _run.deck.size() <= 1, _use_fruit.bind(i), _fruit_tip.bind(fruit))
+	for i: int in _bumpers.size():
+		_add(_bumper_items, _icon(_bumpers[i]), "$%d" % bumper_price, _run.money < bumper_price, _buy_bumper.bind(i), _tip.bind(_bumpers[i]))
+	for i: int in _fruits.size():
+		var price: int = _fruit_price(_fruits[i])
+		_add(_fruit_items, _fruit_icon(_fruits[i]), "$%d" % price, _run.money < price or _run.fruits.size() >= inventory_size, _buy_fruit.bind(i), _fruit_tip.bind(_fruits[i]))
+	for i: int in _bundles.size():
+		var price: int = _pack_price(_bundles[i])
+		_add(_bundle_items, null, "%s $%d" % [String(_bundles[i]).to_upper(), price], _run.money < price, _buy_pack.bind(i), Callable())
 
 
-func _on_ball_selected(index: int) -> void:
-	_selected_ball = index
+func _clear(items: Control) -> void:
+	for child: Node in items.get_children():
+		items.remove_child(child)
+		child.queue_free()
 
 
-func _purchase_cherry() -> void:
-	var index: int = _selected_deck_index()
-	if _run.money < CHERRY_COST or index < 0 or index >= _run.deck.size():
+func _add(items: Control, icon: Texture2D, text: String, disabled: bool, on_press: Callable, tip: Callable) -> void:
+	var button := Button.new()
+	button.icon = icon
+	button.text = text
+	button.disabled = disabled
+	if icon:
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		button.add_theme_constant_override(&"icon_max_width", icon_max_width)
+	button.pressed.connect(on_press)
+	items.add_child(button)
+	if tip.is_valid():
+		_tooltip.attach(button, tip)
+
+
+func _icon(item: Resource) -> Texture2D:
+	var icon := AtlasTexture.new()
+	icon.atlas = item.get(&"texture")
+	icon.region = Rect2(0.0, 0.0, icon.atlas.get_height(), icon.atlas.get_height())
+	return icon
+
+
+func _tip(item: Resource) -> String:
+	if item is BallType:
+		return TooltipScript.title((item as BallType).title) + (item as BallType).description
+	var type: BumperType = item
+	var effects: Dictionary = {Ball.State.BLUE: type.blue, Ball.State.RED: type.red, Ball.State.NEUTRAL: type.neutral}
+	var lines: PackedStringArray = []
+	for color: Ball.State in effects:
+		var effect: BumperEffect = effects[color]
+		if effect and not effect.describe().is_empty():
+			lines.append("%s: %s" % [TooltipScript.state_name(color), effect.describe()])
+	return TooltipScript.title(type.title) + "\n".join(lines)
+
+
+func _fruit_icon(fruit: StringName) -> Texture2D:
+	return cherry_icon if fruit == &"cherry" else lemon_icon
+
+
+func _fruit_price(fruit: StringName) -> int:
+	return cherry_price if fruit == &"cherry" else lemon_price
+
+
+func _fruit_tip(fruit: StringName) -> String:
+	return "CHERRY: copy a ball" if fruit == &"cherry" else "LEMON: remove a ball"
+
+
+func _pack_price(pack: StringName) -> int:
+	return ball_pack_price if pack == &"balls" else bumper_pack_price
+
+
+func _buy_bumper(i: int) -> void:
+	if i >= _bumpers.size() or _run.money < bumper_price:
 		return
+	_bumpers.remove_at(i)
+	_run.money -= bumper_price
+	_refresh()
+	focus()
 
-	var copy: BallType = _run.deck[index].duplicate(true) as BallType
-	_run.deck.insert(index + 1, copy)
-	_run.money -= CHERRY_COST
 
-
-func _purchase_lemon() -> void:
-	var index: int = _selected_deck_index()
-	if _run.money < LEMON_COST or _run.deck.size() <= 1 or index < 0 or index >= _run.deck.size():
+func _buy_fruit(i: int) -> void:
+	if i >= _fruits.size() or _run.money < _fruit_price(_fruits[i]) or _run.fruits.size() >= inventory_size:
 		return
+	var fruit: StringName = _fruits.pop_at(i)
+	_run.fruits.append(fruit)
+	_run.money -= _fruit_price(fruit)
+	_refresh()
+	focus()
 
-	_run.deck.remove_at(index)
-	_run.money -= LEMON_COST
+
+func _buy_pack(i: int) -> void:
+	if i >= _bundles.size() or _run.money < _pack_price(_bundles[i]):
+		return
+	var pack: StringName = _bundles.pop_at(i)
+	_run.money -= _pack_price(pack)
+	var pool: Array = ball_pool if pack == &"balls" else bumper_pool
+	var choices: Array[Resource] = []
+	for n: int in pack_size:
+		choices.append(pool.pick_random())
+	_open_pick("PICK 1", choices, _take.bind(choices), false)
 
 
-func _selected_deck_index() -> int:
-	if _selected_ball < 0 or _selected_ball >= _ball_select.item_count:
-		return -1
+func _take(i: int, choices: Array[Resource]) -> void:
+	if choices[i] is BallType:
+		_run.deck.append(choices[i])
+	_close_pick()
 
-	var selected_id: Variant = _ball_select.get_item_metadata(_selected_ball)
-	if not selected_id is int:
-		return -1
-	var selected_instance_id: int = int(selected_id)
-	for i: int in _run.deck.size():
-		if _run.deck[i].get_instance_id() == selected_instance_id:
-			return i
-	return -1
+
+func _use_fruit(i: int) -> void:
+	if i >= _run.fruits.size() or (_run.fruits[i] == &"lemon" and _run.deck.size() <= 1):
+		return
+	var choices: Array[Resource] = []
+	choices.assign(_run.deck)
+	_open_pick("PICK A BALL", choices, _apply_fruit.bind(i), true)
+
+
+func _apply_fruit(ball: int, i: int) -> void:
+	if i >= _run.fruits.size() or ball >= _run.deck.size():
+		return
+	if _run.fruits[i] == &"cherry":
+		_run.deck.insert(ball + 1, _run.deck[ball])
+	elif _run.deck.size() > 1:
+		_run.deck.remove_at(ball)
+	else:
+		return
+	_run.fruits.remove_at(i)
+	_close_pick()
+
+
+func _open_pick(title: String, choices: Array[Resource], on_pick: Callable, can_cancel: bool) -> void:
+	_box.hide()
+	_pick.show()
+	_pick_title.text = title
+	_cancel.visible = can_cancel
+	_clear(_pick_items)
+	for i: int in choices.size():
+		_add(_pick_items, _icon(choices[i]), "", false, on_pick.bind(i), _tip.bind(choices[i]))
+	if _pick_items.get_child_count() > 0:
+		(_pick_items.get_child(0) as Control).grab_focus()
+
+
+func _close_pick() -> void:
+	_pick.hide()
+	_box.show()
+	_refresh()
+	focus()
