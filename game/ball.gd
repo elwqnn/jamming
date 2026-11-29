@@ -32,7 +32,11 @@ class Group:
 @export var chain_pitch_max: float = 2.0
 @export var split_angle: float = 40.0
 
-var state: State = State.NEUTRAL
+var state: State = State.NEUTRAL:
+	set(value):
+		state = value
+		if _trail:
+			_trail.color = color_of(value)
 
 var shots: int = 0:
 	set(value):
@@ -81,6 +85,7 @@ var _decrement_on_bounce: float
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _cracks: Sprite2D = $Cracks
+@onready var _trail: CPUParticles2D = $Trail
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var shape: CollisionShape2D = $CollisionShape2D
 @onready var _tooltip: TooltipScript = get_node(^"/root/Tooltip")
@@ -105,6 +110,7 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	_apply_texture()
 	shots = max_shots
+	_trail.color = color_of(state)
 	_tooltip.attach(self, _describe)
 
 
@@ -122,6 +128,7 @@ func respawn(at: Vector2) -> void:
 func park(at: Vector2) -> void:
 	_launch_pending = false
 	freeze = true
+	_trail.emitting = false
 	_spawn_point = at
 	global_transform = Transform2D(0.0, at)
 	linear_velocity = Vector2.ZERO
@@ -130,8 +137,12 @@ func park(at: Vector2) -> void:
 	_decrement_on_bounce = decrement_on_bounce
 
 
+func can_split() -> bool:
+	return generation < type.max_generations
+
+
 func split() -> void:
-	if generation >= type.max_generations:
+	if not can_split():
 		return
 	generation += 1
 	var half: float = deg_to_rad(split_angle) / 2.0
@@ -175,7 +186,8 @@ func shatter() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if freeze:
+	_trail.emitting = not freeze and visible
+	if freeze or Engine.time_scale == 0.0:
 		return
 	for body: Node in get_colliding_bodies():
 		if body.has_method(&"on_ball_touching"):

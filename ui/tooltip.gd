@@ -7,7 +7,7 @@ const MULT := "[color=#" + MULT_HEX + "]MULT[/color]"
 const MONEY := "[color=#ffe74c]MONEY[/color]"
 
 @export_range(0.0, 2.0, 0.05, "suffix:s") var delay: float = 0.2
-@export var mouse_offset: Vector2 = Vector2(9, 9)
+@export var mouse_offset: Vector2 = Vector2(9, 12)
 @export var max_width: float = 180.0
 
 var _source: Node
@@ -38,8 +38,12 @@ func attach(node: Node, text_of: Callable) -> void:
 	node.mouse_exited.connect(_on_exit.bind(node))
 
 
+func has_target() -> bool:
+	return not get_tree().paused and is_instance_valid(_source) and _source.can_process()
+
+
 func _process(delta: float) -> void:
-	if get_tree().paused or not is_instance_valid(_source) or not _source.can_process():
+	if not has_target():
 		_panel.hide()
 		return
 

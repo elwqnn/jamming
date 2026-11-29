@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://80swytasnwpu" path="res://game/bumper.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://c076d1rsv508u" path="res://assets/bumper.png" id="2_texture"]
+[ext_resource type="Script" path="res://game/burst.gd" id="3_burst"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bumper"]
 radius = 12.0
@@ -17,3 +18,17 @@ visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=693910253]
 shape = SubResource("CircleShape2D_bumper")
+
+[node name="Burst" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 8
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+spread = 35.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 60.0
+initial_velocity_max = 120.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+script = ExtResource("3_burst")

@@ -8,17 +8,24 @@ signal closed
 @export var key_width: float = 85.0
 @export var empty_text: String = "-"
 @export var waiting_text: String = "..."
+@export var shake_on_text: String = "SCREEN SHAKE ON"
+@export var shake_off_text: String = "SCREEN SHAKE OFF"
+@export var pop_scale: float = 0.8
+@export_range(0.0, 1.0, 0.01, "suffix:s") var pop_time: float = 0.3
 
 var _buttons: Dictionary[StringName, Array] = {}
 var _waiting: Button
 var _waiting_action: StringName
 var _waiting_slot: int = 0
 var _labels: bool = DisplayServer.get_name() != "headless" and not OS.has_feature("web")
+var _pop: Tween
 
 @onready var _settings: SettingsScript = get_node(^"/root/Settings")
+@onready var _box: Control = $Box
 @onready var _keys: GridContainer = $Box/Keys
 @onready var _sliders: Dictionary[StringName, HSlider] = {&"Music": $Box/Volumes/Music, &"SFX": $Box/Volumes/Sfx}
 @onready var _reset: Button = $Box/Reset
+@onready var _shake: Button = $Box/Shake
 @onready var _back: Button = $Box/Back
 
 
@@ -38,6 +45,7 @@ func _ready() -> void:
 	for bus: StringName in _sliders:
 		_sliders[bus].value_changed.connect(_on_volume.bind(bus))
 	_reset.pressed.connect(_settings.reset_keys)
+	_shake.pressed.connect(_toggle_shake)
 	_back.pressed.connect(close)
 	_settings.changed.connect(_show)
 
@@ -46,6 +54,7 @@ func open() -> void:
 	_waiting = null
 	_show()
 	show()
+	_pop = Spring.pop(_box, _pop, Vector2.ONE * pop_scale, Vector2.ONE, pop_time).set_ignore_time_scale()
 	(_buttons[SettingsScript.ACTIONS[0]][0] as Button).grab_focus()
 
 
@@ -77,6 +86,10 @@ func _listen(button: Button, action: StringName, slot: int) -> void:
 	_show()
 
 
+func _toggle_shake() -> void:
+	_settings.set_shake(not _settings.shake)
+
+
 func _on_volume(value: float, bus: StringName) -> void:
 	_settings.set_volume(bus, roundi(value))
 
@@ -89,6 +102,7 @@ func _show() -> void:
 		_waiting.text = waiting_text
 	for bus: StringName in _sliders:
 		_sliders[bus].set_value_no_signal(_settings.volumes[bus])
+	_shake.text = shake_on_text if _settings.shake else shake_off_text
 
 
 func _key_text(code: Key) -> String:

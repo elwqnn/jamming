@@ -6,16 +6,25 @@ const StageMapScript := preload("res://ui/stage_map.gd")
 const ShopScript := preload("res://ui/shop.gd")
 const EndScreenScript := preload("res://ui/end_screen.gd")
 const FadeScript := preload("res://ui/fade.gd")
+const SettingsScript := preload("res://game/settings.gd")
 const MENU: String = "res://ui/menu.tscn"
 
 @export var pan_time: float = 0.5
 @export var pan_distance: float = 150.0
 @export var banner_time: float = 1.5
+@export var banner_scale: float = 0.5
+@export_range(0.0, 1.0, 0.01, "suffix:s") var banner_pop_time: float = 0.4
+@export var shake_strength: int = 1
+@export_range(0.0, 1.0, 0.01, "suffix:s") var shake_time: float = 0.1
 
 var _tween: Tween
+var _banner_tween: Tween
+var _shake_left: float = 0.0
+var _rng := RandomNumberGenerator.new()
 
 @onready var _run: RunScript = get_node(^"/root/Run")
 @onready var _fade: FadeScript = get_node(^"/root/Fade")
+@onready var _settings: SettingsScript = get_node(^"/root/Settings")
 @onready var _table: TableScript = $Table
 @onready var _camera: Camera2D = $Camera2D
 @onready var _side: Control = $UI/Side
@@ -28,14 +37,45 @@ var _tween: Tween
 func _ready() -> void:
 	_table.launch_enabled = false
 	_table.round_ended.connect(_on_round_ended)
+	_settings.changed.connect(_on_settings_changed)
 	_map.play_pressed.connect(_on_play)
 	_shop.next_pressed.connect(_on_next)
 	_end.retry_pressed.connect(_on_retry)
 	_end.menu_pressed.connect(_fade.change_scene.bind(MENU))
 	_end.endless_pressed.connect(_on_endless)
+	for node: Node in _table.get_children():
+		if node is Bumper:
+			(node as Bumper).hit.connect(_on_bumper_hit)
 	_camera.position.x = pan_distance
 	_side.position.x = _side_x(true)
 	_show_panel(_map)
+
+
+func _process(delta: float) -> void:
+	if _shake_left <= 0.0:
+		return
+	_shake_left -= delta
+	_shake_step()
+
+
+func _on_bumper_hit(_ball: Ball) -> void:
+	if not _settings.shake or shake_strength <= 0:
+		return
+	_shake_left = shake_time
+	_shake_step()
+
+
+func _on_settings_changed() -> void:
+	if not _settings.shake:
+		_shake_left = 0.0
+		_shake_step()
+
+
+func _shake_step() -> void:
+	if _shake_left <= 0.0:
+		_camera.offset = Vector2.ZERO
+		return
+	_camera.offset = Vector2(_rng.randi_range(-shake_strength, shake_strength), _rng.randi_range(-shake_strength, shake_strength))
 
 
 func _side_x(on_screen: bool) -> float:
@@ -52,7 +92,7 @@ func _show_panel(panel: Control) -> void:
 
 func _pan(to_side: bool) -> void:
 	_side.show()
-	_tween = create_tween().set_parallel()
+	_tween = create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(_camera, ^"position:x", pan_distance if to_side else 0.0, pan_time)
 	_tween.tween_property(_side, ^"position:x", _side_x(to_side), pan_time)
 	await _tween.finished
@@ -75,6 +115,7 @@ func _on_round_ended(won: bool) -> void:
 	_table.launch_enabled = false
 	_banner.text = "STAGE CLEARED" if won else "GAME OVER"
 	_banner.show()
+	_banner_tween = Spring.pop(_banner, _banner_tween, Vector2.ONE * banner_scale, Vector2.ONE, banner_pop_time).set_ignore_time_scale()
 	await get_tree().create_timer(banner_time, false).timeout
 	_banner.hide()
 	if not won:

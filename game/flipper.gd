@@ -16,6 +16,7 @@ enum Facing { LEFT, RIGHT }
 var _sign: float = 1.0
 var _stroke: bool = false
 var _stroke_used: bool = false
+var _held: bool = false
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
@@ -40,12 +41,15 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if Engine.time_scale == 0.0:
+		return
 	var up: float = deg_to_rad(up_angle * _sign)
-	if Input.is_action_just_pressed(action):
+	var pressed: bool = Input.is_action_pressed(action)
+	if pressed and not _held:
 		_sfx.play(&"flipper")
 		_stroke = true
 		_stroke_used = false
-	var pressed: bool = Input.is_action_pressed(action)
+	_held = pressed
 	if not pressed or is_equal_approx(rotation, up):
 		_stroke = false
 	var target: float = up if pressed else deg_to_rad(rest_angle * _sign)

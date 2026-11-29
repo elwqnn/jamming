@@ -10,6 +10,7 @@ const MAX_VOLUME: int = 100
 var path: String = "user://settings.cfg"
 var keys: Dictionary[StringName, Array] = {}
 var volumes: Dictionary[StringName, int] = {}
+var shake: bool = true
 
 
 func _ready() -> void:
@@ -20,6 +21,7 @@ func load_file() -> void:
 	_default_keys()
 	for bus: StringName in BUSES:
 		volumes[bus] = MAX_VOLUME
+	shake = true
 	var file := ConfigFile.new()
 	if file.load(path) == OK:
 		for action: StringName in ACTIONS:
@@ -30,6 +32,9 @@ func load_file() -> void:
 			var volume: Variant = file.get_value("volume", bus, -1)
 			if volume is int and volume >= 0 and volume <= MAX_VOLUME:
 				volumes[bus] = volume
+		var value: Variant = file.get_value("effects", "shake", true)
+		if value is bool:
+			shake = value
 	var used: Array = []
 	for action: StringName in ACTIONS:
 		var codes: Array = keys[action]
@@ -47,6 +52,7 @@ func save_file() -> void:
 		file.set_value("keys", action, keys[action])
 	for bus: StringName in BUSES:
 		file.set_value("volume", bus, volumes[bus])
+	file.set_value("effects", "shake", shake)
 	file.save(path)
 
 
@@ -63,6 +69,11 @@ func bind(action: StringName, slot: int, code: Key) -> void:
 
 func set_volume(bus: StringName, volume: int) -> void:
 	volumes[bus] = clampi(volume, 0, MAX_VOLUME)
+	_changed()
+
+
+func set_shake(value: bool) -> void:
+	shake = value
 	_changed()
 
 

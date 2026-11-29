@@ -26,6 +26,7 @@ Run="*res://game/run.tscn"
 Settings="*res://game/settings.gd"
 Fade="*res://ui/fade.tscn"
 Tooltip="*res://ui/tooltip.tscn"
+Cursor="*res://ui/cursor.tscn"
 
 [display]
 
