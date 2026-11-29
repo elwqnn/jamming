@@ -17,6 +17,7 @@ signal next_pressed
 @export var bumper_pack_price: int = 5
 @export var cherry_icon: Texture2D
 @export var lemon_icon: Texture2D
+@export var icon_max_width: int = 24
 
 var _bumpers: Array[BumperType] = []
 var _fruits: Array[StringName] = []
@@ -88,6 +89,7 @@ func _add(items: Control, icon: Texture2D, text: String, disabled: bool, on_pres
 	if icon:
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		button.add_theme_constant_override(&"icon_max_width", icon_max_width)
 	button.pressed.connect(on_press)
 	items.add_child(button)
 	if tip.is_valid():
@@ -96,12 +98,8 @@ func _add(items: Control, icon: Texture2D, text: String, disabled: bool, on_pres
 
 func _icon(item: Resource) -> Texture2D:
 	var icon := AtlasTexture.new()
-	if item is BallType:
-		icon.atlas = (item as BallType).texture
-		icon.region = Rect2(0.0, 0.0, icon.atlas.get_height(), icon.atlas.get_height())
-	else:
-		icon.atlas = (item as BumperType).texture
-		icon.region = Rect2(0.0, 0.0, icon.atlas.get_width() / float((item as BumperType).hframes), icon.atlas.get_height())
+	icon.atlas = item.get(&"texture")
+	icon.region = Rect2(0.0, 0.0, icon.atlas.get_height(), icon.atlas.get_height())
 	return icon
 
 
