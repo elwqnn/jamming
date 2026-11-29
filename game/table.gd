@@ -3,10 +3,14 @@ extends Node2D
 const SfxScript := preload("res://audio/sfx.gd")
 const RunScript := preload("res://game/run.gd")
 
+signal round_ended(won: bool)
+
 @export var launch_speed_min: float = 660.0
 @export var launch_speed_max: float = 810.0
 @export var bounds: Rect2 = Rect2(150, 0, 180, 270)
-@export var ball_types: Array[BallType] = []
+
+var launch_enabled: bool = true
+var _over: bool = false
 
 @onready var ball: Ball = $Ball
 @onready var start_point: Marker2D = $StartPoint
@@ -24,12 +28,18 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if not _playing():
-		if ball.visible and Input.is_action_just_pressed(&"launch"):
+		if launch_enabled and ball.visible and Input.is_action_just_pressed(&"launch"):
+			_run.launches_left -= 1
 			ball.launch(Vector2.UP * randf_range(launch_speed_min, launch_speed_max))
 		return
 	for b: Ball in ball.group.balls.duplicate():
 		if not b.freeze and b.is_inside_tree() and not bounds.has_point(b.global_position):
 			_drain(b)
+
+
+func start_round() -> void:
+	_run.start_round()
+	_respawn()
 
 
 func _track(b: Ball) -> void:
@@ -46,7 +56,8 @@ func _drain(b: Ball) -> void:
 		return
 	for action: Action in b.type.drain:
 		action.apply(b, _run)
-	_end_ball(b)
+	if _end_ball(b) and _over:
+		_end_round()
 
 
 func _end_ball(b: Ball) -> bool:
@@ -60,13 +71,19 @@ func _end_ball(b: Ball) -> bool:
 	if _playing():
 		return false
 	_run.score += ball.ball_score()
-	_respawn()
+	_over = _run.score >= _run.goal_of(_run.stage) or _run.launches_left <= 0 or _run.draw_pile.is_empty()
+	if not _over:
+		_respawn()
 	return true
 
 
+func _end_round() -> void:
+	round_ended.emit(_run.score >= _run.goal_of(_run.stage))
+
+
 func _respawn() -> void:
-	if not ball_types.is_empty():
-		ball.type = ball_types.pick_random()
+	if not _run.draw_pile.is_empty():
+		ball.type = _run.draw()
 	ball.respawn(start_point.global_position)
 	ball.show()
 	for node: Node in get_children():
@@ -93,4 +110,4 @@ func _on_ball_broken(at: Vector2, color: Color, b: Ball) -> void:
 	burst.restart()
 	if _end_ball(b):
 		ball.hide()
-		burst.finished.connect(ball.show, CONNECT_ONE_SHOT)
+		burst.finished.connect(_end_round if _over else ball.show, CONNECT_ONE_SHOT)

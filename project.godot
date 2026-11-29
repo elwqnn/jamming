@@ -11,14 +11,14 @@ config_version=5
 [application]
 
 config/name="New Game Project"
-run/main_scene="res://game/table.tscn"
+run/main_scene="res://game/game.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Sfx="*res://audio/sfx.tscn"
-Run="*res://game/run.gd"
+Run="*res://game/run.tscn"
 
 [display]
 

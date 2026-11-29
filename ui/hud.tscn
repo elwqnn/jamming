@@ -2,22 +2,47 @@
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_script"]
 
-[node name="HUD" type="VBoxContainer"]
+[node name="HUD" type="Control"]
+layout_mode = 3
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Left" type="VBoxContainer" parent="."]
+layout_mode = 0
 offset_left = 9.0
 offset_top = 9.0
 offset_right = 141.0
 offset_bottom = 261.0
 mouse_filter = 2
-script = ExtResource("1_script")
 
-[node name="Chips" type="Label" parent="."]
+[node name="Stage" type="Label" parent="Left"]
 layout_mode = 2
 
-[node name="Mult" type="Label" parent="."]
+[node name="Score" type="Label" parent="Left"]
 layout_mode = 2
 
-[node name="Score" type="Label" parent="."]
+[node name="Chips" type="Label" parent="Left"]
 layout_mode = 2
 
-[node name="Money" type="Label" parent="."]
+[node name="Launches" type="Label" parent="Left"]
 layout_mode = 2
+
+[node name="Money" type="Label" parent="Left"]
+layout_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 9.0
+offset_right = 471.0
+offset_bottom = 261.0
+mouse_filter = 2
+
+[node name="Deck" type="Label" parent="Right"]
+layout_mode = 2
+
+[node name="Icons" type="HFlowContainer" parent="Right"]
+layout_mode = 2
+mouse_filter = 2

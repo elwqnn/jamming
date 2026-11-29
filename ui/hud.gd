@@ -1,14 +1,19 @@
-extends VBoxContainer
+extends Control
 
 const RunScript := preload("res://game/run.gd")
 
 @export var ball: Ball
 
+var _shown_pile: Array[BallType] = []
+
 @onready var _run: RunScript = get_node(^"/root/Run")
-@onready var _chips: Label = $Chips
-@onready var _mult: Label = $Mult
-@onready var _score: Label = $Score
-@onready var _money: Label = $Money
+@onready var _stage: Label = $Left/Stage
+@onready var _score: Label = $Left/Score
+@onready var _chips: Label = $Left/Chips
+@onready var _launches: Label = $Left/Launches
+@onready var _money: Label = $Left/Money
+@onready var _deck: Label = $Right/Deck
+@onready var _icons: HFlowContainer = $Right/Icons
 
 
 func _ready() -> void:
@@ -19,10 +24,27 @@ func _ready() -> void:
 
 
 func _show_ball() -> void:
-	_chips.text = "CHIPS\n%d" % ball.chips
-	_mult.text = "MULT\nX%.2f" % ball.mult
+	_chips.text = "CHIPS X MULT\n%d X %.2f" % [ball.chips, ball.mult]
 
 
 func _show_run() -> void:
+	_stage.text = "STAGE %d\nGOAL %d" % [_run.stage, _run.goal_of(_run.stage)]
 	_score.text = "SCORE\n%d" % _run.score
+	_launches.text = "LAUNCHES\n%d" % _run.launches_left
 	_money.text = "MONEY\n%d" % _run.money
+	_deck.text = "DECK\n%d" % _run.draw_pile.size()
+	if _shown_pile == _run.draw_pile:
+		return
+	_shown_pile = _run.draw_pile.duplicate()
+	while _icons.get_child_count() > _run.draw_pile.size():
+		_icons.get_child(-1).free()
+	while _icons.get_child_count() < _run.draw_pile.size():
+		var rect := TextureRect.new()
+		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_icons.add_child(rect)
+	for i: int in _run.draw_pile.size():
+		var texture: Texture2D = _run.draw_pile[i].texture
+		var icon := AtlasTexture.new()
+		icon.atlas = texture
+		icon.region = Rect2(0.0, 0.0, texture.get_width() / float(Ball.State.size()), texture.get_height())
+		(_icons.get_child(i) as TextureRect).texture = icon
