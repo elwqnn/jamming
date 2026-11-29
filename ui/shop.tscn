@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://djdnbxse4mawf"]
 
-[ext_resource type="Script" path="res://ui/shop.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cgy4f6smgdmx2" path="res://ui/shop.gd" id="1_script"]
 
-[node name="Shop" type="Control"]
+[node name="Shop" type="Control" unique_id=1291785271]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Box" type="VBoxContainer" parent="."]
+[node name="Box" type="VBoxContainer" parent="." unique_id=846030205]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,16 +22,42 @@ offset_right = -9.0
 offset_bottom = -9.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 2
 
-[node name="Title" type="Label" parent="Box"]
+[node name="Title" type="Label" parent="Box" unique_id=477867756]
 layout_mode = 2
 theme_type_variation = &"Title"
 text = "SHOP"
 
-[node name="Money" type="Label" parent="Box"]
+[node name="Money" type="Label" parent="Box" unique_id=957382591]
+layout_mode = 2
+text = "MONEY"
+
+[node name="BallLabel" type="Label" parent="Box" unique_id=1543653706]
+layout_mode = 2
+theme_type_variation = &"HudCaption"
+text = "SELECT A BALL"
+
+[node name="BallSelect" type="OptionButton" parent="Box" unique_id=295297406]
+custom_minimum_size = Vector2(0, 22)
 layout_mode = 2
 
-[node name="Next" type="Button" parent="Box"]
+[node name="Upgrades" type="VBoxContainer" parent="Box" unique_id=372611138]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Cherry" type="Button" parent="Box/Upgrades" unique_id=930334580]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+text = "CHERRY: Copy this ball  ($10)"
+
+[node name="Lemon" type="Button" parent="Box/Upgrades" unique_id=1566447855]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+text = "LEMON: Remove this ball  ($8)"
+
+[node name="Next" type="Button" parent="Box" unique_id=1221241800]
+custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "NEXT"

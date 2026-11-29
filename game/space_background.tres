@@ -80,6 +80,7 @@ shader_parameter/rifts = SubResource("Tex_rifts")
 shader_parameter/stars = SubResource("Tex_stars")
 shader_parameter/star_cells = SubResource("Tex_star_cells")
 shader_parameter/color_ramp = SubResource("Tex_ramp")
+shader_parameter/ramp_blend = 1.0
 shader_parameter/steps = 8.0
 shader_parameter/edge_size = 0.01
 shader_parameter/scroll_speed = Vector2(0.004, 0.001)

@@ -38,7 +38,9 @@ func _ready() -> void:
 func new_run() -> void:
 	stage = 1
 	money = 0
-	deck = starting_deck.duplicate()
+	deck.clear()
+	for ball_type: BallType in starting_deck:
+		deck.append(ball_type.duplicate(true) as BallType)
 	start_round()
 
 
