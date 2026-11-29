@@ -72,6 +72,8 @@ var generation: int = 0
 
 var used_once: Dictionary[String, bool] = {}
 
+var amplified: bool = false
+
 var _spawn_point: Vector2
 var _launch_velocity: Vector2
 var _launch_pending: bool = false
@@ -118,6 +120,7 @@ func respawn(at: Vector2) -> void:
 	_join(Group.new())
 	_emit_counters()
 	used_once.clear()
+	amplified = false
 	reset_chain()
 
 

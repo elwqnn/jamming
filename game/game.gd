@@ -4,6 +4,7 @@ const RunScript := preload("res://game/run.gd")
 const TableScript := preload("res://game/table.gd")
 const StageMapScript := preload("res://ui/stage_map.gd")
 const ShopScript := preload("res://ui/shop.gd")
+const FlipperSelectScript := preload("res://ui/flipper_select.gd")
 const EndScreenScript := preload("res://ui/end_screen.gd")
 const FadeScript := preload("res://ui/fade.gd")
 const SettingsScript := preload("res://game/settings.gd")
@@ -30,6 +31,7 @@ var _rng := RandomNumberGenerator.new()
 @onready var _side: Control = $UI/Side
 @onready var _map: StageMapScript = $UI/Side/StageMap
 @onready var _shop: ShopScript = $UI/Side/Shop
+@onready var _select: FlipperSelectScript = $UI/Side/FlipperSelect
 @onready var _banner: Label = $UI/Banner
 @onready var _end: EndScreenScript = $UI/EndScreen
 
@@ -40,6 +42,7 @@ func _ready() -> void:
 	_settings.changed.connect(_on_settings_changed)
 	_map.play_pressed.connect(_on_play)
 	_shop.next_pressed.connect(_on_next)
+	_select.picked.connect(_show_panel.bind(_map))
 	_end.retry_pressed.connect(_on_retry)
 	_end.menu_pressed.connect(_fade.change_scene.bind(MENU))
 	_end.endless_pressed.connect(_on_endless)
@@ -48,7 +51,7 @@ func _ready() -> void:
 			(node as Bumper).hit.connect(_on_bumper_hit)
 	_camera.position.x = pan_distance
 	_side.position.x = _side_x(true)
-	_show_panel(_map)
+	_show_panel(_select)
 
 
 func _process(delta: float) -> void:
@@ -87,6 +90,7 @@ func _show_panel(panel: Control) -> void:
 	_side.show()
 	_map.visible = panel == _map
 	_shop.visible = panel == _shop
+	_select.visible = panel == _select
 	panel.call(&"focus")
 
 

@@ -19,3 +19,7 @@ func describe() -> String:
 
 func popup(_ball: Ball) -> String:
 	return "SWAP"
+
+
+func can_double() -> bool:
+	return false

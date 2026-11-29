@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://ui/shop.tscn" id="4_shop"]
 [ext_resource type="PackedScene" path="res://ui/end_screen.tscn" id="5_end_screen"]
 [ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="6_pause_menu"]
+[ext_resource type="PackedScene" path="res://ui/flipper_select.tscn" id="7_flipper_select"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
 content_margin_left = 6.0
@@ -44,6 +45,10 @@ color = Color(0.011764706, 0, 0.101960786, 1)
 layout_mode = 1
 
 [node name="Shop" parent="UI/Side" instance=ExtResource("4_shop")]
+visible = false
+layout_mode = 1
+
+[node name="FlipperSelect" parent="UI/Side" instance=ExtResource("7_flipper_select")]
 visible = false
 layout_mode = 1
 
