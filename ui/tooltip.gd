@@ -5,8 +5,8 @@ const MULT := "[color=#ff306c]MULT[/color]"
 const MONEY := "[color=#ffe74c]MONEY[/color]"
 
 @export_range(0.0, 2.0, 0.05, "suffix:s") var delay: float = 0.2
-@export var mouse_offset: Vector2 = Vector2(6, 6)
-@export var max_width: float = 120.0
+@export var mouse_offset: Vector2 = Vector2(9, 9)
+@export var max_width: float = 180.0
 
 var _source: Node
 var _text_of: Callable
@@ -37,7 +37,7 @@ func attach(node: Node, text_of: Callable) -> void:
 
 
 func _process(delta: float) -> void:
-	if not is_instance_valid(_source):
+	if get_tree().paused or not is_instance_valid(_source) or not _source.can_process():
 		_panel.hide()
 		return
 

@@ -24,6 +24,8 @@ var _stroke_used: bool = false
 
 
 func _ready() -> void:
+	_sprite.hframes = 2
+	_sprite.frame = 1 if ball_color == Ball.State.RED else 0
 	if side == Facing.RIGHT:
 		_sign = -1.0
 		_sprite.flip_h = true
@@ -34,7 +36,6 @@ func _ready() -> void:
 		points.reverse()
 		_shape.polygon = points
 	rotation = deg_to_rad(rest_angle * _sign)
-	_sprite.modulate = Ball.color_of(ball_color)
 	_tooltip.attach(self, _describe)
 
 
@@ -55,6 +56,10 @@ func on_ball_touching(ball: Ball) -> void:
 	if _stroke and not _stroke_used:
 		_stroke_used = true
 		ball.take_shot(ball_color)
+
+
+func on_ball_contact(ball: Ball) -> void:
+	ball.reset_chain()
 
 
 func _describe() -> String:

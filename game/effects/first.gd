@@ -1,5 +1,5 @@
 class_name First
-extends BumperAction
+extends Action
 
 var count: int = 0
 

@@ -8,8 +8,8 @@ process_physics_priority = 1
 script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(10, 0)
+position = Vector2(15, 0)
 texture = ExtResource("2_texture")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(0, 3.5, -2.47, 2.47, -3.5, 0, -2.47, -2.47, 0, -3.5, 22, -2, 23.41, -1.41, 24, 0, 23.41, 1.41, 22, 2)
+polygon = PackedVector2Array(0, 5.25, -3.705, 3.705, -5.25, 0, -3.705, -3.705, 0, -5.25, 33, -3, 35.115, -2.115, 36, 0, 35.115, 2.115, 33, 3)

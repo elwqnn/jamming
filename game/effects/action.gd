@@ -1,14 +1,14 @@
-class_name BumperAction
+class_name Action
 extends Resource
 
 const RunScript := preload("res://game/run.gd")
 const TooltipScript := preload("res://ui/tooltip.gd")
 
 
-static func describe_all(actions: Array[BumperAction]) -> String:
+static func describe_all(actions: Array[Action]) -> String:
 	var parts: PackedStringArray = []
 
-	for action: BumperAction in actions:
+	for action: Action in actions:
 		if not action:
 			continue
 

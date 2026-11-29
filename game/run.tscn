@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/run.gd" id="1_script"]
+[ext_resource type="Script" path="res://game/effects/ball_type.gd" id="2_ball_type"]
+[ext_resource type="Resource" path="res://assets/balls/standard.tres" id="3_standard"]
+
+[node name="Run" type="Node"]
+script = ExtResource("1_script")
+starting_deck = Array[ExtResource("2_ball_type")]([ExtResource("3_standard"), ExtResource("3_standard"), ExtResource("3_standard"), ExtResource("3_standard"), ExtResource("3_standard"), ExtResource("3_standard"), ExtResource("3_standard"), ExtResource("3_standard"), ExtResource("3_standard"), ExtResource("3_standard")])
+goals = Array[int]([100, 300, 800, 2000, 5000, 11000, 20000, 35000, 60000, 100000])

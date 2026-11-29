@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/game.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://game/table.tscn" id="2_table"]
+[ext_resource type="PackedScene" path="res://ui/stage_map.tscn" id="3_stage_map"]
+[ext_resource type="PackedScene" path="res://ui/shop.tscn" id="4_shop"]
+[ext_resource type="PackedScene" path="res://ui/end_screen.tscn" id="5_end_screen"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="6_pause_menu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.011764706, 0, 0.101960786, 1)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Table" parent="." instance=ExtResource("2_table")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Side" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 180.0
+offset_right = 480.0
+offset_bottom = 270.0
+
+[node name="Background" type="ColorRect" parent="UI/Side"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.011764706, 0, 0.101960786, 1)
+
+[node name="StageMap" parent="UI/Side" instance=ExtResource("3_stage_map")]
+layout_mode = 1
+
+[node name="Shop" parent="UI/Side" instance=ExtResource("4_shop")]
+visible = false
+layout_mode = 1
+
+[node name="Banner" type="Label" parent="UI"]
+visible = false
+offset_left = 150.0
+offset_top = 124.0
+offset_right = 330.0
+offset_bottom = 146.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_banner")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndScreen" parent="UI" instance=ExtResource("5_end_screen")]
+visible = false
+
+[node name="PauseMenu" parent="UI" node_paths=PackedStringArray("end_screen") instance=ExtResource("6_pause_menu")]
+visible = false
+end_screen = NodePath("../EndScreen")

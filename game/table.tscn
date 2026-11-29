@@ -2,48 +2,44 @@
 
 [ext_resource type="Script" uid="uid://rnxbjcf62cug" path="res://game/table.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://b1dlu8c64lm4h" path="res://assets/table.png" id="2_texture"]
-[ext_resource type="PackedScene" path="res://game/bumper.tscn" id="3_bumper"]
-[ext_resource type="Resource" uid="uid://brvxrs2kjqarr" path="res://assets/balls/basketball.tres" id="3_dhao2"]
+[ext_resource type="PackedScene" uid="uid://dsmusefd1gb0" path="res://game/bumper.tscn" id="3_bumper"]
 [ext_resource type="Resource" uid="uid://374a4yylppeq" path="res://assets/bumpers/red.tres" id="4_6redj"]
 [ext_resource type="PackedScene" path="res://game/flipper.tscn" id="4_flipper"]
 [ext_resource type="PackedScene" uid="uid://ofsivivg70tw" path="res://game/ball.tscn" id="5_ball"]
 [ext_resource type="Resource" uid="uid://b41vj7aumrrg1" path="res://assets/bumpers/tyre.tres" id="5_rim4k"]
 [ext_resource type="Resource" uid="uid://cdi5825s14msg" path="res://assets/bumpers/piggy_bank.tres" id="6_cv8mq"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="7_hud"]
-[ext_resource type="Script" uid="uid://n7ci4k2ofkap" path="res://game/effects/ball_type.gd" id="8_ball_type"]
-[ext_resource type="Resource" uid="uid://dayk1v6o0tc50" path="res://assets/balls/standard.tres" id="9_standard"]
-[ext_resource type="Resource" uid="uid://b00jod36a1121" path="res://assets/balls/gold.tres" id="10_gold"]
 [ext_resource type="Resource" uid="uid://dbweihxift5wm" path="res://assets/bumpers/dna.tres" id="11_dna"]
+[ext_resource type="Resource" path="res://assets/bumpers/blue.tres" id="12_blue"]
 [ext_resource type="Material" uid="uid://dky4jt6si4cbi" path="res://game/space_background.tres" id="12_space"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
-a = Vector2(205, 50)
-b = Vector2(216, 44)
+a = Vector2(307.5, 75)
+b = Vector2(324, 66)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drain"]
-size = Vector2(70, 16)
+size = Vector2(105, 24)
 
 [node name="Table" type="Node2D" unique_id=458412740]
 script = ExtResource("1_script")
-ball_types = Array[ExtResource("8_ball_type")]([ExtResource("3_dhao2"), ExtResource("10_gold"), ExtResource("9_standard")])
 
 [node name="Background" type="ColorRect" parent="." unique_id=707935495]
 material = ExtResource("12_space")
-offset_right = 320.0
-offset_bottom = 180.0
+offset_right = 480.0
+offset_bottom = 270.0
 mouse_filter = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755655994]
-position = Vector2(160, 90)
+position = Vector2(240, 135)
 texture = ExtResource("2_texture")
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1310655201]
 
 [node name="Outer" type="CollisionPolygon2D" parent="Walls" unique_id=366441050]
-polygon = PackedVector2Array(100, 180, 100, 0, 220, 0, 220, 180, 216, 180, 216, 30, 215.5, 24.93, 214.02, 20.05, 211.62, 15.56, 208.38, 11.62, 204.44, 8.38, 199.95, 5.98, 195.07, 4.5, 190, 4, 130, 4, 124.93, 4.5, 120.05, 5.98, 115.56, 8.38, 111.62, 11.62, 108.38, 15.56, 105.98, 20.05, 104.5, 24.93, 104, 30, 104, 118, 121, 144, 118, 148, 118, 180)
+polygon = PackedVector2Array(150, 270, 150, 0, 330, 0, 330, 270, 324, 270, 324, 45, 323.25, 37.395, 321.03, 30.075, 317.43, 23.34, 312.57, 17.43, 306.66, 12.57, 299.925, 8.97, 292.605, 6.75, 285, 6, 195, 6, 187.395, 6.75, 180.075, 8.97, 173.34, 12.57, 167.43, 17.43, 162.57, 23.34, 158.97, 30.075, 156.75, 37.395, 156, 45, 156, 177, 181.5, 216, 177, 222, 177, 270)
 
 [node name="Inner" type="CollisionPolygon2D" parent="Walls" unique_id=268385286]
-polygon = PackedVector2Array(202, 50, 205, 50, 205, 176, 216, 176, 216, 180, 188, 180, 188, 148, 185, 144, 202, 118)
+polygon = PackedVector2Array(303, 78, 307.5, 75, 307.5, 264, 324, 264, 324, 270, 282, 270, 282, 222, 277.5, 216, 303, 177)
 
 [node name="Gate" type="StaticBody2D" parent="." unique_id=1958829016]
 
@@ -52,41 +48,45 @@ shape = SubResource("SegmentShape2D_gate")
 one_way_collision = true
 
 [node name="Drain" type="Area2D" parent="." unique_id=824681467]
-position = Vector2(153, 176)
+position = Vector2(229.5, 264)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Drain" unique_id=14635828]
 shape = SubResource("RectangleShape2D_drain")
 
 [node name="StartPoint" type="Marker2D" parent="." unique_id=1576168809]
-position = Vector2(210.5, 170)
+position = Vector2(315.75, 255)
 
 [node name="BumperLeft" parent="." unique_id=296019727 instance=ExtResource("3_bumper")]
-position = Vector2(130, 45)
+position = Vector2(195, 72)
 type = ExtResource("4_6redj")
 
+[node name="BumperBlue" parent="." instance=ExtResource("3_bumper")]
+position = Vector2(261, 66)
+type = ExtResource("12_blue")
+
 [node name="BumperRight" parent="." unique_id=1652589615 instance=ExtResource("3_bumper")]
-position = Vector2(176, 45)
+position = Vector2(276, 132)
 type = ExtResource("5_rim4k")
 
 [node name="BumperCenter" parent="." unique_id=1516253434 instance=ExtResource("3_bumper")]
-position = Vector2(154, 72)
+position = Vector2(230, 120)
 type = ExtResource("6_cv8mq")
 
 [node name="BumperDna" parent="." unique_id=1110408161 instance=ExtResource("3_bumper")]
-position = Vector2(122, 90)
+position = Vector2(183, 132)
 type = ExtResource("11_dna")
 
 [node name="FlipperLeft" parent="." unique_id=728115987 instance=ExtResource("4_flipper")]
-position = Vector2(123, 148)
+position = Vector2(184.5, 222)
 
 [node name="FlipperRight" parent="." unique_id=2014628574 instance=ExtResource("4_flipper")]
-position = Vector2(183, 148)
+position = Vector2(274.5, 222)
 side = 1
 action = &"flipper_right"
 ball_color = 2
 
 [node name="Ball" parent="." unique_id=543110430 instance=ExtResource("5_ball")]
-position = Vector2(210.5, 170)
+position = Vector2(315.75, 255)
 
 [node name="Shards" type="CPUParticles2D" parent="." unique_id=1448974362]
 emitting = false
@@ -94,9 +94,11 @@ lifetime = 0.4
 one_shot = true
 explosiveness = 1.0
 spread = 180.0
-gravity = Vector2(0, 400)
-initial_velocity_min = 40.0
-initial_velocity_max = 80.0
+gravity = Vector2(0, 600)
+initial_velocity_min = 60.0
+initial_velocity_max = 120.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
 
 [node name="HUD" parent="." unique_id=1939430408 node_paths=PackedStringArray("ball") instance=ExtResource("7_hud")]
 ball = NodePath("../Ball")

@@ -1,5 +1,5 @@
 class_name SplitBall
-extends BumperAction
+extends Action
 
 
 func apply(ball: Ball, _element: CollisionShape2D, _run: RunScript) -> void:

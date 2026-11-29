@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/stage_map.gd" id="1_script"]
+
+[node name="StageMap" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+current_color = Color(1, 0.90588236, 0.29803923, 1)
+cleared_color = Color(0.3254902, 0.6039216, 0.85882354, 1)
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "STAGES"
+
+[node name="Rows" type="GridContainer" parent="Box"]
+layout_mode = 2
+columns = 2
+
+[node name="Endless" type="Label" parent="Box"]
+layout_mode = 2
+
+[node name="Play" type="Button" parent="Box"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "PLAY"

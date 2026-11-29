@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BumperType" format=3 uid="uid://b41vj7aumrrg1"]
 
-[ext_resource type="Script" uid="uid://ckrls7hjt8f2e" path="res://game/effects/bumper_action.gd" id="1_ml6mc"]
+[ext_resource type="Script" uid="uid://ckrls7hjt8f2e" path="res://game/effects/action.gd" id="1_ml6mc"]
 [ext_resource type="Script" uid="uid://201ve58ixa8t" path="res://game/effects/bumper_effect.gd" id="2_ijbxb"]
 [ext_resource type="Script" uid="uid://cjmbk4bt74w47" path="res://game/effects/accelerate.gd" id="2_ml6mc"]
 [ext_resource type="Script" uid="uid://uqqgcklt7uwb" path="res://game/effects/add_chips.gd" id="3_ijbxb"]

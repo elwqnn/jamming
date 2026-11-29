@@ -1,5 +1,5 @@
 class_name GiveMoney
-extends BumperAction
+extends Action
 
 @export var amount: int = 5
 

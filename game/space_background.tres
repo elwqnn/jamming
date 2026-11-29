@@ -5,11 +5,12 @@
 [sub_resource type="FastNoiseLite" id="Noise_clouds"]
 noise_type = 2
 seed = 1
+frequency = 0.0066667
 domain_warp_enabled = true
 
 [sub_resource type="NoiseTexture2D" id="Tex_clouds"]
-width = 320
-height = 180
+width = 480
+height = 270
 noise = SubResource("Noise_clouds")
 seamless = true
 
@@ -24,50 +25,50 @@ gradient = SubResource("Gradient_ramp")
 [sub_resource type="FastNoiseLite" id="Noise_dither"]
 noise_type = 2
 seed = 2
-frequency = 0.006
+frequency = 0.004
 domain_warp_enabled = true
 
 [sub_resource type="NoiseTexture2D" id="Tex_dither"]
-width = 320
-height = 180
+width = 480
+height = 270
 noise = SubResource("Noise_dither")
 seamless = true
 
 [sub_resource type="FastNoiseLite" id="Noise_rifts"]
 noise_type = 2
 seed = 3
-frequency = 0.008
+frequency = 0.0053333
 domain_warp_enabled = true
-domain_warp_amplitude = 60.0
+domain_warp_amplitude = 90.0
 
 [sub_resource type="NoiseTexture2D" id="Tex_rifts"]
-width = 320
-height = 180
+width = 480
+height = 270
 noise = SubResource("Noise_rifts")
 seamless = true
 
 [sub_resource type="FastNoiseLite" id="Noise_star_cells"]
 noise_type = 2
 seed = 4
-frequency = 0.05
+frequency = 0.0333333
 fractal_type = 0
 cellular_return_type = 0
 
 [sub_resource type="NoiseTexture2D" id="Tex_star_cells"]
-width = 320
-height = 180
+width = 480
+height = 270
 noise = SubResource("Noise_star_cells")
 
 [sub_resource type="FastNoiseLite" id="Noise_stars"]
 noise_type = 2
 seed = 4
-frequency = 0.05
+frequency = 0.0333333
 fractal_type = 0
 cellular_return_type = 6
 
 [sub_resource type="NoiseTexture2D" id="Tex_stars"]
-width = 320
-height = 180
+width = 480
+height = 270
 noise = SubResource("Noise_stars")
 invert = true
 

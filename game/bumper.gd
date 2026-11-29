@@ -3,13 +3,12 @@ extends StaticBody2D
 
 const SfxScript := preload("res://audio/sfx.gd")
 const RunScript := preload("res://game/run.gd")
-const AccelerateScript := preload("res://game/effects/accelerate.gd")
 const TooltipScript := preload("res://ui/tooltip.gd")
 
 signal hit(ball: Ball)
 
 @export var type: BumperType
-@export var kick_speed: float = 250.0
+@export var kick_speed: float = 375.0
 @export var bounce_scale: float = 1.25
 @export_range(0.01, 1.0, 0.01, "suffix:s") var bounce_time: float = 0.1
 
@@ -22,6 +21,7 @@ var last_color: Ball.State = Ball.State.NEUTRAL:
 var _tween: Tween
 
 @onready var _sprite: Sprite2D = $Sprite2D
+@onready var _animated: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var _run: RunScript = get_node(^"/root/Run")
@@ -29,11 +29,18 @@ var _tween: Tween
 
 
 func _ready() -> void:
-	if type:
-		_sprite.texture = type.texture
-		_sprite.hframes = type.hframes
-
 	_tooltip.attach(self, _describe)
+	_animated.visible = false
+	if not type:
+		return
+	_sprite.texture = type.texture
+	_sprite.hframes = type.hframes
+	if type.frames:
+		_sprite.visible = false
+		_animated.visible = true
+		_animated.sprite_frames = type.frames
+		_animated.animation_finished.connect(_on_animation_finished)
+		_animated.play(&"idle")
 
 
 func on_ball_contact(ball: Ball) -> void:
@@ -42,6 +49,9 @@ func on_ball_contact(ball: Ball) -> void:
 	ball.linear_velocity = normal * maxf(kick_speed, ball.linear_velocity.length())
 	_sfx.play(&"bumper")
 	_bounce()
+	if _animated.visible:
+		_animated.play(&"hit")
+		_animated.frame = 0
 	_apply(_effect_of(color), color, ball)
 	last_color = color
 	hit.emit(ball)
@@ -68,7 +78,7 @@ func _apply(effect: BumperEffect, color: Ball.State, ball: Ball) -> void:
 		if ball.used_once.has(key):
 			return
 		ball.used_once[key] = true
-	for action: BumperAction in effect.actions:
+	for action: Action in effect.actions:
 		if action:
 			action.apply(ball, _shape, _run)
 
@@ -98,11 +108,17 @@ func _describe() -> String:
 	return TooltipScript.title(type.title) + "\n".join(lines)
 
 
+func _on_animation_finished() -> void:
+	if _animated.animation == &"hit":
+		_animated.play(&"idle")
+
+
 func _bounce() -> void:
+	var visual: Node2D = _animated if _animated.visible else _sprite
 	if _tween:
 		_tween.kill()
-	_sprite.scale = Vector2.ONE
+	visual.scale = Vector2.ONE
 	_tween = create_tween()
 	var half: float = bounce_time / 2.0
-	_tween.tween_property(_sprite, ^"scale", Vector2.ONE * bounce_scale, half)
-	_tween.tween_property(_sprite, ^"scale", Vector2.ONE, half)
+	_tween.tween_property(visual, ^"scale", Vector2.ONE * bounce_scale, half)
+	_tween.tween_property(visual, ^"scale", Vector2.ONE, half)

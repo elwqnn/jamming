@@ -6,7 +6,7 @@ const SEMITONE: float = pow(2.0, 1.0 / 12.0)
 const NEUTRAL_COLOR := Color(0.92156863, 1, 0.83137256)
 const BLUE_COLOR := Color(0.3254902, 0.6039216, 0.85882354)
 const RED_COLOR := Color(0.83137256, 0.06666667, 0.18039216)
-const SPRITE_SIZE: float = 8.0
+const SPRITE_SIZE: float = 12.0
 const TooltipScript := preload("res://ui/tooltip.gd")
 
 signal broken(at: Vector2, color: Color)
@@ -58,11 +58,11 @@ var mult: float:
 var max_shots: int:
 	get:
 		return type.max_shots
-		
+
 var velocity_factor: float:
 	get:
 		return type.velocity_factor
-		
+
 var decrement_on_bounce: float:
 	get:
 		return type.decrement_on_bounce
@@ -75,8 +75,8 @@ var _spawn_point: Vector2
 var _launch_velocity: Vector2
 var _launch_pending: bool = false
 var _chain_pitch: float = 1.0
+var _last_scoring_ms: int = 0
 var _velocity_factor: float
-var _last_bumper_hit_ms: int = 0
 var _decrement_on_bounce: float
 
 @onready var _sprite: Sprite2D = $Sprite2D
@@ -116,7 +116,7 @@ func respawn(at: Vector2) -> void:
 	_join(Group.new())
 	_emit_counters()
 	used_once.clear()
-	_reset_chain()
+	reset_chain()
 
 
 func park(at: Vector2) -> void:
@@ -130,18 +130,19 @@ func park(at: Vector2) -> void:
 	_decrement_on_bounce = decrement_on_bounce
 
 
-
 func split() -> void:
 	if generation >= type.max_generations:
 		return
 	generation += 1
 	var half: float = deg_to_rad(split_angle) / 2.0
 	var velocity: Vector2 = linear_velocity
-	var gap: float = ($CollisionShape2D.shape as CircleShape2D).radius * 2.0
+	var gap: float = (shape.shape as CircleShape2D).radius * 2.0
 	var twin := duplicate(DUPLICATE_SCRIPTS | DUPLICATE_USE_INSTANTIATION) as Ball
 	twin._join(group)
 	twin.generation = generation
 	twin.used_once = used_once.duplicate()
+	twin._velocity_factor = _velocity_factor
+	twin._decrement_on_bounce = _decrement_on_bounce
 	twin.position = position + velocity.normalized().rotated(-PI / 2.0) * gap
 	twin.linear_velocity = velocity.rotated(-half)
 	twin.ready.connect(twin._copy_look.bind(state), CONNECT_ONE_SHOT)
@@ -193,9 +194,9 @@ func _integrate_forces(body_state: PhysicsDirectBodyState2D) -> void:
 
 func play_scoring(id: StringName) -> void:
 	var now: int = Time.get_ticks_msec()
-	if now - _last_bumper_hit_ms > chain_timeout * 1000.0:
-		_reset_chain()
-	_last_bumper_hit_ms = now
+	if now - _last_scoring_ms > chain_timeout * 1000.0:
+		reset_chain()
+	_last_scoring_ms = now
 	_sfx.play(id, _chain_pitch)
 	_chain_pitch = minf(_chain_pitch * SEMITONE, chain_pitch_max)
 
@@ -223,7 +224,7 @@ func _describe() -> String:
 	if type.max_generations > 0:
 		lines.append("Splits: %d" % type.max_generations)
 
-	var drain: String = BumperAction.describe_all(type.drain)
+	var drain: String = Action.describe_all(type.drain)
 
 	if not drain.is_empty():
 		lines.append("Drain: %s" % drain)
@@ -235,7 +236,7 @@ func _copy_look(color: State) -> void:
 	state = color
 
 
-func _reset_chain() -> void:
+func reset_chain() -> void:
 	_chain_pitch = 1.0
 
 
@@ -256,7 +257,5 @@ func _crack_frame_of(value: int) -> int:
 
 
 func _on_body_entered(body: Node) -> void:
-	if body is Flipper:
-		_reset_chain()
 	if body.has_method(&"on_ball_contact"):
 		body.call(&"on_ball_contact", self)
