@@ -6,6 +6,7 @@ const ACTIONS: Array[StringName] = [&"flipper_left", &"flipper_right", &"launch"
 const BUSES: Array[StringName] = [&"Music", &"SFX"]
 const SLOTS: int = 2
 const MAX_VOLUME: int = 100
+const DEFAULT_VOLUME: int = 50
 
 var path: String = "user://settings.cfg"
 var keys: Dictionary[StringName, Array] = {}
@@ -20,7 +21,7 @@ func _ready() -> void:
 func load_file() -> void:
 	_default_keys()
 	for bus: StringName in BUSES:
-		volumes[bus] = MAX_VOLUME
+		volumes[bus] = DEFAULT_VOLUME
 	shake = true
 	var file := ConfigFile.new()
 	if file.load(path) == OK:
