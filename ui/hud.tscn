@@ -19,21 +19,56 @@ mouse_filter = 2
 
 [node name="Stage" type="Label" parent="Left"]
 layout_mode = 2
+theme_type_variation = &"HudCaption"
 
-[node name="Score" type="Label" parent="Left"]
+[node name="GoalTitle" type="Label" parent="Left"]
+layout_mode = 2
+theme_type_variation = &"HudCaption"
+text = "GOAL"
+
+[node name="Goal" type="Label" parent="Left"]
+layout_mode = 2
+
+[node name="Score" type="VBoxContainer" parent="Left"]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Chips" type="Label" parent="Left"]
+[node name="Title" type="Label" parent="Left/Score"]
+layout_mode = 2
+theme_type_variation = &"HudCaption"
+text = "SCORE"
+
+[node name="Value" type="Label" parent="Left/Score"]
+layout_mode = 2
+theme_type_variation = &"HudBig"
+
+[node name="Chips" type="RichTextLabel" parent="Left"]
 layout_mode = 2
 mouse_filter = 1
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 
-[node name="Launches" type="Label" parent="Left"]
-layout_mode = 2
-
-[node name="Money" type="Label" parent="Left"]
-layout_mode = 2
+[node name="Money" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -9.0
+offset_right = 141.0
+offset_bottom = -9.0
+grow_vertical = 0
 mouse_filter = 1
+
+[node name="Title" type="Label" parent="Money"]
+layout_mode = 2
+theme_type_variation = &"HudCaption"
+text = "MONEY"
+
+[node name="Value" type="Label" parent="Money"]
+layout_mode = 2
 
 [node name="Right" type="VBoxContainer" parent="."]
 layout_mode = 0
@@ -43,9 +78,39 @@ offset_right = 471.0
 offset_bottom = 261.0
 mouse_filter = 2
 
+[node name="DeckTitle" type="Label" parent="Right"]
+layout_mode = 2
+theme_type_variation = &"HudCaption"
+text = "DECK"
+
 [node name="Deck" type="Label" parent="Right"]
 layout_mode = 2
 
 [node name="Icons" type="HFlowContainer" parent="Right"]
 layout_mode = 2
 mouse_filter = 2
+
+[node name="Launches" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -141.0
+offset_top = -9.0
+offset_right = -9.0
+offset_bottom = -9.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Launches"]
+layout_mode = 2
+theme_type_variation = &"HudCaption"
+text = "LAUNCHES"
+horizontal_alignment = 2
+
+[node name="Value" type="Label" parent="Launches"]
+layout_mode = 2
+horizontal_alignment = 2
