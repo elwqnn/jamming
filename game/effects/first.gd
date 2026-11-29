@@ -9,3 +9,7 @@ func apply(_ball: Ball, _element: CollisionShape2D, _run: RunScript) -> void:
 
 func describe() -> String:
 	return "only if first bumper hit this launch"
+
+
+func can_double() -> bool:
+	return false

@@ -3,6 +3,7 @@ extends AnimatableBody2D
 
 const SfxScript := preload("res://audio/sfx.gd")
 const TooltipScript := preload("res://ui/tooltip.gd")
+const RunScript := preload("res://game/run.gd")
 
 enum Facing { LEFT, RIGHT }
 
@@ -22,6 +23,7 @@ var _held: bool = false
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var _shape: CollisionPolygon2D = $CollisionPolygon2D
 @onready var _tooltip: TooltipScript = get_node(^"/root/Tooltip")
+@onready var _run: RunScript = get_node(^"/root/Run")
 
 
 func _ready() -> void:
@@ -38,6 +40,12 @@ func _ready() -> void:
 		_shape.polygon = points
 	rotation = deg_to_rad(rest_angle * _sign)
 	_tooltip.attach(self, _describe)
+	_run.changed.connect(_show_type)
+	_show_type()
+
+
+func _show_type() -> void:
+	_sprite.texture = _run.flippers.texture
 
 
 func _physics_process(delta: float) -> void:
@@ -57,9 +65,14 @@ func _physics_process(delta: float) -> void:
 
 
 func on_ball_touching(ball: Ball) -> void:
-	if _stroke and not _stroke_used:
-		_stroke_used = true
-		ball.take_shot(ball_color)
+	if not _stroke or _stroke_used:
+		return
+	_stroke_used = true
+	var shot: bool = ball.shots > 0
+	ball.take_shot(ball_color)
+	var type: FlipperType = _run.flippers
+	if shot and randf() < type.chance:
+		FloatingText.spawn(get_parent(), ball.global_position, Action.apply_all(type.actions, ball, ball.shape, _run))
 
 
 func on_ball_contact(ball: Ball) -> void:
@@ -69,4 +82,4 @@ func on_ball_contact(ball: Ball) -> void:
 func _describe() -> String:
 	var hit: String = "Hit: ball turns %s, -1 shot" % TooltipScript.state_name(ball_color)
 
-	return TooltipScript.title("FLIPPER") + hit
+	return TooltipScript.title("%s FLIPPER" % _run.flippers.title.to_upper()) + hit + "\n" + _run.flippers.describe()

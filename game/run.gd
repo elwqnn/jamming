@@ -3,6 +3,7 @@ extends Node
 signal changed
 
 @export var starting_deck: Array[BallType] = []
+@export var starting_flippers: FlipperType
 @export var launches_per_round: int = 4
 @export var goals: Array[int] = []
 @export var endless_factor: float = 1.5
@@ -27,6 +28,11 @@ var launches_left: int = 0:
 		launches_left = value
 		changed.emit()
 
+var flippers: FlipperType:
+	set(value):
+		flippers = value
+		changed.emit()
+
 var deck: Array[BallType] = []
 var draw_pile: Array[BallType] = []
 var fruits: Array[StringName] = []
@@ -40,6 +46,7 @@ func new_run() -> void:
 	stage = 1
 	money = 0
 	deck = starting_deck.duplicate()
+	flippers = starting_flippers
 	fruits.clear()
 	start_round()
 

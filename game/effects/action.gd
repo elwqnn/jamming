@@ -22,16 +22,21 @@ static func describe_all(actions: Array[Action]) -> String:
 
 static func apply_all(actions: Array[Action], ball: Ball, element: CollisionShape2D, run: RunScript) -> Array[Array]:
 	var texts: Array[Array] = []
+	var twice: bool = ball.amplified and actions.any(func(action: Action) -> bool: return action and action.can_double())
+
+	if twice:
+		ball.amplified = false
 
 	for action: Action in actions:
 		if not action:
 			continue
 
-		var text: String = action.popup(ball)
+		for i: int in (2 if twice and action.can_double() else 1):
+			var text: String = action.popup(ball)
 
-		action.apply(ball, element, run)
-		if not text.is_empty():
-			texts.append([text, action.popup_color()])
+			action.apply(ball, element, run)
+			if not text.is_empty():
+				texts.append([text, action.popup_color()])
 
 	return texts
 
@@ -50,3 +55,7 @@ func popup(_ball: Ball) -> String:
 
 func popup_color() -> Color:
 	return Ball.NEUTRAL_COLOR
+
+
+func can_double() -> bool:
+	return true

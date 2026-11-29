@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FlipperType" format=3]
+
+[ext_resource type="Script" path="res://game/effects/flipper_type.gd" id="1_type"]
+[ext_resource type="Texture2D" path="res://assets/flippers/fruits.png" id="2_texture"]
+[ext_resource type="Script" path="res://game/effects/action.gd" id="3_action"]
+[ext_resource type="Script" path="res://game/effects/give_fruit.gd" id="4_fruit"]
+
+[sub_resource type="Resource" id="Resource_fruit"]
+script = ExtResource("4_fruit")
+
+[resource]
+script = ExtResource("1_type")
+title = "Fruits"
+texture = ExtResource("2_texture")
+chance = 0.02
+actions = Array[ExtResource("3_action")]([SubResource("Resource_fruit")])

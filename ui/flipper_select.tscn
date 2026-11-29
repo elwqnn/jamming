@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/flipper_select.gd" id="1_script"]
+[ext_resource type="Script" path="res://game/effects/flipper_type.gd" id="2_type"]
+[ext_resource type="Resource" path="res://assets/flippers/standard.tres" id="3_standard"]
+[ext_resource type="Resource" path="res://assets/flippers/fruits.tres" id="4_fruits"]
+[ext_resource type="Resource" path="res://assets/flippers/amplifiers.tres" id="5_amplifiers"]
+[ext_resource type="Resource" path="res://assets/flippers/gambler.tres" id="6_gambler"]
+
+[node name="FlipperSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+types = Array[ExtResource("2_type")]([ExtResource("3_standard"), ExtResource("4_fruits"), ExtResource("5_amplifiers"), ExtResource("6_gambler")])
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "PICK FLIPPERS"
+
+[node name="Items" type="GridContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/h_separation = 9
+columns = 2
