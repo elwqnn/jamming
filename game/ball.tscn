@@ -31,5 +31,15 @@ hframes = 3
 texture = ExtResource("3_cracks")
 hframes = 5
 
+[node name="Trail" type="CPUParticles2D" parent="."]
+show_behind_parent = true
+emitting = false
+amount = 24
+lifetime = 0.25
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1648257447]
 shape = SubResource("CircleShape2D_ball")

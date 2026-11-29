@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://dbweihxift5wm" path="res://assets/bumpers/dna.tres" id="11_dna"]
 [ext_resource type="Resource" path="res://assets/bumpers/blue.tres" id="12_blue"]
 [ext_resource type="Material" uid="uid://dky4jt6si4cbi" path="res://game/space_background.tres" id="12_space"]
+[ext_resource type="Script" path="res://game/burst.gd" id="13_burst"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
 a = Vector2(307.5, 75)
@@ -52,6 +53,21 @@ position = Vector2(229.5, 264)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Drain" unique_id=14635828]
 shape = SubResource("RectangleShape2D_drain")
+
+[node name="Burst" type="CPUParticles2D" parent="Drain"]
+emitting = false
+amount = 12
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(0, 600)
+initial_velocity_min = 90.0
+initial_velocity_max = 160.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+script = ExtResource("13_burst")
 
 [node name="StartPoint" type="Marker2D" parent="." unique_id=1576168809]
 position = Vector2(315.75, 255)
@@ -99,6 +115,7 @@ initial_velocity_min = 60.0
 initial_velocity_max = 120.0
 scale_amount_min = 2.0
 scale_amount_max = 2.0
+script = ExtResource("13_burst")
 
 [node name="HUD" parent="." unique_id=1939430408 node_paths=PackedStringArray("ball") instance=ExtResource("7_hud")]
 ball = NodePath("../Ball")

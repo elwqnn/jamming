@@ -8,6 +8,8 @@ signal closed
 @export var key_width: float = 85.0
 @export var empty_text: String = "-"
 @export var waiting_text: String = "..."
+@export var shake_on_text: String = "SCREEN SHAKE ON"
+@export var shake_off_text: String = "SCREEN SHAKE OFF"
 
 var _buttons: Dictionary[StringName, Array] = {}
 var _waiting: Button
@@ -19,6 +21,7 @@ var _labels: bool = DisplayServer.get_name() != "headless" and not OS.has_featur
 @onready var _keys: GridContainer = $Box/Keys
 @onready var _sliders: Dictionary[StringName, HSlider] = {&"Music": $Box/Volumes/Music, &"SFX": $Box/Volumes/Sfx}
 @onready var _reset: Button = $Box/Reset
+@onready var _shake: Button = $Box/Shake
 @onready var _back: Button = $Box/Back
 
 
@@ -38,6 +41,7 @@ func _ready() -> void:
 	for bus: StringName in _sliders:
 		_sliders[bus].value_changed.connect(_on_volume.bind(bus))
 	_reset.pressed.connect(_settings.reset_keys)
+	_shake.pressed.connect(_toggle_shake)
 	_back.pressed.connect(close)
 	_settings.changed.connect(_show)
 
@@ -77,6 +81,10 @@ func _listen(button: Button, action: StringName, slot: int) -> void:
 	_show()
 
 
+func _toggle_shake() -> void:
+	_settings.set_shake(not _settings.shake)
+
+
 func _on_volume(value: float, bus: StringName) -> void:
 	_settings.set_volume(bus, roundi(value))
 
@@ -89,6 +97,7 @@ func _show() -> void:
 		_waiting.text = waiting_text
 	for bus: StringName in _sliders:
 		_sliders[bus].set_value_no_signal(_settings.volumes[bus])
+	_shake.text = shake_on_text if _settings.shake else shake_off_text
 
 
 func _key_text(code: Key) -> String:

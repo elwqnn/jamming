@@ -15,3 +15,7 @@ func describe() -> String:
 	var red: String = TooltipScript.state_name(Ball.State.RED)
 
 	return "swaps %s and %s" % [blue, red]
+
+
+func popup(_ball: Ball) -> String:
+	return "SWAP"

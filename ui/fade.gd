@@ -25,4 +25,4 @@ func _input(_event: InputEvent) -> void:
 
 
 func _fade_to(alpha: float) -> void:
-	await create_tween().tween_property(_rect, ^"color:a", alpha, fade_time).finished
+	await create_tween().set_ignore_time_scale().tween_property(_rect, ^"color:a", alpha, fade_time).finished

@@ -20,9 +20,33 @@ static func describe_all(actions: Array[Action]) -> String:
 	return ", ".join(parts)
 
 
+static func apply_all(actions: Array[Action], ball: Ball, element: CollisionShape2D, run: RunScript) -> Array[Array]:
+	var texts: Array[Array] = []
+
+	for action: Action in actions:
+		if not action:
+			continue
+
+		var text: String = action.popup(ball)
+
+		action.apply(ball, element, run)
+		if not text.is_empty():
+			texts.append([text, action.popup_color()])
+
+	return texts
+
+
 func apply(_ball: Ball, _element: CollisionShape2D, _run: RunScript) -> void:
 	pass
 
 
 func describe() -> String:
 	return ""
+
+
+func popup(_ball: Ball) -> String:
+	return ""
+
+
+func popup_color() -> Color:
+	return Ball.NEUTRAL_COLOR
