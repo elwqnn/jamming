@@ -12,10 +12,13 @@ const MENU: String = "res://ui/menu.tscn"
 @export var pan_time: float = 0.5
 @export var pan_distance: float = 150.0
 @export var banner_time: float = 1.5
+@export var banner_scale: float = 0.5
+@export_range(0.0, 1.0, 0.01, "suffix:s") var banner_pop_time: float = 0.4
 @export var shake_strength: int = 1
 @export_range(0.0, 1.0, 0.01, "suffix:s") var shake_time: float = 0.1
 
 var _tween: Tween
+var _banner_tween: Tween
 var _shake_left: float = 0.0
 var _rng := RandomNumberGenerator.new()
 
@@ -89,7 +92,7 @@ func _show_panel(panel: Control) -> void:
 
 func _pan(to_side: bool) -> void:
 	_side.show()
-	_tween = create_tween().set_parallel()
+	_tween = create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(_camera, ^"position:x", pan_distance if to_side else 0.0, pan_time)
 	_tween.tween_property(_side, ^"position:x", _side_x(to_side), pan_time)
 	await _tween.finished
@@ -112,6 +115,7 @@ func _on_round_ended(won: bool) -> void:
 	_table.launch_enabled = false
 	_banner.text = "STAGE CLEARED" if won else "GAME OVER"
 	_banner.show()
+	_banner_tween = Spring.pop(_banner, _banner_tween, Vector2.ONE * banner_scale, Vector2.ONE, banner_pop_time).set_ignore_time_scale()
 	await get_tree().create_timer(banner_time, false).timeout
 	_banner.hide()
 	if not won:

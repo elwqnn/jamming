@@ -10,14 +10,18 @@ signal closed
 @export var waiting_text: String = "..."
 @export var shake_on_text: String = "SCREEN SHAKE ON"
 @export var shake_off_text: String = "SCREEN SHAKE OFF"
+@export var pop_scale: float = 0.8
+@export_range(0.0, 1.0, 0.01, "suffix:s") var pop_time: float = 0.3
 
 var _buttons: Dictionary[StringName, Array] = {}
 var _waiting: Button
 var _waiting_action: StringName
 var _waiting_slot: int = 0
 var _labels: bool = DisplayServer.get_name() != "headless" and not OS.has_feature("web")
+var _pop: Tween
 
 @onready var _settings: SettingsScript = get_node(^"/root/Settings")
+@onready var _box: Control = $Box
 @onready var _keys: GridContainer = $Box/Keys
 @onready var _sliders: Dictionary[StringName, HSlider] = {&"Music": $Box/Volumes/Music, &"SFX": $Box/Volumes/Sfx}
 @onready var _reset: Button = $Box/Reset
@@ -50,6 +54,7 @@ func open() -> void:
 	_waiting = null
 	_show()
 	show()
+	_pop = Spring.pop(_box, _pop, Vector2.ONE * pop_scale, Vector2.ONE, pop_time).set_ignore_time_scale()
 	(_buttons[SettingsScript.ACTIONS[0]][0] as Button).grab_focus()
 
 

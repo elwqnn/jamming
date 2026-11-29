@@ -5,10 +5,14 @@ const SettingsPanelScript := preload("res://ui/settings.gd")
 const MENU: String = "res://ui/menu.tscn"
 
 @export var end_screen: Control
+@export var pop_scale: float = 0.8
+@export_range(0.0, 1.0, 0.01, "suffix:s") var pop_time: float = 0.3
 
 var _last_focus: Control
+var _pop: Tween
 
 @onready var _fade: FadeScript = get_node(^"/root/Fade")
+@onready var _box: Control = $Panel/Box
 @onready var _resume: Button = $Panel/Box/Resume
 @onready var _settings_button: Button = $Panel/Box/Settings
 @onready var _menu: Button = $Panel/Box/Menu
@@ -36,6 +40,7 @@ func open() -> void:
 	_last_focus = get_viewport().gui_get_focus_owner()
 	get_tree().paused = true
 	show()
+	_pop = Spring.pop(_box, _pop, Vector2.ONE * pop_scale, Vector2.ONE, pop_time).set_ignore_time_scale()
 	_resume.grab_focus()
 
 

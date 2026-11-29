@@ -53,6 +53,7 @@ offset_left = 150.0
 offset_top = 124.0
 offset_right = 330.0
 offset_bottom = 146.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/normal = SubResource("StyleBoxFlat_banner")
 horizontal_alignment = 1
 vertical_alignment = 1
