@@ -1,0 +1,84 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dky4jt6si4cbi"]
+
+[ext_resource type="Shader" uid="uid://bfe1lva3fucbj" path="res://game/space_background.gdshader" id="1_shader"]
+
+[sub_resource type="FastNoiseLite" id="Noise_clouds"]
+noise_type = 2
+seed = 1
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="Tex_clouds"]
+width = 320
+height = 180
+noise = SubResource("Noise_clouds")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_ramp"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+colors = PackedColorArray(0.011764706, 0, 0.101960786, 1, 0.27058825, 0, 0.4509804, 1, 0.28627452, 0.16078432, 0.5803922, 1, 0.49019608, 0.25490198, 0.81960785, 1, 0.6745098, 0.47058824, 0.98039216, 1)
+
+[sub_resource type="GradientTexture1D" id="Tex_ramp"]
+gradient = SubResource("Gradient_ramp")
+
+[sub_resource type="FastNoiseLite" id="Noise_dither"]
+noise_type = 2
+seed = 2
+frequency = 0.006
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="Tex_dither"]
+width = 320
+height = 180
+noise = SubResource("Noise_dither")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="Noise_rifts"]
+noise_type = 2
+seed = 3
+frequency = 0.008
+domain_warp_enabled = true
+domain_warp_amplitude = 60.0
+
+[sub_resource type="NoiseTexture2D" id="Tex_rifts"]
+width = 320
+height = 180
+noise = SubResource("Noise_rifts")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="Noise_star_cells"]
+noise_type = 2
+seed = 4
+frequency = 0.05
+fractal_type = 0
+cellular_return_type = 0
+
+[sub_resource type="NoiseTexture2D" id="Tex_star_cells"]
+width = 320
+height = 180
+noise = SubResource("Noise_star_cells")
+
+[sub_resource type="FastNoiseLite" id="Noise_stars"]
+noise_type = 2
+seed = 4
+frequency = 0.05
+fractal_type = 0
+cellular_return_type = 6
+
+[sub_resource type="NoiseTexture2D" id="Tex_stars"]
+width = 320
+height = 180
+noise = SubResource("Noise_stars")
+invert = true
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/clouds = SubResource("Tex_clouds")
+shader_parameter/dither_areas = SubResource("Tex_dither")
+shader_parameter/rifts = SubResource("Tex_rifts")
+shader_parameter/stars = SubResource("Tex_stars")
+shader_parameter/star_cells = SubResource("Tex_star_cells")
+shader_parameter/color_ramp = SubResource("Tex_ramp")
+shader_parameter/steps = 8.0
+shader_parameter/edge_size = 0.01
+shader_parameter/scroll_speed = Vector2(0.004, 0.001)

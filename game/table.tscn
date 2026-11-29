@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://dayk1v6o0tc50" path="res://assets/balls/standard.tres" id="9_standard"]
 [ext_resource type="Resource" uid="uid://b00jod36a1121" path="res://assets/balls/gold.tres" id="10_gold"]
 [ext_resource type="Resource" uid="uid://dbweihxift5wm" path="res://assets/bumpers/dna.tres" id="11_dna"]
+[ext_resource type="Material" uid="uid://dky4jt6si4cbi" path="res://game/space_background.tres" id="12_space"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
 a = Vector2(205, 50)
@@ -25,6 +26,12 @@ size = Vector2(70, 16)
 [node name="Table" type="Node2D" unique_id=458412740]
 script = ExtResource("1_script")
 ball_types = Array[ExtResource("8_ball_type")]([ExtResource("3_dhao2"), ExtResource("10_gold"), ExtResource("9_standard")])
+
+[node name="Background" type="ColorRect" parent="." unique_id=707935495]
+material = ExtResource("12_space")
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755655994]
 position = Vector2(160, 90)
