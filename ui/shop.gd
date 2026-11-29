@@ -23,6 +23,7 @@ signal next_pressed
 var _bumpers: Array[BumperType] = []
 var _fruits: Array[StringName] = []
 var _bundles: Array[StringName] = []
+var has_room: Callable = func() -> bool: return true
 
 @onready var _run: RunScript = get_node(^"/root/Run")
 @onready var _tooltip: TooltipScript = get_node(^"/root/Tooltip")
@@ -66,15 +67,16 @@ func _refresh() -> void:
 	for i: int in _run.fruits.size():
 		var fruit: StringName = _run.fruits[i]
 		_add(_inventory, _fruit_icon(fruit), "", fruit == &"lemon" and _run.deck.size() <= 1, _use_fruit.bind(i), _fruit_tip.bind(fruit))
+	var full: bool = not has_room.call()
 	for i: int in _bumpers.size():
-		var button: Button = _add(_bumper_items, _icon(_bumpers[i]), "$%d" % bumper_price, _run.money < bumper_price, Callable(), _drag_tip.bind(_bumpers[i]))
+		var button: Button = _add(_bumper_items, _icon(_bumpers[i]), "$%d" % bumper_price, _run.money < bumper_price or full, Callable(), _drag_tip.bind(_bumpers[i]))
 		_draggable(button, _bumpers[i], _buy_bumper.bind(i))
 	for i: int in _fruits.size():
 		var price: int = _fruit_price(_fruits[i])
 		_add(_fruit_items, _fruit_icon(_fruits[i]), "$%d" % price, _run.money < price or _run.fruits.size() >= inventory_size, _buy_fruit.bind(i), _fruit_tip.bind(_fruits[i]))
 	for i: int in _bundles.size():
 		var price: int = _pack_price(_bundles[i])
-		_add(_bundle_items, null, "%s $%d" % [String(_bundles[i]).to_upper(), price], _run.money < price, _buy_pack.bind(i), Callable())
+		_add(_bundle_items, null, "%s $%d" % [String(_bundles[i]).to_upper(), price], _run.money < price or full and _bundles[i] == &"bumpers", _buy_pack.bind(i), Callable())
 
 
 func _clear(items: Control) -> void:
@@ -139,7 +141,7 @@ func _tip(item: Resource) -> String:
 
 
 func _drag_tip(item: Resource) -> String:
-	return _tip(item) + "\nDrag it on the board"
+	return _tip(item) + ("\nDrag it on the board" if has_room.call() else "\nThe board is full")
 
 
 func _fruit_icon(fruit: StringName) -> Texture2D:
@@ -179,7 +181,7 @@ func _buy_fruit(i: int) -> void:
 
 
 func _buy_pack(i: int) -> void:
-	if i >= _bundles.size() or _run.money < _pack_price(_bundles[i]):
+	if i >= _bundles.size() or _run.money < _pack_price(_bundles[i]) or _bundles[i] == &"bumpers" and not has_room.call():
 		return
 	var pack: StringName = _bundles.pop_at(i)
 	_run.money -= _pack_price(pack)
@@ -187,8 +189,7 @@ func _buy_pack(i: int) -> void:
 	var choices: Array[Resource] = []
 	for n: int in pack_size:
 		choices.append(pool.pick_random())
-	var bumpers: bool = pack == &"bumpers"
-	_open_pick("DRAG 1 ON THE BOARD" if bumpers else "PICK 1", choices, _take.bind(choices), bumpers)
+	_open_pick("DRAG 1 ON THE BOARD" if pack == &"bumpers" else "PICK 1", choices, _take.bind(choices), false)
 
 
 func _take(i: int, choices: Array[Resource]) -> void:

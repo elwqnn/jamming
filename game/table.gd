@@ -5,6 +5,7 @@ const RunScript := preload("res://game/run.gd")
 const SettingsScript := preload("res://game/settings.gd")
 const BurstScript := preload("res://game/burst.gd")
 const BumperScene := preload("res://game/bumper.tscn")
+const ROOM_STEP: int = 3
 
 signal round_ended(won: bool)
 signal stop_ended
@@ -23,9 +24,11 @@ signal stop_ended
 @export var bumper_radius: float = 12.0
 @export var wall_gap: float = 12.0
 @export var dead_zone: float = 12.0
+@export var max_bumpers: int = 5
 @export_color_no_alpha var dead_zone_color: Color = Color("#ff306c")
 
 var launch_enabled: bool = true
+var placed: Array[Bumper] = []
 var _over: bool = false
 var _stop: SceneTreeTimer
 var _ramp_from := GradientTexture1D.new()
@@ -71,12 +74,23 @@ func can_place(at: Vector2) -> bool:
 	return get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 
+func has_room() -> bool:
+	if placed.size() >= max_bumpers:
+		return false
+	for y: int in range(int(bumper_area.position.y), int(bumper_area.end.y), ROOM_STEP):
+		for x: int in range(int(bumper_area.position.x), int(bumper_area.end.x), ROOM_STEP):
+			if can_place(Vector2(x, y)):
+				return true
+	return false
+
+
 func place_bumper(type: BumperType, at: Vector2) -> Bumper:
 	var bumper := BumperScene.instantiate() as Bumper
 	bumper.type = type
 	bumper.position = to_local(at)
 	add_child(bumper)
 	move_child(bumper, ball.get_index())
+	placed.append(bumper)
 	return bumper
 
 

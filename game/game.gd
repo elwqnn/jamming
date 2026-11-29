@@ -48,6 +48,7 @@ func _ready() -> void:
 	_end.menu_pressed.connect(_fade.change_scene.bind(MENU))
 	_end.endless_pressed.connect(_on_endless)
 	_drop.set_drag_forwarding(Callable(), _can_drop, _drop_bumper)
+	_shop.has_room = _table.has_room
 	for node: Node in _table.get_children():
 		if node is Bumper:
 			(node as Bumper).hit.connect(_on_bumper_hit)
@@ -77,9 +78,14 @@ func _can_drop(at: Vector2, data: Variant) -> bool:
 
 
 func _drop_bumper(at: Vector2, data: Variant) -> void:
-	if not _can_drop(at, data) or not (data["take"] as Callable).call():
+	if not _can_drop(at, data):
 		return
-	_table.place_bumper(data["bumper"], _world(at)).hit.connect(_on_bumper_hit)
+	var bumper: Bumper = _table.place_bumper(data["bumper"], _world(at))
+	if not (data["take"] as Callable).call():
+		_table.placed.erase(bumper)
+		bumper.free()
+		return
+	bumper.hit.connect(_on_bumper_hit)
 
 
 func _process(delta: float) -> void:
