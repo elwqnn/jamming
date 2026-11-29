@@ -7,6 +7,8 @@ uniform sampler2D rifts:source_color, repeat_enable;
 uniform sampler2D stars:source_color, repeat_enable;
 uniform sampler2D star_cells:source_color, repeat_enable;
 uniform sampler2D color_ramp:source_color;
+uniform sampler2D color_ramp_from:source_color;
+uniform float ramp_blend:hint_range(0,1.) = 1.;
 uniform float steps = 8;
 uniform float edge_size:hint_range(0,1.) = .01;
 uniform vec2 scroll_speed = vec2(.004, .001);
@@ -84,6 +86,10 @@ void fragment() {
 	// Apply the dithering to our cloud effect!
 	cloud = mix(cloud, vec3(cloud.r+1./steps), should_dither);
 	float star = get_star(scroll_uv);
-	cloud = mix(texture(color_ramp, vec2(cloud.r, 0)).rgb, vec3(1.), smoothstep(.5,1., star));
+	vec3 ramp = texture(color_ramp, vec2(cloud.r, 0)).rgb;
+	if (ramp_blend <= ditherBayer(FRAGCOORD.xy)) {
+		ramp = texture(color_ramp_from, vec2(cloud.r, 0)).rgb;
+	}
+	cloud = mix(ramp, vec3(1.), smoothstep(.5,1., star));
 	COLOR.rgb = cloud.rgb;
 }

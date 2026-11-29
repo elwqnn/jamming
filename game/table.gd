@@ -15,16 +15,20 @@ signal stop_ended
 @export_range(0.0, 1.0, 0.01, "suffix:s") var split_stop: float = 0.05
 @export_range(0.0, 1.0, 0.01, "suffix:s") var round_end_stop: float = 0.15
 @export var stage_ramps: Array[Gradient] = []
+@export_range(0.0, 5.0, 0.01, "suffix:s") var ramp_time: float = 1.0
 
 var launch_enabled: bool = true
 var _over: bool = false
 var _stop: SceneTreeTimer
+var _ramp_from := GradientTexture1D.new()
+var _ramp_tween: Tween
 
 @onready var ball: Ball = $Ball
 @onready var start_point: Marker2D = $StartPoint
 @onready var drain: Area2D = $Drain
 @onready var shards: BurstScript = $Shards
-@onready var _ramp: GradientTexture1D = ($Background.material as ShaderMaterial).get_shader_parameter(&"color_ramp")
+@onready var _background: ShaderMaterial = $Background.material
+@onready var _ramp: GradientTexture1D = _background.get_shader_parameter(&"color_ramp")
 @onready var drain_burst: BurstScript = $Drain/Burst
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var _run: RunScript = get_node(^"/root/Run")
@@ -33,15 +37,26 @@ var _stop: SceneTreeTimer
 
 func _ready() -> void:
 	drain.body_entered.connect(_on_drain_body_entered)
-	_run.changed.connect(_show_stage)
-	_show_stage()
+	_background.set_shader_parameter(&"color_ramp_from", _ramp_from)
+	_show_stage(0.0)
 	_track(ball)
 	_respawn()
 
 
-func _show_stage() -> void:
-	if not stage_ramps.is_empty():
-		_ramp.gradient = stage_ramps[(_run.stage - 1) % stage_ramps.size()]
+func _show_stage(time: float) -> void:
+	if stage_ramps.is_empty():
+		return
+	var ramp: Gradient = stage_ramps[(_run.stage - 1) % stage_ramps.size()]
+	if ramp == _ramp.gradient and time > 0.0:
+		return
+	_ramp_from.gradient = _ramp.gradient
+	_ramp.gradient = ramp
+	if _ramp_tween:
+		_ramp_tween.kill()
+	_background.set_shader_parameter(&"ramp_blend", 0.0 if time > 0.0 else 1.0)
+	if time > 0.0:
+		_ramp_tween = create_tween()
+		_ramp_tween.tween_property(_background, ^"shader_parameter/ramp_blend", 1.0, time)
 
 
 func _notification(what: int) -> void:
@@ -100,6 +115,7 @@ func _physics_process(_delta: float) -> void:
 func start_round() -> void:
 	_run.start_round()
 	_respawn()
+	_show_stage(ramp_time)
 
 
 func _track(b: Ball) -> void:
