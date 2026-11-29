@@ -25,6 +25,13 @@ anchor_mode = 0
 
 [node name="UI" type="CanvasLayer" parent="."]
 
+[node name="BoardDrop" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 180.0
+offset_bottom = 270.0
+mouse_filter = 2
+
 [node name="Side" type="Control" parent="UI"]
 layout_mode = 3
 anchors_preset = 0
