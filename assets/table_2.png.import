@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0uc0qubkw7tb"
-path="res://.godot/imported/mult_hit.png-1114dae3790814774a5a87f40c07147f.ctex"
+uid="uid://6a7blngutbys"
+path="res://.godot/imported/table_2.png-f3145d1800ef5eb518c5a241a66b6a31.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bumpers/mult/mult_hit.png"
-dest_files=["res://.godot/imported/mult_hit.png-1114dae3790814774a5a87f40c07147f.ctex"]
+source_file="res://assets/table_2.png"
+dest_files=["res://.godot/imported/table_2.png-f3145d1800ef5eb518c5a241a66b6a31.ctex"]
 
 [params]
 

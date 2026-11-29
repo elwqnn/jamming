@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c076d1rsv508u"
-path="res://.godot/imported/bumper.png-47785785aa6eb7e7a0af4baae66981c0.ctex"
+uid="uid://du5jh212hg2n2"
+path="res://.godot/imported/change_color.png-310b18f3f46fb70f9ea3f9d883f300e9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bumper.png"
-dest_files=["res://.godot/imported/bumper.png-47785785aa6eb7e7a0af4baae66981c0.ctex"]
+source_file="res://assets/bumpers/change_color.png"
+dest_files=["res://.godot/imported/change_color.png-310b18f3f46fb70f9ea3f9d883f300e9.ctex"]
 
 [params]
 

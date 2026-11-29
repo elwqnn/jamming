@@ -5,8 +5,7 @@
 [ext_resource type="Script" uid="uid://201ve58ixa8t" path="res://game/effects/bumper_effect.gd" id="2_8m2oi"]
 [ext_resource type="Script" uid="uid://cjmbk4bt74w47" path="res://game/effects/accelerate.gd" id="2_jgtlk"]
 [ext_resource type="Script" uid="uid://buem0u7e7fw7x" path="res://game/effects/bumper_type.gd" id="5_4enmb"]
-[ext_resource type="Texture2D" uid="uid://c076d1rsv508u" path="res://assets/bumper.png" id="6_it318"]
-[ext_resource type="SpriteFrames" uid="uid://qalxwxa0iytb" path="res://assets/bumpers/chip/chip_frames.tres" id="7_frames"]
+[ext_resource type="Texture2D" uid="uid://bsyhu6gwf4kvp" path="res://assets/bumpers/chip/chip.png" id="6_it318"]
 
 [sub_resource type="Resource" id="Resource_5pikm"]
 script = ExtResource("2_jgtlk")
@@ -41,7 +40,6 @@ actions = Array[ExtResource("1_6y5qd")]([SubResource("Resource_bntuv")])
 script = ExtResource("5_4enmb")
 title = "Blue"
 texture = ExtResource("6_it318")
-frames = ExtResource("7_frames")
 blue = SubResource("Resource_sv5jn")
 red = SubResource("Resource_red")
 neutral = SubResource("Resource_neutral")

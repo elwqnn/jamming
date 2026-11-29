@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7ge1eo6qdnop"
-path="res://.godot/imported/dna.png-c93a329e60891a67703b773bd3e8f07e.ctex"
+uid="uid://b4uh4pjt877u7"
+path="res://.godot/imported/piggy.png-ed00c5015210d2591c7bd4eda017102a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/dna.png"
-dest_files=["res://.godot/imported/dna.png-c93a329e60891a67703b773bd3e8f07e.ctex"]
+source_file="res://assets/bumpers/piggy.png"
+dest_files=["res://.godot/imported/piggy.png-ed00c5015210d2591c7bd4eda017102a.ctex"]
 
 [params]
 
