@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="7_hud"]
 [ext_resource type="Resource" uid="uid://dbweihxift5wm" path="res://assets/bumpers/dna.tres" id="11_dna"]
 [ext_resource type="Resource" path="res://assets/bumpers/blue.tres" id="12_blue"]
+[ext_resource type="Material" uid="uid://dky4jt6si4cbi" path="res://game/space_background.tres" id="12_space"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
 a = Vector2(307.5, 75)
@@ -21,6 +22,12 @@ size = Vector2(105, 24)
 
 [node name="Table" type="Node2D" unique_id=458412740]
 script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=707935495]
+material = ExtResource("12_space")
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755655994]
 position = Vector2(240, 135)
