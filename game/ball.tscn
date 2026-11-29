@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://ofsivivg70tw"]
 
 [ext_resource type="Script" uid="uid://osqbkyqenhx5" path="res://game/ball.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://bm14521bkic0c" path="res://assets/ball.png" id="2_ball"]
-[ext_resource type="Texture2D" uid="uid://uimf554snvep" path="res://assets/ball_cracks.png" id="3_cracks"]
+[ext_resource type="Texture2D" uid="uid://blkd88hb5arh8" path="res://assets/balls/standard.png" id="2_ball"]
 [ext_resource type="Resource" uid="uid://dayk1v6o0tc50" path="res://assets/balls/standard.tres" id="4_standard"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ball"]
@@ -25,11 +24,6 @@ type = ExtResource("4_standard")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2071904239]
 texture = ExtResource("2_ball")
-hframes = 3
-
-[node name="Cracks" type="Sprite2D" parent="." unique_id=1856869884]
-texture = ExtResource("3_cracks")
-hframes = 5
 
 [node name="Trail" type="CPUParticles2D" parent="."]
 show_behind_parent = true

@@ -6,6 +6,9 @@ const RunScript := preload("res://game/run.gd")
 const TooltipScript := preload("res://ui/tooltip.gd")
 const BurstScript := preload("res://game/burst.gd")
 
+const SPRITE_SIZE: float = 24.0
+const IDLE_FPS: float = 5.0
+
 signal hit(ball: Ball)
 
 @export var type: BumperType
@@ -13,16 +16,13 @@ signal hit(ball: Ball)
 @export var bounce_scale: float = 1.25
 @export_range(0.01, 1.0, 0.01, "suffix:s") var bounce_time: float = 0.3
 
-var last_color: Ball.State = Ball.State.NEUTRAL:
-	set(value):
-		last_color = value
-		if type and type.hframes > 1:
-			_sprite.frame = value
+var last_color: Ball.State = Ball.State.NEUTRAL
 
 var _tween: Tween
+var _base_scale: Vector2 = Vector2.ONE
+var _idle_time: float = 0.0
 
 @onready var _sprite: Sprite2D = $Sprite2D
-@onready var _animated: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 @onready var _burst: BurstScript = $Burst
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
@@ -32,17 +32,16 @@ var _tween: Tween
 
 func _ready() -> void:
 	_tooltip.attach(self, _describe)
-	_animated.visible = false
-	if not type:
+	if not type or not type.texture:
 		return
-	_sprite.texture = type.texture
-	_sprite.hframes = type.hframes
-	if type.frames:
-		_sprite.visible = false
-		_animated.visible = true
-		_animated.sprite_frames = type.frames
-		_animated.animation_finished.connect(_on_animation_finished)
-		_animated.play(&"idle")
+
+	SpriteSheet.fit(_sprite, type.texture, SPRITE_SIZE)
+	_base_scale = _sprite.scale
+
+
+func _process(delta: float) -> void:
+	_idle_time += delta
+	_sprite.frame = int(_idle_time * IDLE_FPS) % _sprite.hframes
 
 
 func on_ball_contact(ball: Ball) -> void:
@@ -53,9 +52,6 @@ func on_ball_contact(ball: Ball) -> void:
 	_sfx.play(&"bumper")
 	_bounce()
 	_burst.fire(global_position + normal * radius, Ball.color_of(color), normal)
-	if _animated.visible:
-		_animated.play(&"hit")
-		_animated.frame = 0
 	FloatingText.spawn(get_parent(), global_position, _apply(_effect_of(color), color, ball))
 	last_color = color
 	hit.emit(ball)
@@ -110,11 +106,5 @@ func _describe() -> String:
 	return TooltipScript.title(type.title) + "\n".join(lines)
 
 
-func _on_animation_finished() -> void:
-	if _animated.animation == &"hit":
-		_animated.play(&"idle")
-
-
 func _bounce() -> void:
-	var visual: Node2D = _animated if _animated.visible else _sprite
-	_tween = Spring.pop(visual, _tween, Vector2.ONE * bounce_scale, Vector2.ONE, bounce_time)
+	_tween = Spring.pop(_sprite, _tween, _base_scale * bounce_scale, _base_scale, bounce_time)

@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cjmbk4bt74w47" path="res://game/effects/accelerate.gd" id="2_ywfq1"]
 [ext_resource type="Script" uid="uid://201ve58ixa8t" path="res://game/effects/bumper_effect.gd" id="3_ywfq1"]
 [ext_resource type="Script" uid="uid://buem0u7e7fw7x" path="res://game/effects/bumper_type.gd" id="4_dj845"]
-[ext_resource type="Texture2D" uid="uid://c076d1rsv508u" path="res://assets/bumper.png" id="5_cufvk"]
+[ext_resource type="Texture2D" uid="uid://cp04ngg4geed8" path="res://assets/bumpers/epitech.png" id="5_cufvk"]
 
 [sub_resource type="Resource" id="Resource_3uo1v"]
 script = ExtResource("2_ywfq1")

@@ -38,10 +38,7 @@ var state: State = State.NEUTRAL:
 		if _trail:
 			_trail.color = color_of(value)
 
-var shots: int = 0:
-	set(value):
-		shots = value
-		_cracks.frame = _crack_frame_of(value)
+var shots: int = 0
 
 var group: Group
 
@@ -84,7 +81,6 @@ var _velocity_factor: float
 var _decrement_on_bounce: float
 
 @onready var _sprite: Sprite2D = $Sprite2D
-@onready var _cracks: Sprite2D = $Cracks
 @onready var _trail: CPUParticles2D = $Trail
 @onready var _sfx: SfxScript = get_node(^"/root/Sfx")
 @onready var shape: CollisionShape2D = $CollisionShape2D
@@ -253,19 +249,7 @@ func reset_chain() -> void:
 
 
 func _apply_texture() -> void:
-	var texture: Texture2D = type.texture
-	var frame_size: int = texture.get_height()
-
-	_sprite.texture = texture
-	_sprite.hframes = texture.get_width() / frame_size
-	_sprite.scale = Vector2.ONE * SPRITE_SIZE / frame_size
-
-
-func _crack_frame_of(value: int) -> int:
-	if value >= max_shots:
-		return 0
-	var last: int = _cracks.hframes - 1
-	return clampi(ceili((max_shots - value) * last / float(max_shots)), 1, last)
+	SpriteSheet.fit(_sprite, type.texture, SPRITE_SIZE)
 
 
 func _on_body_entered(body: Node) -> void:
