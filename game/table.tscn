@@ -10,7 +10,7 @@
 [ext_resource type="Resource" uid="uid://cdi5825s14msg" path="res://assets/bumpers/piggy_bank.tres" id="6_cv8mq"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="7_hud"]
 [ext_resource type="Resource" uid="uid://dbweihxift5wm" path="res://assets/bumpers/dna.tres" id="11_dna"]
-[ext_resource type="Resource" path="res://assets/bumpers/blue.tres" id="12_blue"]
+[ext_resource type="Resource" uid="uid://bpnwo74h3id5" path="res://assets/bumpers/blue.tres" id="12_blue"]
 [ext_resource type="Material" uid="uid://dky4jt6si4cbi" path="res://game/space_background.tres" id="12_space"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_gate"]
@@ -60,7 +60,7 @@ position = Vector2(315.75, 255)
 position = Vector2(195, 72)
 type = ExtResource("4_6redj")
 
-[node name="BumperBlue" parent="." instance=ExtResource("3_bumper")]
+[node name="BumperBlue" parent="." unique_id=863568842 instance=ExtResource("3_bumper")]
 position = Vector2(261, 66)
 type = ExtResource("12_blue")
 
@@ -101,4 +101,5 @@ scale_amount_min = 2.0
 scale_amount_max = 2.0
 
 [node name="HUD" parent="." unique_id=1939430408 node_paths=PackedStringArray("ball") instance=ExtResource("7_hud")]
+anchors_preset = 0
 ball = NodePath("../Ball")

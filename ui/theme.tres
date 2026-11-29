@@ -19,6 +19,11 @@ border_color = Color(0.8039216, 0.61960787, 1, 1)
 [resource]
 default_font = ExtResource("2_6lx7k")
 default_font_size = 17
+HudBig/base_type = &"Label"
+HudBig/font_sizes/font_size = 34
+HudCaption/base_type = &"Label"
+HudCaption/font_sizes/font_size = 8
+HudCaption/fonts/font = ExtResource("3_tipfont")
 TipPanel/base_type = &"PanelContainer"
 TipPanel/styles/panel = SubResource("StyleBoxFlat_tip")
 TipText/base_type = &"RichTextLabel"

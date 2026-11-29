@@ -1,7 +1,9 @@
 extends CanvasLayer
 
-const CHIPS := "[color=#74dff2]CHIPS[/color]"
-const MULT := "[color=#ff306c]MULT[/color]"
+const CHIPS_HEX := "74dff2"
+const MULT_HEX := "ff306c"
+const CHIPS := "[color=#" + CHIPS_HEX + "]CHIPS[/color]"
+const MULT := "[color=#" + MULT_HEX + "]MULT[/color]"
 const MONEY := "[color=#ffe74c]MONEY[/color]"
 
 @export_range(0.0, 2.0, 0.05, "suffix:s") var delay: float = 0.2
